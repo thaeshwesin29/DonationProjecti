@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Traits;
+
+use Illuminate\Support\Facades\Route;
+use App\Models\Role;
+use App\Models\Permission;
+use App\Services\commonDropdown;
+use Illuminate\Support\Facades\Cache;
+
+trait viewHelper
+{
+    protected function getBladePath()
+    {
+        return Route::currentRouteName();
+    }
+
+    public function getDataByModel($model)
+    {
+        $cacheKey = $this->getClassBaseName($model) . '_dropdown_data';
+
+        // Cache the dropdown data for 60 minutes
+        return Cache::remember($cacheKey, 60, function () use ($model) {
+            $ddlService = app(commonDropdown::class);
+            if (!$ddlService) {
+                return []; // Return an empty array or default value if not set
+            }
+            return $ddlService->getDropdownOptions($model);
+        });
+    }
+
+    public function getIndexRoute()
+    {
+        return strtolower($this->bladeFolder) . "." . $this->INDEX;
+    }
+
+    public function getClassBaseName($className)
+    {
+        return strtolower(class_basename($className));
+    }
+}
