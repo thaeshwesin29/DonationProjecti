@@ -1,11 +1,11 @@
 <?php
 
+use App\Http\Middleware\XSSProtection;
 use Illuminate\Foundation\Application;
+use App\Http\Middleware\loggingRequest;
+use App\Http\Middleware\AdminMiddleware;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
-use App\Http\Middleware\AdminMiddleware;
-use App\Http\Middleware\loggingRequest;
-use App\Http\Middleware\XSSProtection;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(

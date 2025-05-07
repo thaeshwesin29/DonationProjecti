@@ -2,16 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use App\Events\CacheInvalidated;
-use App\Models\Permission;
 use App\Models\Role;
-use App\Traits\HasCustomVariables;
+use App\Models\Category;
+use App\Models\Permission;
 use App\Traits\HasMessage;
-use App\Traits\apiResponse;
-use App\Traits\serviceHelper;
-use App\Traits\configFileHandler;
 use App\Traits\viewHelper;
+use App\Traits\apiResponse;
 use Illuminate\Http\Request;
+use App\Traits\serviceHelper;
+use App\Events\CacheInvalidated;
+use App\Traits\configFileHandler;
+use App\Traits\HasCustomVariables;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Cache;
 
 abstract class Controller
@@ -35,11 +37,14 @@ abstract class Controller
     protected $ddlModel;
     protected $confService;
     protected $relModels;
+    
+    protected string $model;
 
     public function __construct(
         $service,
         bool $isAdminPage = false,
-        array $getRelModels = []
+        array $getRelModels = [],
+        string $model = null
     ) {
         // Assigning the custom variables
         $this->initCustomVariables();
@@ -48,6 +53,7 @@ abstract class Controller
         $this->adminPage = $isAdminPage;
         $this->bladeFolder = $isAdminPage ? $this->ADMIN : class_basename($this->service);
         $this->relModels = $getRelModels;
+        $this->model = $model;
     }
 
     /**
@@ -55,6 +61,8 @@ abstract class Controller
      */
     public function index()
     {
+        // dd($this->service->getModel());
+        Gate::authorize('view', $this->service->getModel());
         $cacheKey = $this->getClassBaseName($this->service) . '_index_data';
 
         // Cache the data for 60 minutes (adjust as necessary)
@@ -72,12 +80,12 @@ abstract class Controller
         if ($this->isApiRequest()) {
             return $this->apiResponse($viewData);
         }
-
         return view($this->getBladePath(), $viewData);
     }
 
     public function create()
     {
+        Gate::authorize('create', $this->model);
         return view($this->getBladePath());
     }
 
@@ -99,22 +107,28 @@ abstract class Controller
         return $this->generateResponse($data);
     }
 
+    public function edit($id)
+    {
+        $data = $this->service->findById($id);
+        return view($this->getBladePath(), compact('data'));
+    }
     /**
      * Update method with cache invalidation
      */
     public function update(Request $request, $id)
     {
+        Gate::authorize('update', $this->model);
         $data = $this->getValidatedData($request);
         $updatedData = $this->updateResource($id, $data);
 
         // Invalidate cache after updating the resource
         $this->invalidateCache();
-
-        return $this->generateResponse(
-            $updatedData,
-            201,
-            $this->getMessage($this->UD_SUCC)
-        );
+        return $this->generateResponse($updatedData->toArray());
+        // return $this->generateResponse(
+        //     $updatedData->toArray(),
+        //     201,
+        //     $this->getMessage($this->UD_SUCC)
+        // );
     }
 
     /**

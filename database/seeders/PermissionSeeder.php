@@ -3,8 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\Permission;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
 class PermissionSeeder extends Seeder
 {
@@ -18,5 +18,16 @@ class PermissionSeeder extends Seeder
         Permission::create(['name' => 'manage permissions']);
         Permission::create(['name' => 'view dashboard']);
         Permission::create(['name' => 'edit posts']);
+        Permission::create(['name' => 'add_permissions_to_roles']);
+
+        $modules = ['category', 'campaign','type','user','withdraw','donation','transition','role','permission'];
+        $actions = ['view','create', 'update', 'delete'];
+
+        foreach ($modules as $module) {
+            foreach ($actions as $action) {
+                Permission::firstOrCreate(['name' => "$module.$action"]);
+            }
+        }
+
     }
 }
