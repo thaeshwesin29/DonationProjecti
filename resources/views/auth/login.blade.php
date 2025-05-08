@@ -1,47 +1,122 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login | Golden Kindness</title>
+    <link rel="preconnect" href="https://fonts.bunny.net" />
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Figtree', sans-serif;
+        }
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+        .auth-bg {
+            background: #6e8efb;
+            background: linear-gradient(135deg, #6e8efb 0%, #a777e3 100%);
+        }
+    </style>
+</head>
+{{-- @extends('layouts.app') --}}
+<body class="auth-bg min-h-screen flex items-center justify-center">
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+    <div class="w-full max-w-5xl flex flex-col md:flex-row rounded-2xl shadow-xl overflow-hidden my-10 bg-transparent">
+        <!-- Left Side Branding -->
+        <aside class="hidden md:flex flex-col justify-center items-center w-1/2 p-10 bg-transparent">
+            <h1 class="text-5xl font-bold text-white mb-4">GiveMM</h1>
+            <p class="text-xl text-white italic">( kindness is always fashionable )</p>
+        </aside>
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
+        <!-- Right Side Login Card -->
+        <section class="bg-white w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center rounded-2xl">
+            <header class="flex flex-col items-center mb-6">
+                <a href="/" class="flex items-center mb-2">
+                    <img src="{{ asset('images/givemm.png') }}" alt="Golden Kindness Logo" class="w-12 h-12" />
                 </a>
+                <h2 class="text-xl font-semibold text-gray-800">Login</h2>
+                <p class="text-gray-500 text-sm mt-1">Welcome Back To Our Website</p>
+            </header>
+
+            {{-- Session Status --}}
+            @if (session('status'))
+                <div class="mb-4 text-sm text-green-600">
+                    {{ session('status') }}
+                </div>
             @endif
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+            <form method="POST" action="{{ route('login') }}" class="space-y-6" novalidate>
+                @csrf
+
+                <!-- Email -->
+                <div>
+                    <x-input-label for="email" />
+                    <x-text-input id="email" name="email" type="email" :value="old('email')" autocomplete="username"
+                        autofocus placeholder="you@example.com"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 text-gray-900 placeholder-gray-400 @error('email') border-black-500 @enderror" />
+                    <x-input-error :messages="$errors->get('email')" class="mt-1" />
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <x-input-label for="password" />
+
+                    <x-text-input id="password" name="password" type="password" autocomplete="current-password"
+                        placeholder="********"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 text-gray-900 placeholder-gray-400 @error('password') border-black-500 @enderror" />
+                    <x-input-error :messages="$errors->get('password')" class="mt-1" />
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <label for="remember_me" class="inline-flex items-center">
+                        <input id="remember_me" name="remember" type="checkbox"
+                            class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" />
+                        <span class="ml-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
+                    </label>
+                    @if (Route::has('password.request'))
+                        <a href="{{ route('password.request') }}"
+                            class="text-sm text-gray-500 hover:text-indigo-600 underline">
+                            {{ __('Forgot your password?') }}
+                        </a>
+                    @endif
+                </div>
+
+                <x-primary-button class="w-full py-3 rounded-lg font-semibold hover:bg-gray-900 transition">
+                    {{ __('Log in') }}
+                </x-primary-button>
+            </form>
+
+
+            <div class="my-6 flex items-center justify-center text-gray-400 text-sm">
+                <span>Or login with</span>
+            </div>
+
+            <div class="flex justify-center gap-4 mb-6">
+                <button class="flex items-center px-4 py-2 border border-gray-300 rounded hover:bg-gray-100 transition">
+                    <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google"
+                        class="h-5 w-5 mr-2" />
+                    Google
+                </button>
+                <button class="flex items-center px-4 py-2 border border-gray-300 rounded hover:bg-gray-100 transition">
+                    <img src="https://cdn.pixabay.com/photo/2014/06/18/19/24/facebook-371640_1280.png" alt="Facebook"
+                        class="h-5 w-5 mr-2" />
+                    Facebook
+                </button>
+            </div>
+
+            <p class="text-center text-sm text-gray-500 mb-1">
+                Don't have an account?
+                <a href="{{ route('register') }}"
+                    class="font-semibold underline text-blue-500 hover:text-blue-600">Register</a>
+            </p>
+
+            <p class="text-center text-sm text-gray-500">
+                Need help? Visit our <a href="#" class="font-semibold underline">help center</a>
+            </p>
+        </section>
+    </div>
+
+</body>
+
+</html>
