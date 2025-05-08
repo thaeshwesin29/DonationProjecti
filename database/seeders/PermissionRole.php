@@ -2,10 +2,10 @@
 
 namespace Database\Seeders;
 
-use App\Models\Permission;
 use App\Models\Role;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Permission;
 use Illuminate\Database\Seeder;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
 class PermissionRole extends Seeder
 {
@@ -23,14 +23,9 @@ class PermissionRole extends Seeder
         $managePermission = Permission::where('name', 'manage permissions')->first();
         $viewDashboardPermission = Permission::where('name', 'view dashboard')->first();
         $editPostsPermission = Permission::where('name', 'edit posts')->first();
-
+        $permissions = Permission::pluck('id')->toArray();
         // Assign permissions to the Admin role
-        $adminRole->permissions()->attach([
-            $manageRolesPermission->id,
-            $managePermission->id,
-            $viewDashboardPermission->id,
-            $editPostsPermission->id,
-        ]);
+        $adminRole->permissions()->attach($permissions);
 
         // Assign permissions to the User role
         $userRole->permissions()->attach([
