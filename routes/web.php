@@ -12,7 +12,7 @@ use App\Http\Controllers\Web\PaymentController;
 
 Route::get('/', function () {
     return view('welcome');
-});
+})->name('home');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -27,7 +27,7 @@ Route::middleware('auth', 'log-request')->group(function () {
 Route::middleware(['auth', 'log-request', 'admin', 'xss-protection'])->group(function () {
     Route::get('/admin/index', [adminController::class, 'index'])->name('admin.index');
     // Admin Route to edit a user's roles and permissions
-    //Route::get('/admin/edit/{userId}', [adminController::class, 'editUserPermissions'])->name('admin.edit');
+    // Route::get('/admin/edit/{userId}', [adminController::class, 'editUserPermissions'])->name('admin.edit');
     // Admin Route to assign roles and permissions to a user
     Route::post('/admin/assign', [adminController::class, 'assignPermissions'])->name('admin.assign');
     // In your web.php routes file
