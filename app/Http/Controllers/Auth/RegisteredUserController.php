@@ -111,6 +111,9 @@ class RegisteredUserController
         // Log in the user
         Auth::login($user);
 
+
         return redirect()->route('dashboard');
+
+        return redirect(route('home', absolute: false));
     }
 }

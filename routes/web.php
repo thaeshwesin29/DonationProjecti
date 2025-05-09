@@ -12,10 +12,11 @@ use App\Http\Controllers\Web\PaymentController;
 use App\Http\Controllers\Web\PermissionController;
 use App\Http\Controllers\Auth\SocialAuthController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\Web\Admin\CategoryController;
 
 Route::get('/', function () {
     return view('welcome');
-});
+})->name('home');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -34,17 +35,18 @@ Route::middleware('auth', 'log-request')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::middleware(['auth', 'log-request', 'admin', 'xss-protection'])->group(function () {
+Route::middleware(['auth', 'log-request', 'xss-protection'])->group(function () {
     Route::get('/admin/index', [adminController::class, 'index'])->name('admin.index');
+
     // Admin Route to edit a user's roles and permissions
-    //Route::get('/admin/edit/{userId}', [adminController::class, 'editUserPermissions'])->name('admin.edit');
+    // Route::get('/admin/edit/{userId}', [adminController::class, 'editUserPermissions'])->name('admin.edit');
     // Admin Route to assign roles and permissions to a user
+
     Route::post('/admin/assign', [adminController::class, 'assignPermissions'])->name('admin.assign');
-    // In your web.php routes file
     Route::delete('/admin/delete-user/{id}', [AdminController::class, 'deleteUser'])->name('admin.deleteUser');
 });
 // Routes for Role CRUD Operations
-Route::prefix('messages')->name('messages.')->middleware(['auth', 'can:manage messages'])->group(function () {
+Route::prefix('messages')->name('messages.')->middleware(['auth'])->group(function () {
     // Display all roles
     Route::get('/', [MessageController::class, 'index'])->name('index');
 
@@ -66,7 +68,7 @@ Route::prefix('messages')->name('messages.')->middleware(['auth', 'can:manage me
 
 
 // Routes for Role CRUD Operations
-Route::prefix('roles')->name('roles.')->middleware(['auth', 'can:manage roles', 'xss-protection'])->group(function () {
+Route::prefix('roles')->name('roles.')->middleware(['auth', 'xss-protection'])->group(function () {
     // Display all roles
     Route::get('/', [RoleController::class, 'index'])->name('index');
 
@@ -87,7 +89,7 @@ Route::prefix('roles')->name('roles.')->middleware(['auth', 'can:manage roles', 
 });
 
 // Routes for Permission CRUD Operations
-Route::prefix('permissions')->name('permissions.')->middleware(['auth', 'can:manage permissions'])->group(function () {
+Route::prefix('permissions')->name('permissions.')->middleware(['auth'])->group(function () {
     // Display all permissions
     Route::get('/', [PermissionController::class, 'index'])->name('index');
 
@@ -112,5 +114,8 @@ Route::post('/payment/process', [PaymentController::class, 'processPayment'])->n
 Route::get('/payment/success', [PaymentController::class, 'paymentSuccess'])->name('payment.success');
 Route::get('/payment/cancel', [PaymentController::class, 'paymentCancel'])->name('payment.cancel');
 
-
+//feat: category module
+Route::middleware('auth')->group(function () {
+    Route::resource('categories', CategoryController::class);
+});
 require __DIR__ . '/auth.php';

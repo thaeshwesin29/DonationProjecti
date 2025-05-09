@@ -17,6 +17,7 @@ use App\Repositories\baseRepository;
 use App\Repositories\userRepository;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Filesystem\Filesystem;
+
 use App\Repositories\messageRepository;
 use Illuminate\Support\ServiceProvider;
 use App\Repositories\permissionRepository;
@@ -55,13 +56,13 @@ class AppServiceProvider extends ServiceProvider
 
         Role::observe(RoleObserver::class);
         //Passport::routes();
-        $this->permissionService = $this->app->make(permissions::class);
+        // $this->permissionService = $this->app->make(permissions::class);
         // Dynamically define gates for each permission
-        $this->permissionService->all()->each(function ($permission) {
-            Gate::define($permission->name, function ($user) use ($permission) {
-                // Check if the user has the permission
-                return $user->hasPermissionTo($permission->name);
-            });
-        });
+        // $this->permissionService->all()->each(function ($permission) {
+        //     Gate::define($permission->name, function ($user) use ($permission) {
+        //         // Check if the user has the permission
+        //         return $user->hasPermissionTo($permission->name);
+        //     });
+        // });
     }
 }

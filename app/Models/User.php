@@ -3,10 +3,10 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Laravel\Passport\HasApiTokens;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
-use Laravel\Passport\HasApiTokens;
 
 class User extends Authenticatable
 {
@@ -106,7 +106,6 @@ class User extends Authenticatable
     {
         // Check if the user has the permission directly through the user-to-permission relationship
         $directPermission = $this->permissions()->where('permissions.name', $permissionName)->exists();
-
         // Check if the user has the permission through any of their roles
         $rolePermission = $this->roles->flatMap(function ($role) {
             return $role->permissions;
