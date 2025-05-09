@@ -2,23 +2,24 @@
 
 namespace App\Providers;
 
-use App\Contracts\baseInterface;
-use App\Contracts\messageInterface;
-use App\Contracts\userInterface;
-use App\Repositories\baseRepository;
-use App\Contracts\roleInterface;
-use App\Models\Role;
-use App\Observers\RoleObserver;
-use App\Repositories\messageRepository;
-use App\Repositories\userRepository;
-use App\Services\roles;
-use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\ServiceProvider;
-use App\Services\permissions;
-use App\Repositories\permissionRepository;
-use App\Services\configFiles;
 use Carbon\Carbon;
+use App\Models\Role;
+use App\Services\roles;
+use App\Services\configFiles;
+use App\Services\permissions;
 use Laravel\Passport\Passport;
+use App\Observers\RoleObserver;
+use App\Contracts\baseInterface;
+use App\Contracts\roleInterface;
+use App\Contracts\userInterface;
+use App\Contracts\messageInterface;
+use App\Repositories\baseRepository;
+use App\Repositories\userRepository;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Filesystem\Filesystem;
+use App\Repositories\messageRepository;
+use Illuminate\Support\ServiceProvider;
+use App\Repositories\permissionRepository;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -37,6 +38,9 @@ class AppServiceProvider extends ServiceProvider
         // Register ConfigFileService to the service container
         $this->app->bind(configFiles::class, function ($app) {
             return new configFiles();
+        });
+        $this->app->singleton('files', function () {
+            return new Filesystem;
         });
     }
 
