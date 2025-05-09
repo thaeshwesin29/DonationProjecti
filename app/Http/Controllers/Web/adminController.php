@@ -2,15 +2,16 @@
 
 namespace App\Http\Controllers\Web;
 
-use App\Http\Controllers\Controller;
-use App\Services\configFiles;
-use Illuminate\Support\Facades\Route;
+use App\Models\User;
 use App\Services\users;
-use App\Traits\HasCustomVariables;
 use App\Traits\HasMessage;
 use Illuminate\Http\Request;
+use App\Services\configFiles;
+use App\Traits\HasCustomVariables;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Route;
 
 class adminController extends Controller
 {
@@ -24,7 +25,7 @@ class adminController extends Controller
         $this->initCustomMessages();
         $this->user = $user;
         $this->relModels = ['roles', 'permissions'];
-        parent::__construct($user, $this->TRUE, $this->relModels);
+        parent::__construct($user, $this->TRUE, $this->relModels, model: User::class);
         /* $this->TRUE means , tell the parent controller that call is 
            coming from admin controller */
     }

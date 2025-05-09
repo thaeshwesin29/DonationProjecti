@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -24,11 +25,18 @@ class AuthenticatedSessionController
      */
     public function store(LoginRequest $request): RedirectResponse
     {
+        // First, authenticate the user
         $request->authenticate();
 
+        // Regenerate the session to prevent session fixation
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        if (Auth::user()->roles->contains('name', 'Admin')) {
+            return redirect(route('dashboard'));
+        }
+
+        // Default redirect
+        return redirect()->intended(route('home', absolute: false));
     }
 
     /**
