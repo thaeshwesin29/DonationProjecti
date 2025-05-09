@@ -34,7 +34,7 @@
 
     {{-- Navigation --}}
     {{-- @includeFirst(['partials/nav', 'partials/nav-auth']) --}}
-    @include('partials/nav')
+    @include('partials.nav')
 
 
     {{-- Page Header if needed --}}

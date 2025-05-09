@@ -13,17 +13,17 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
 
-class RegisteredUserController extends Controller
+class RegisteredUserController
 {
     /**
      * Display the registration view.
      */
-    protected $userService;
-    public function __construct(users $userService)
-    {
-        parent::__construct($userService);
-        $this->userService = $userService;
-    }
+    // protected $userService;
+    // public function __construct(users $userService)
+    // {
+    //     parent::__construct($userService);
+    //     $this->userService = $userService;
+    // }
 
 
     public function create(): View
@@ -54,6 +54,6 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
-        return redirect(route('dashboard', absolute: false));
+        return redirect(route('home', absolute: false));
     }
 }
