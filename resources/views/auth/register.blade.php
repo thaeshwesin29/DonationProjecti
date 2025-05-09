@@ -45,7 +45,7 @@
 
                 <div class="flex gap-4">
                     <div class="flex-1">
-                        <x-input-label for="name"/>
+                        <x-input-label for="name" />
                         <x-text-input id="name" name="name" type="text" :value="old('name')" autocomplete="name"
                             autofocus placeholder="Your full name"
                             class="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:ring-indigo-500 @error('name') border-black-500 @enderror" />
@@ -62,7 +62,7 @@
                 </div>
 
                 <div>
-                    <x-input-label for="password"/>
+                    <x-input-label for="password" />
                     <x-text-input id="password" name="password" type="password" autocomplete="new-password"
                         placeholder="Enter password"
                         class="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:ring-indigo-500 @error('password') border-black-500 @enderror" />
