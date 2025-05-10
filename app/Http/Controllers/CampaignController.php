@@ -250,5 +250,5 @@ class CampaignController
             // ... more campaigns
         ];
         return view('campaigns.charity', compact('charityCausesCampaigns'));
-    }
+      
 }

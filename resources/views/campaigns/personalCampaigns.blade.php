@@ -5,6 +5,7 @@
 
     @include('components.campaigns.campaigns-filter')
 
+
     @include('components.campaigns.campaigns-lists', ['personalCampaigns' => $personalCampaigns])
 
     @include('components.campaigns.campaigns-pagination')
