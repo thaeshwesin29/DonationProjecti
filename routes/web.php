@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CampaignController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\XSSProtection;
 use App\Http\Middleware\AdminMiddleware;
@@ -103,6 +104,11 @@ Route::get('/payment/select', [PaymentController::class, 'showPaymentForm'])->na
 Route::post('/payment/process', [PaymentController::class, 'processPayment'])->name('payment.process');
 Route::get('/payment/success', [PaymentController::class, 'paymentSuccess'])->name('payment.success');
 Route::get('/payment/cancel', [PaymentController::class, 'paymentCancel'])->name('payment.cancel');
+
+//Personal Campagins
+Route::get('/personal-campaigns', [CampaignController::class, 'viewPersonal'])->name('personalCampagins');
+Route::get('/charity-campaigns', [CampaignController::class, 'viewCharity'])->name('charityCampagins');
+Route::get('/charityCauses-campaigns', [CampaignController::class, 'charityCauses'])->name('charityCauses');
 
 //feat: category module
 Route::middleware('auth')->group(function () {
