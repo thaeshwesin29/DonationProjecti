@@ -8,13 +8,16 @@
     "require": {
         "php": "^8.2",
         "ezyang/htmlpurifier": "^4.18",
+        "guzzlehttp/guzzle": "^7.9",
         "laravel/framework": "^11.31",
         "laravel/passport": "^12.4",
         "laravel/sanctum": "^4.0",
+        "laravel/socialite": "^5.20",
         "laravel/tinker": "^2.9",
         "noorisys/paypal-payment": "^1.0",
         "paypal/paypal-server-sdk": "^0.6.1",
         "paypal/rest-api-sdk-php": "^1.6",
+        "predis/predis": "^2.3",
         "srmklive/paypal": "^3.0",
         "stripe/stripe-php": "^16.5"
     },

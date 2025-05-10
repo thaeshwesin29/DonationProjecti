@@ -16,6 +16,8 @@ use App\Contracts\messageInterface;
 use App\Repositories\baseRepository;
 use App\Repositories\userRepository;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Filesystem\Filesystem;
+
 use App\Repositories\messageRepository;
 use Illuminate\Support\ServiceProvider;
 use App\Repositories\permissionRepository;
@@ -37,6 +39,9 @@ class AppServiceProvider extends ServiceProvider
         // Register ConfigFileService to the service container
         $this->app->bind(configFiles::class, function ($app) {
             return new configFiles();
+        });
+        $this->app->singleton('files', function () {
+            return new Filesystem;
         });
     }
 
