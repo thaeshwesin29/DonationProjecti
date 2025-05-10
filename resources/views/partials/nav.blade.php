@@ -9,7 +9,7 @@
 
         <!-- Desktop Menu -->
         <div class="hidden md:flex items-center space-x-6">
-            <a href="#campaigns" class="text-gray-700 hover:text-teal-600">Campaigns</a>
+            <a href="{{ route('personalCampagins') }}" class="text-gray-700 hover:text-teal-600">Campaigns</a>
             <a href="#fundraiser" class="text-gray-700 hover:text-teal-600">Fundraiser</a>
             <a href="#about" class="text-gray-700 hover:text-teal-600">About Us</a>
             <a href="#contact" class="text-gray-700 hover:text-teal-600">Contact</a>
