@@ -87,10 +87,7 @@ class CampaignController
 
         return view('campaigns.personalCampaigns', compact('personalCampaigns'));
     }
-    // public function viewPersonal(): View
-    // {
-    //     return view('campaigns.personalCampaigns');
-    // }
+
     public function viewCharity(): View
     {
         $charityCampaigns = [
@@ -166,9 +163,6 @@ class CampaignController
                 'goal' => 2500,
                 'percent_funded' => 74,
             ],
-
-
-            // ... more campaigns
         ];
         return view('campaigns.charityCampaigns', compact('charityCampaigns'));
     }
@@ -247,8 +241,7 @@ class CampaignController
                 'goal' => 2500,
                 'percent_funded' => 74,
             ],
-            // ... more campaigns
         ];
         return view('campaigns.charity', compact('charityCausesCampaigns'));
-      
+    }
 }
