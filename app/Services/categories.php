@@ -20,10 +20,6 @@ class categories extends common
         $this->categoryRepository = $categoryRepository;
     }
 
-    public function getModel(): string
-    {
-        return class_basename("Category::class");
-    }
     // Role-specific logic, not CRUD
 
 }
