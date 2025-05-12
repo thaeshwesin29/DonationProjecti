@@ -20,14 +20,14 @@ class PermissionSeeder extends Seeder
         Permission::create(['name' => 'edit posts']);
         Permission::create(['name' => 'add_permissions_to_roles']);
 
-        $modules = ['category', 'campaign','type','user','withdraw','donation','transition','role','permission'];
-        $actions = ['view','create', 'update', 'delete'];
+        // $modules = ['category', 'campaign','type','user','withdraw','donation','transition','role','permission'];
+        // $actions = ['view','create', 'update', 'delete'];
 
-        foreach ($modules as $module) {
-            foreach ($actions as $action) {
-                Permission::firstOrCreate(['name' => "$module.$action"]);
-            }
-        }
+        // foreach ($modules as $module) {
+        //     foreach ($actions as $action) {
+        //         Permission::firstOrCreate(['name' => "$module.$action"]);
+        //     }
+        // }
 
     }
 }

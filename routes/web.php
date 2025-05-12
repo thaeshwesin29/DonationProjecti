@@ -135,7 +135,7 @@ Route::get('/donateForm', [CampaignDetailController::class, 'donateForm'])->name
 
 
 //feat: category module
-Route::middleware('auth')->group(callback: function () {
+Route::middleware(['auth','admin'])->group(function () {
     Route::resource('categories', CategoryController::class);
 });
 require __DIR__ . '/auth.php';
