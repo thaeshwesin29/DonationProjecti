@@ -2,28 +2,32 @@
 
 use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\CampaignDetailController;
+
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\XSSProtection;
 use App\Http\Middleware\AdminMiddleware;
 use Laravel\Socialite\Facades\Socialite;
+use App\Http\Middleware\LocaleMiddleware;
+use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\Web\RoleController;
 use App\Http\Controllers\Web\adminController;
 use App\Http\Controllers\Web\MessageController;
 use App\Http\Controllers\Web\PaymentController;
 use App\Http\Controllers\Web\PermissionController;
 use App\Http\Controllers\Auth\SocialAuthController;
-use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Web\Admin\CategoryController;
+use App\Http\Controllers\Auth\RegisteredUserController;
 
 
 Route::get('/', function () {
     return view('welcome');
-})->name('home');
+})->middleware([LocaleMiddleware::class])->name('home');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+})->middleware(['auth', 'verified', LocaleMiddleware::class])->name('dashboard');
  // Verification routes
  Route::get('/verify-email-form', [RegisteredUserController::class, 'showVerificationForm'])->name('verify.email.form');
  Route::post('/verify-email', [RegisteredUserController::class, 'verifyCode'])->name('verify.email.submit');
@@ -31,6 +35,9 @@ Route::get('/dashboard', function () {
 //socialite routes
 Route::get('/auth/{provider}/redirect', [SocialAuthController::class, 'redirect']);
 Route::get('/auth/{provider}/callback', [SocialAuthController::class, 'callback']);
+
+Route::post('/change-language', [LocaleController::class, 'changePost'])->name('language.change.post');
+
 
 Route::middleware('auth', 'log-request')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

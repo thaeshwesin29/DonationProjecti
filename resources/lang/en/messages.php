@@ -14,6 +14,7 @@ return [
     'already_account' => 'Already have an account?',
     'tagline' => '( kindness is always fashionable )',
     'registration_quote' => 'If you want happiness for a lifetime, help someone else.',
+    'name' => 'Golden Kindness',
 
     // New entries for Login page
     'login_quote' => 'Welcome Back To Our Website',
