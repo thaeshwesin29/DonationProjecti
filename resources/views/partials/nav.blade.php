@@ -2,17 +2,17 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
 
         <!-- Logo -->
-        <a href="/" class="flex items-center space-x-2">
+        <a href="/" class="flex items-center space-x-2 no-underline">
             <img src="{{ asset('images/givemm.png') }}" alt="Logo" class="h-10 w-10">
             <span class="text-xl font-bold text-teal-600">Golden Kindness</span>
         </a>
 
         <!-- Desktop Menu -->
         <div class="hidden md:flex items-center space-x-6">
-            <a href="{{ route('personalCampagins') }}" class="text-gray-700 hover:text-teal-600">Campaigns</a>
-            <a href="#fundraiser" class="text-gray-700 hover:text-teal-600">Fundraiser</a>
-            <a href="#about" class="text-gray-700 hover:text-teal-600">About Us</a>
-            <a href="#contact" class="text-gray-700 hover:text-teal-600">Contact</a>
+            <a href="{{ route('personalCampagins') }}" class="text-gray-700 hover:text-teal-600 no-underline">Campaigns</a>
+            <a href="#fundraiser" class="text-gray-700 hover:text-teal-600 no-underline">Fundraiser</a>
+            <a href="#about" class="text-gray-700 hover:text-teal-600 no-underline">About Us</a>
+            <a href="#contact" class="text-gray-700 hover:text-teal-600 no-underline">Contact</a>
 
             <!-- Search -->
             <form action="/search" method="GET" class="relative">
@@ -27,8 +27,8 @@
         <!-- Auth / Hamburger -->
         <div class="flex items-center space-x-4">
             @guest
-                <a href="{{ route('login') }}" class="text-gray-600 hover:text-teal-600">Login</a>
-                <a href="{{ route('register') }}" class="text-gray-600 hover:text-teal-600">Register</a>
+                <a href="{{ route('login') }}" class="text-gray-600 hover:text-teal-600 no-underline">Login</a>
+                <a href="{{ route('register') }}" class="text-gray-600 hover:text-teal-600 no-underline">Register</a>
             @endguest
 
             @auth

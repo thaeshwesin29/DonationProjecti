@@ -9,7 +9,8 @@
     @else
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             @foreach ($campaigns as $campaign)
-                <div
+                <a href="{{route('campaignStory')}}">
+                    <div
                     class="bg-white rounded-xl shadow-lg overflow-hidden transform transition duration-500 hover:scale-105">
                     <img src="{{ $campaign['image'] }}" alt="{{ $campaign['title'] }}"
                         class="w-full h-48 object-cover object-center">
@@ -46,6 +47,7 @@
                         </div>
                     </div>
                 </div>
+                </a>
             @endforeach
         </div>
     @endif
