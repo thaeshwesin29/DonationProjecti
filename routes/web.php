@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\CampaignController;
+use App\Http\Controllers\CampaignDetailController;
+
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\XSSProtection;
 use App\Http\Middleware\AdminMiddleware;
@@ -16,6 +19,7 @@ use App\Http\Controllers\Web\PermissionController;
 use App\Http\Controllers\Auth\SocialAuthController;
 use App\Http\Controllers\Web\Admin\CategoryController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -124,9 +128,14 @@ Route::get('/payment/cancel', [PaymentController::class, 'paymentCancel'])->name
 Route::get('/personal-campaigns', [CampaignController::class, 'viewPersonal'])->name('personalCampagins');
 Route::get('/charity-campaigns', [CampaignController::class, 'viewCharity'])->name('charityCampagins');
 Route::get('/charityCauses-campaigns', [CampaignController::class, 'charityCauses'])->name('charityCauses');
+Route::get('/campaignStory', [CampaignDetailController::class, 'campaignStory'])->name('campaignStory');
+Route::get('/campaignUpdate', [CampaignDetailController::class, 'campaignUpdate'])->name('campaignUpdate');
+Route::get('/campaignDonation', [CampaignDetailController::class, 'campaignDonation'])->name('campaignDonation');
+Route::get('/donateForm', [CampaignDetailController::class, 'donateForm'])->name('donateForm');
+
 
 //feat: category module
-Route::middleware('auth')->group(function () {
+Route::middleware('auth')->group(callback: function () {
     Route::resource('categories', CategoryController::class);
 });
 require __DIR__ . '/auth.php';
