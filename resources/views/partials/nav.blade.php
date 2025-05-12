@@ -4,7 +4,7 @@
         <!-- Logo -->
         <a href="/" class="flex items-center space-x-2">
             <img src="{{ asset('images/givemm.png') }}" alt="Logo" class="h-10 w-10">
-            <span class="text-xl font-bold text-teal-600">Golden Kindness</span>
+            <span class="text-xl font-bold text-teal-600">{{ __('messages.name') }}</span>
         </a>
 
         <!-- Desktop Menu -->
@@ -13,7 +13,13 @@
             <a href="#fundraiser" class="text-gray-700 hover:text-teal-600">Fundraiser</a>
             <a href="#about" class="text-gray-700 hover:text-teal-600">About Us</a>
             <a href="#contact" class="text-gray-700 hover:text-teal-600">Contact</a>
-
+<form action="{{ route('language.change.post') }}" method="POST" style="display: inline;">
+    @csrf
+    <select name="locale" onchange="this.form.submit()">
+        <option value="en" {{ app()->getLocale() === 'en' ? 'selected' : '' }}>English</option>
+        <option value="mm" {{ app()->getLocale() === 'mm' ? 'selected' : '' }}>Myanmar</option>
+    </select>
+</form>
             <!-- Search -->
             <form action="/search" method="GET" class="relative">
                 <input type="search" name="q" placeholder="Search..."
@@ -62,3 +68,32 @@
         </form>
     </div>
 </nav>
+{{-- <script>
+    $(document).ready(function () {
+    // Listen for change on the select element
+    $('#localeSelector').change(function () {
+        // Submit the form via AJAX when language is changed
+        $.ajax({
+            url: '{{ route('language.change.post') }}',
+            method: 'POST',
+            data: {
+                _token: $('input[name="_token"]').val(),
+                locale: $(this).val()
+            },
+            success: function (response) {
+                // Do something with the response if needed
+                if (response.success) {
+                    // Optionally update the page without reloading
+                    console.log("Language changed successfully!");
+                    // You could add some UI change to reflect the language switch
+                }
+            },
+            error: function (xhr, status, error) {
+                // Handle any errors here
+                console.log("Error: " + error);
+            }
+        });
+    });
+});
+
+</script> --}}
