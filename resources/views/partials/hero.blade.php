@@ -119,17 +119,17 @@
     <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-3xl p-10 max-w-3xl text-center shadow-2xl border border-white border-opacity-20">
 
       <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight drop-shadow-xl animate-fade-in-up">
-        Make a Difference Today
+        {{ __('messages.make') }}
       </h1>
 
       <p class="text-lg sm:text-xl text-gray-100 mb-8 animate-fade-in-up delay-100">
-        Your support brings hope, healing, and life-saving care to those in need. Together, we can change lives.
+        {{ __('messages.hero_content') }}
       </p>
 
       <div class="flex flex-wrap justify-center gap-4">
         <button @click="authModalOpen = true; activeForm = 'register'"
           class="bg-gradient-to-r from-teal-400 to-green-500 text-white px-6 py-3 rounded-full text-lg font-semibold shadow-md hover:shadow-lg hover:scale-105 transition">
-          Donate Now
+          {{ __('messages.donate_now') }}
         </button>
         <a href="#campaigns"
           class="bg-white text-teal-700 px-6 py-3 rounded-full text-lg font-semibold shadow-md hover:bg-teal-50 hover:scale-105 transition">
