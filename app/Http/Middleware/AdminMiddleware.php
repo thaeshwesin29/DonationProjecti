@@ -12,7 +12,7 @@ class AdminMiddleware
     public function handle(Request $request, Closure $next)
     {
         // Check if the user is authenticated and is an admin
-        if (Auth::check() && Auth::user()->name === "Admin") {
+        if (auth()->check() && auth()->user()->hasRole('Admin')) {
             return $next($request); // Proceed to the next middleware or the controller
         }
 

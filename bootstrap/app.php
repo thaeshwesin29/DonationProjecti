@@ -16,6 +16,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         // Register the custom middleware using the `alias` method.
+         $middleware->prepend([
+        \App\Http\Middleware\LocaleMiddleware::class,
+        ]);
+
         $middleware->alias([
             "admin" => AdminMiddleware::class,
             "xss-protection" => XSSProtection::class,

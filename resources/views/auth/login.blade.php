@@ -92,16 +92,18 @@
 
             <div class="flex justify-center gap-4 mb-6">
                 <!-- Social Media Login Buttons -->
-                <button class="flex items-center px-4 py-2 border border-gray-300 rounded hover:bg-gray-100 transition">
-                    <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google"
+                <a href="{{ url('auth/google/redirect') }}"
+                    class="flex items-center px-4 py-2 border border-gray-300 rounded hover:bg-gray-100 transition">
+                    <img src="https://cdn.pixabay.com/photo/2012/04/13/00/24/google-logo-1.png" alt="Google"
                         class="h-5 w-5 mr-2" />
                     Google
-                </button>
-                <button class="flex items-center px-4 py-2 border border-gray-300 rounded hover:bg-gray-100 transition">
-                    <img src="https://cdn.pixabay.com/photo/2014/06/18/19/24/facebook-371640_1280.png" alt="Facebook"
+                </a>
+                <a href="{{ url('auth/facebook/redirect') }}"
+                    class="flex items-center px-4 py-2 border border-gray-300 rounded hover:bg-gray-100 transition">
+                    <img src="https://cdn.pixabay.com/photo/2012/04/13/00/26/facebook-logo-1.png" alt="Facebook"
                         class="h-5 w-5 mr-2" />
                     Facebook
-                </button>
+                </a>
             </div>
 
             <p class="text-center text-sm text-gray-500 mb-1">
