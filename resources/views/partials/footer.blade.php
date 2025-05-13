@@ -1,48 +1,43 @@
-<!-- Footer -->
-<footer class="bg-gray-900 text-white py-16">
-    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 md:gap-12">
-
-      <!-- About -->
-      <div>
-        <h4 class="text-xl font-bold mb-4 sm:mb-6">Golden Kindness</h4>
-        <p class="text-sm text-gray-400 leading-relaxed">
-          Making the world better through compassionate action. Join us in spreading kindness and positivity.
-        </p>
-      </div>
-
-      <!-- Quick Links -->
-      <div>
-        <h4 class="text-xl font-bold mb-4 sm:mb-6">Quick Links</h4>
-        <ul class="space-y-2 text-sm">
-          <li><a href="#about" class="text-gray-400 hover:text-teal-400 transition no-underline">About Us</a></li>
-          <li><a href="#campaigns" class="text-gray-400 hover:text-teal-400 transition no-underline">Campaigns</a></li>
-          <li><a href="#contact" class="text-gray-400 hover:text-teal-400 transition no-underline">Contact</a></li>
-        </ul>
-      </div>
-
-      <!-- Legal -->
-      <div>
-        <h4 class="text-xl font-bold mb-4 sm:mb-6">Legal</h4>
-        <ul class="space-y-2 text-sm">
-          <li><a href="#" class="text-gray-400 hover:text-teal-400 transition no-underline">Privacy Policy</a></li>
-          <li><a href="#" class="text-gray-400 hover:text-teal-400 transition no-underline">Terms of Service</a></li>
-        </ul>
-      </div>
-
-      <!-- Contact -->
-      <div>
-        <h4 class="text-xl font-bold mb-4 sm:mb-6">Contact</h4>
-        <p class="text-sm text-gray-400 leading-relaxed">
-          Email:
-          <a href="mailto:kayzinkhaing1331@gmail.com" class="text-teal-400 hover:underline no-underline">kayzinkhaing1331@gmail.com</a><br>
-          Phone:
-          <a href="tel:+959956586882" class="text-teal-400 hover:underline no-underline">+959956586882</a>
-        </p>
-      </div>
+<footer class="bg-gray-900 text-white py-12">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex flex-wrap gap-8 md:gap-12 lg:gap-16 justify-between">
+    
+    <!-- Brand Section -->
+    <div class="max-w-xs">
+      <h3 class="text-xl font-bold text-teal-400 mb-3">Golden Kindness</h3>
+      <p class="text-sm text-gray-400 leading-relaxed">Spreading kindness and positivity through compassionate action.</p>
     </div>
 
-    <!-- Footer Bottom -->
-    <div class="border-t border-gray-800 mt-12 pt-8 text-center text-sm text-gray-500 px-6">
-      © 2025 <span class="font-semibold text-teal-400">Golden Kindness</span>. All rights reserved.
+    <!-- Navigation -->
+    <div class="space-y-2">
+      <h4 class="text-gray-300 font-medium mb-2">Quick Links</h4>
+      <a href="#about" class="block text-gray-400 hover:text-teal-400 transition text-sm">About</a>
+      <a href="#campaigns" class="block text-gray-400 hover:text-teal-400 transition text-sm">Campaigns</a>
+      <a href="#contact" class="block text-gray-400 hover:text-teal-400 transition text-sm">Contact</a>
     </div>
-  </footer>
+
+    <!-- Legal -->
+    <div class="space-y-2">
+      <h4 class="text-gray-300 font-medium mb-2">Legal</h4>
+      <a href="#" class="block text-gray-400 hover:text-teal-400 transition text-sm">Privacy</a>
+      <a href="#" class="block text-gray-400 hover:text-teal-400 transition text-sm">Terms</a>
+    </div>
+
+    <!-- Contact -->
+    <div class="space-y-2">
+      <h4 class="text-gray-300 font-medium mb-2">Contact</h4>
+      <p class="text-sm text-gray-400"><span class="text-teal-400">Email:</span> kayzinkhaing1331@gmail.com</p>
+      <p class="text-sm text-gray-400"><span class="text-teal-400">Phone:</span> +959956586882</p>
+    </div>
+
+    <!-- CTA -->
+    <a href="{{ route('new-charity')}}" class="self-start bg-teal-500 hover:bg-teal-600 transition text-sm font-medium text-white px-6 py-3 rounded-lg h-fit no-underline">
+      Create New Charity
+    </a>
+
+  </div>
+
+  <!-- Copyright -->
+  <div class="border-t border-gray-800 mt-8 pt-6 text-center text-sm text-gray-500 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    © 2025 <span class="text-teal-400 font-medium">Golden Kindness</span>. All rights reserved.
+  </div>
+</footer>
