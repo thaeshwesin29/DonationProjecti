@@ -12,7 +12,7 @@ class CategoryController extends Controller
     protected $requestType;
     public function __construct(categories $categoryService)
     {
-        parent::__construct($categoryService, model: Category::class);
+        parent::__construct($categoryService);
         $this->categoryService = $categoryService;
     }
 }

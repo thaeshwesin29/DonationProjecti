@@ -25,7 +25,7 @@ class adminController extends Controller
         $this->initCustomMessages();
         $this->user = $user;
         $this->relModels = ['roles', 'permissions'];
-        parent::__construct($user, $this->TRUE, $this->relModels, model: User::class);
+        parent::__construct($user, $this->TRUE, $this->relModels);
         /* $this->TRUE means , tell the parent controller that call is 
            coming from admin controller */
     }

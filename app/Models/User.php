@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Laravel\Passport\HasApiTokens;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
@@ -18,14 +19,7 @@ class User extends Authenticatable
      *
      * @var array<int, string>
      */
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-        'provider',
-        'provider_id',
-        'provider_token',
-    ];
+    protected $guarded = false;
 
     /**
      * The attributes that should be hidden for serialization.
@@ -94,13 +88,6 @@ class User extends Authenticatable
         }
     }
 
-    // User model
-
-    // public function permissions()
-    // {
-    //     return $this->belongsToMany(Permission::class, 'permission_role', 'role_id', 'permission_id');
-    // }
-
     // Checking if user has a specific permission
     public function hasPermissionTo($permissionName)
     {
@@ -112,5 +99,15 @@ class User extends Authenticatable
         })->pluck('name')->contains($permissionName);
         // Return true if the user has the permission either directly or through a role
         return $directPermission || $rolePermission;
+    }
+
+    public function campaings(): HasMany
+    {
+        return $this->hasMany(Campaign::class);
+    }
+
+    public function approvedCampaings(): HasMany
+    {
+        return $this->hasMany(Campaign::class, 'approved_by', 'id');
     }
 }

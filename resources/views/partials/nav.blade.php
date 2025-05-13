@@ -20,10 +20,9 @@
             </span>
         </a>
 
-        <!-- Desktop Menu -->
         <div class="hidden md:flex flex-wrap items-center gap-x-6 gap-y-2 {{ app()->getLocale() === 'mm' ? 'text-base' : '' }}">
             <a href="{{ route('personalCampagins') }}" class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.campaigns') }}</a>
-            <a href="#fundraiser" class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.fundraiser') ?? 'Fundraiser' }}</a>
+            <a href="{{ route('fundraiser.hero') }}" class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.fundraiser') ?? 'Fundraiser' }}</a>
             <a href="#about" class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.about') ?? 'About Us' }}</a>
             <a href="#contact" class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.contact') ?? 'Contact' }}</a>
 
@@ -37,6 +36,7 @@
                 </select>
             </form>
 
+
             <!-- Search -->
             <form action="/search" method="GET" class="relative">
                 <input type="search" name="q" placeholder="{{ __('messages.search') ?? 'Search...' }}"
@@ -48,8 +48,10 @@
         <!-- Auth & Hamburger -->
         <div class="flex items-center space-x-4">
             @guest
+
                 <a href="{{ route('login') }}" class="text-gray-600 hover:text-teal-600 no-underline">{{ __('messages.login') }}</a>
                 <a href="{{ route('register') }}" class="text-gray-600 hover:text-teal-600 no-underline">{{ __('messages.register') }}</a>
+
             @endguest
 
             @auth

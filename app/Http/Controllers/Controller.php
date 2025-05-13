@@ -44,7 +44,6 @@ abstract class Controller
         $service,
         bool $isAdminPage = false,
         array $getRelModels = [],
-        string $model = null
     ) {
         // Assigning the custom variables
         $this->initCustomVariables();
@@ -53,7 +52,6 @@ abstract class Controller
         $this->adminPage = $isAdminPage;
         $this->bladeFolder = $isAdminPage ? $this->ADMIN : class_basename($this->service);
         $this->relModels = $getRelModels;
-        $this->model = $model;
     }
 
     /**
@@ -61,8 +59,7 @@ abstract class Controller
      */
     public function index()
     {
-        // dd($this->service->getModel());
-        Gate::authorize('view', $this->service->getModel());
+        // Gate::authorize('view', $this->model);
         $cacheKey = $this->getClassBaseName($this->service) . '_index_data';
 
         // Cache the data for 60 minutes (adjust as necessary)
@@ -85,7 +82,7 @@ abstract class Controller
 
     public function create()
     {
-        Gate::authorize('create', $this->model);
+        // Gate::authorize('create', $this->model);
         return view($this->getBladePath());
     }
 
@@ -117,7 +114,7 @@ abstract class Controller
      */
     public function update(Request $request, $id)
     {
-        Gate::authorize('update', $this->model);
+        // Gate::authorize('update', $this->model);
         $data = $this->getValidatedData($request);
         $updatedData = $this->updateResource($id, $data);
 
