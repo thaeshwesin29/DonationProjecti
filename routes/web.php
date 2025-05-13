@@ -17,7 +17,12 @@ use App\Http\Controllers\Web\PaymentController;
 use App\Http\Controllers\Web\PermissionController;
 use App\Http\Controllers\Auth\SocialAuthController;
 use App\Http\Controllers\Web\Admin\CategoryController;
+
+use App\Http\Controllers\FundraiserController;
+use App\Http\Controllers\CharityController;
+
 use App\Http\Controllers\Auth\RegisteredUserController;
+
 
 
 Route::get('/', function () {
@@ -134,6 +139,16 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
     Route::get('/campaignDonation', [CampaignDetailController::class, 'campaignDonation'])->name('campaignDonation');
     Route::get('/donateForm', [CampaignDetailController::class, 'donateForm'])->name('donateForm');
 });
+
+Route::get('/fundraiser', [FundraiserController::class, 'FundHeroSection'])->name('fundraiser.hero');
+Route::get('/startFundraiser', [FundraiserController::class, 'StartFundraiser'])->name('startFundraiser');
+Route::get('/personal-fundraiser/create', [FundraiserController::class, 'PersonalFundraiser'])->name('personalFundraiser.create');
+Route::get('/charity-fundraiser/create', [FundraiserController::class, 'CharityFundraiser'])->name('charityFundraiser.create');
+
+
+// Create New Charity Route
+Route::get('/new-charity', [CharityController::class, 'create'])->name('new-charity');
+
 
 //feat: category module
 Route::middleware('auth')->group(callback: function () {
