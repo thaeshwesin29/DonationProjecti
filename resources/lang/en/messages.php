@@ -27,4 +27,12 @@ return [
     'no_account' => "Don't have an account?",
     'need_help' => 'Need help?',
     'help_center' => 'help center',
+    'campaigns' => 'Campaigns',
+    'fundraiser' => 'Fundraiser',
+    'about' => 'About',
+    'contact' => 'Contact',
+    'search' => 'Search',
+    'make' => 'Make a Difference Today',
+    'hero_content' => 'Your support brings hope, healing, and life-saving care to those in need. Together, we can change lives.',
+    'donate_now' => 'Donate Now',
 ];

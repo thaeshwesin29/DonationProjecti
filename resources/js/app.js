@@ -1,5 +1,6 @@
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./bootstrap";
+import './fundraiser-hero';
 
 import Alpine from "alpinejs";
 
