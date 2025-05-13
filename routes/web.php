@@ -1,10 +1,8 @@
 <?php
 
-use App\Http\Controllers\CampaignController;
-use App\Http\Controllers\CampaignDetailController;
-
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\XSSProtection;
+
 use App\Http\Middleware\AdminMiddleware;
 use Laravel\Socialite\Facades\Socialite;
 use App\Http\Middleware\LocaleMiddleware;
@@ -14,6 +12,7 @@ use App\Http\Controllers\Web\RoleController;
 use App\Http\Controllers\Web\adminController;
 use App\Http\Controllers\Web\MessageController;
 use App\Http\Controllers\Web\PaymentController;
+use App\Http\Controllers\CampaignDetailController;
 use App\Http\Controllers\Web\PermissionController;
 use App\Http\Controllers\Auth\SocialAuthController;
 use App\Http\Controllers\Web\Admin\CategoryController;
@@ -136,7 +135,7 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
 });
 
 //feat: category module
-Route::middleware('auth')->group(callback: function () {
+Route::middleware(['auth','admin'])->group(function () {
     Route::resource('categories', CategoryController::class);
 });
 require __DIR__ . '/auth.php';
