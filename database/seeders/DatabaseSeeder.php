@@ -30,13 +30,14 @@ class DatabaseSeeder extends Seeder
         User::factory(10)->create();
 
         $this->call([
-            CategorySeeder::class,
-            CampaignSeeder::class,
+            TypeSeeder::class,
             RoleSeeder::class,
             PermissionSeeder::class,
             RoleUserSeeder::class,
             PermissionRole::class,
-            MessageSeeder::class
+            MessageSeeder::class,
+            CategorySeeder::class,
+            CampaignSeeder::class
         ]);
     }
 }
