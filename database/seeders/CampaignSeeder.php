@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Media;
 use App\Models\Campaign;
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -13,6 +14,11 @@ class CampaignSeeder extends Seeder
      */
     public function run(): void
     {
-        Campaign::factory(50)->create();
+        Campaign::factory(10)->create()->each(function ($campaign) {
+            $count = rand(1, 3);
+            $campaign->medias()->createMany(
+                Media::factory($count)->make()->toArray()
+            );
+        });
     }
 }
