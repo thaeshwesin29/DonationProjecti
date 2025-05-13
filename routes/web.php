@@ -18,7 +18,7 @@ use App\Http\Controllers\Web\PermissionController;
 use App\Http\Controllers\Auth\SocialAuthController;
 use App\Http\Controllers\Web\Admin\CategoryController;
 use App\Http\Controllers\Auth\RegisteredUserController;
-
+use App\Http\Controllers\Web\Admin\UserController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -138,5 +138,6 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
 //feat: category module
 Route::middleware('auth')->group(callback: function () {
     Route::resource('categories', CategoryController::class);
+    Route::resource('users', UserController::class);
 });
 require __DIR__ . '/auth.php';
