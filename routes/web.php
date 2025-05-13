@@ -19,9 +19,12 @@ use App\Http\Controllers\Web\Admin\CategoryController;
 
 use App\Http\Controllers\Auth\RegisteredUserController;
 
+use App\Http\Controllers\Web\Admin\UserController;
+
 use App\Http\Controllers\FundraiserController;
 use App\Http\Controllers\CharityController;
 use App\Http\Controllers\CampaignController;
+
 
 
 
@@ -160,5 +163,6 @@ Route::get('/new-charity', [CharityController::class, 'create'])->name('new-char
 //feat: category module
 Route::middleware(['auth','admin'])->group(function () {
     Route::resource('categories', CategoryController::class);
+    Route::resource('users', UserController::class);
 });
 require __DIR__ . '/auth.php';
