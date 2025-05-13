@@ -1,10 +1,8 @@
 <?php
 
-use App\Http\Controllers\CampaignController;
-use App\Http\Controllers\CampaignDetailController;
-
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\XSSProtection;
+
 use App\Http\Middleware\AdminMiddleware;
 use Laravel\Socialite\Facades\Socialite;
 use App\Http\Middleware\LocaleMiddleware;
@@ -14,11 +12,22 @@ use App\Http\Controllers\Web\RoleController;
 use App\Http\Controllers\Web\adminController;
 use App\Http\Controllers\Web\MessageController;
 use App\Http\Controllers\Web\PaymentController;
+use App\Http\Controllers\CampaignDetailController;
 use App\Http\Controllers\Web\PermissionController;
 use App\Http\Controllers\Auth\SocialAuthController;
 use App\Http\Controllers\Web\Admin\CategoryController;
+
 use App\Http\Controllers\Auth\RegisteredUserController;
+
 use App\Http\Controllers\Web\Admin\UserController;
+
+use App\Http\Controllers\FundraiserController;
+use App\Http\Controllers\CharityController;
+use App\Http\Controllers\CampaignController;
+
+
+
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -124,6 +133,11 @@ Route::get('/payment/success', [PaymentController::class, 'paymentSuccess'])->na
 Route::get('/payment/cancel', [PaymentController::class, 'paymentCancel'])->name('payment.cancel');
 
 //Personal Campagins
+
+Route::get('/personal-campaigns', [CampaignController::class, 'viewPersonal'])->name('personalCampagins');
+Route::get('/charity-campaigns', [CampaignController::class, 'viewCharity'])->name('charityCampagins');
+Route::get('/charityCauses-campaigns', [CampaignController::class, 'charityCauses'])->name('charityCauses');
+
 Route::middleware([LocaleMiddleware::class])->group(function () {
     Route::get('/personal-campaigns', [CampaignController::class, 'viewPersonal'])->name('personalCampagins');
     Route::get('/charity-campaigns', [CampaignController::class, 'viewCharity'])->name('charityCampagins');
@@ -135,8 +149,19 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
     Route::get('/donateForm', [CampaignDetailController::class, 'donateForm'])->name('donateForm');
 });
 
+
+Route::get('/fundraiser', [FundraiserController::class, 'FundHeroSection'])->name('fundraiser.hero');
+Route::get('/startFundraiser', [FundraiserController::class, 'StartFundraiser'])->name('startFundraiser');
+Route::get('/personal-fundraiser/create', [FundraiserController::class, 'PersonalFundraiser'])->name('personalFundraiser.create');
+Route::get('/charity-fundraiser/create', [FundraiserController::class, 'CharityFundraiser'])->name('charityFundraiser.create');
+
+
+// Create New Charity Route
+Route::get('/new-charity', [CharityController::class, 'create'])->name('new-charity');
+
+
 //feat: category module
-Route::middleware('auth')->group(callback: function () {
+Route::middleware(['auth','admin'])->group(function () {
     Route::resource('categories', CategoryController::class);
     Route::resource('users', UserController::class);
 });
