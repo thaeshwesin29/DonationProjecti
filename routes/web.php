@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Route;
-use App\Http\Middleware\XSSProtection;
 
+use App\Http\Middleware\XSSProtection;
+use App\Http\Controllers\HomeController;
 use App\Http\Middleware\AdminMiddleware;
 use Laravel\Socialite\Facades\Socialite;
 use App\Http\Middleware\LocaleMiddleware;
@@ -18,17 +20,17 @@ use App\Http\Controllers\Auth\SocialAuthController;
 use App\Http\Controllers\Web\Admin\CategoryController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 
-
-Route::get('/', function () {
-    return view('welcome');
-})->middleware([LocaleMiddleware::class])->name('home');
+// Route::get('/', function () {
+//     return view('welcome');
+// })->middleware([LocaleMiddleware::class])->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('welcome');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified', LocaleMiddleware::class])->name('dashboard');
- // Verification routes
- Route::get('/verify-email-form', [RegisteredUserController::class, 'showVerificationForm'])->name('verify.email.form');
- Route::post('/verify-email', [RegisteredUserController::class, 'verifyCode'])->name('verify.email.submit');
+// Verification routes
+Route::get('/verify-email-form', [RegisteredUserController::class, 'showVerificationForm'])->name('verify.email.form');
+Route::post('/verify-email', [RegisteredUserController::class, 'verifyCode'])->name('verify.email.submit');
 
 //socialite routes
 Route::get('/auth/{provider}/redirect', [SocialAuthController::class, 'redirect']);
@@ -135,7 +137,7 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
 });
 
 //feat: category module
-Route::middleware(['auth','admin'])->group(function () {
+Route::middleware(['auth', 'admin'])->group(function () {
     Route::resource('categories', CategoryController::class);
 });
 require __DIR__ . '/auth.php';
