@@ -26,7 +26,6 @@ use App\Http\Controllers\CampaignController;
 
 
 
-
 Route::get('/', function () {
     return view('welcome');
 })->middleware([LocaleMiddleware::class])->name('home');
