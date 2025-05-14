@@ -57,4 +57,18 @@ return [
     'previous' => 'Previous',
     'next' => 'Next',
     'submit_charity_application' => 'Submit Charity Application',
+
+    'email_verification' => 'Email Verification',
+    'verify_email' => 'Verify Your Email',
+    'verification_instructions' => 'Enter the 6-digit code sent to your email',
+    'verification_code' => 'Verification Code',
+    'code_placeholder' => '••••••',
+    'verify_account' => 'Verify Account',
+    'didnt_receive_code' => "Didn't receive a code?",
+    'resend_code' => 'Resend Verification Code',
+    'need_help_verification' => 'Need help with verification?',
+    'contact_support' => 'Contact Support',
+    'email_sent_to' => 'An email has been sent to',
+    'verify_now' => 'Verify Now',
+    'did_not_receive_code' => 'Did not receive the code?',
 ];

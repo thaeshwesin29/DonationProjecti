@@ -57,4 +57,21 @@ return [
     'previous' => 'နောက်သို့',
     'next' => 'ရှေ့သို့',
     'submit_charity_application' => 'လျှောက်လွှာတင်ပါ',
+
+    // Email verification related keys
+    'email_verification' => 'အီးမေးလ် အတည်ပြုခြင်း',
+    'verify_email' => 'သင့်အီးမေးလ်ကို အတည်ပြုပါ',
+    'verification_instructions' => 'သင့်အီးမေးလ်သို့ ပို့ထားသော ၆ လုံးအတည်ပြုကုဒ်ကို ထည့်ပါ',
+    'verification_code' => 'အတည်ပြုကုဒ်',
+    'code_placeholder' => '••••••',
+    'verify_account' => 'အကောင့်အတည်ပြုပါ',
+    'didnt_receive_code' => 'ကုဒ်မရရှိပါက',
+    'resend_code' => 'အတည်ပြုကုဒ်ကို ထပ်မံပို့ပါ',
+    'need_help_verification' => 'အတည်ပြုခြင်းအတွက် အကူအညီလိုပါသလား?',
+    'contact_support' => 'ထောက်ပံ့မှုဆက်သွယ်ရန်',
+    'email_sent_to' => 'အတည်ပြုကုဒ်ကို ပို့ပြီးပါပြီ -',
+    'expire_in' => 'သက်တမ်းကုန်ဆုံးမည့် အချိန်',
+    'enter_6_digit_code' => '၆ လုံးအတည်ပြုကုဒ်ကို ထည့်ပါ',
+    'verify_now' => 'အတည်ပြုမည်',
+    'did_not_receive_code' => 'ကုဒ်မရရှိပါက',
 ];
