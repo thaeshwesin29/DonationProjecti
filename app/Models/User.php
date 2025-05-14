@@ -110,4 +110,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Campaign::class, 'approved_by', 'id');
     }
+
+    public function charities()
+    {
+        return $this->belongsToMany(Charity::class,'charity_users','user_id','charity_id');
+    }
 }
