@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return array (
   'ZERO' => 0,
   'ONE' => 1,
   'TWO' => 2,
@@ -18,4 +18,5 @@ return array(
   'ACCOUNT_ACTIVATED' => 'account_activated',
   'ROLE_PERM_ASSIGN' => 'role_perm_assign',
   'USER_ROLE_PERM_DEL' => 'USER_ROLE_PERM_DEL',
+  'UPDATE' => 'update',
 );

@@ -5,7 +5,7 @@
     <div class="flex items-center space-x-4">
 
         <!-- Search -->
-        <input type="text" placeholder="Search..." class="px-3 py-1 rounded border border-gray-300" />
+        {{-- <input type="text" placeholder="Search..." class="px-3 py-1 rounded border border-gray-300" /> --}}
 
         <!-- Notification Icon -->
         <div class="relative group">
