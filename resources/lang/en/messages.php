@@ -35,4 +35,26 @@ return [
     'make' => 'Make a Difference Today',
     'hero_content' => 'Your support brings hope, healing, and life-saving care to those in need. Together, we can change lives.',
     'donate_now' => 'Donate Now',
+
+    'charity_name' => 'Charity Name',
+    'charity_name_placeholder' => 'Enter charity name',
+    'charitable_purpose' => 'Charitable Purpose(s)',
+    'charitable_purpose_placeholder' => 'Describe the charity\'s purpose and public benefit',
+    'contact_email' => 'Contact Email',
+    'contact_email_placeholder' => 'contact@example.com',
+    'date_of_establishment' => 'Date of Establishment',
+    'website_url' => 'Website URL',
+    'website_url_placeholder' => 'https://example.org',
+    'charity_address' => 'Address',
+    'charity_address_placeholder' => 'Physical address or headquarters location',
+    'governing_document' => 'Governing Document (upload PDF)',
+    'upload_charity_images' => 'Upload Charity Images',
+
+    // Add to existing array
+    'create_charity' => 'Create a New Charity',
+    'basic_info' => 'Basic Info',
+    'details_documents' => 'Details & Documents',
+    'previous' => 'Previous',
+    'next' => 'Next',
+    'submit_charity_application' => 'Submit Charity Application',
 ];

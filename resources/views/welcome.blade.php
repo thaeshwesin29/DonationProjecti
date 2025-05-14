@@ -8,5 +8,4 @@
     @include('partials.category')
 
     @include('partials.feature-charity-campaigns')
-
 @endsection

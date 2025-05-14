@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\XSSProtection;
 
+use App\Http\Controllers\HomeController;
 use App\Http\Middleware\AdminMiddleware;
 use Laravel\Socialite\Facades\Socialite;
 use App\Http\Middleware\LocaleMiddleware;
@@ -10,32 +11,44 @@ use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Web\RoleController;
 use App\Http\Controllers\Web\adminController;
+use App\Http\Controllers\FundraiserController;
 use App\Http\Controllers\Web\MessageController;
 use App\Http\Controllers\Web\PaymentController;
 use App\Http\Controllers\CampaignDetailController;
+use App\Http\Controllers\Web\Admin\UserController;
 use App\Http\Controllers\Web\PermissionController;
 use App\Http\Controllers\Auth\SocialAuthController;
-use App\Http\Controllers\Web\Admin\CategoryController;
+
 
 use App\Http\Controllers\Auth\RegisteredUserController;
-use App\Http\Controllers\Web\Admin\UserController;
-
-use App\Http\Controllers\FundraiserController;
-use App\Http\Controllers\CharityController;
-use App\Http\Controllers\CampaignController;
 
 
 
-Route::get('/', function () {
-    return view('welcome');
-})->middleware([LocaleMiddleware::class])->name('home');
+
+// Route::get('/', function () {
+//     return view('welcome');
+// })->middleware([LocaleMiddleware::class])->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('welcome');
+use App\Http\Controllers\Web\Admin\CharityController;
+
+
+
+
+
+
+use App\Http\Controllers\Web\Admin\CampaignController;
+use App\Http\Controllers\Web\Admin\CategoryController;
+use App\Http\Controllers\Auth\RegisteredUserController;
+
+Route::get('/', [HomeController::class, 'index'])->middleware([LocaleMiddleware::class])->name('welcome');
+
 
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified', LocaleMiddleware::class])->name('dashboard');
- // Verification routes
- Route::get('/verify-email-form', [RegisteredUserController::class, 'showVerificationForm'])->name('verify.email.form');
- Route::post('/verify-email', [RegisteredUserController::class, 'verifyCode'])->name('verify.email.submit');
+// Verification routes
+Route::get('/verify-email-form', [RegisteredUserController::class, 'showVerificationForm'])->name('verify.email.form');
+Route::post('/verify-email', [RegisteredUserController::class, 'verifyCode'])->name('verify.email.submit');
 
 //socialite routes
 Route::get('/auth/{provider}/redirect', [SocialAuthController::class, 'redirect']);
@@ -135,6 +148,7 @@ Route::get('/personal-campaigns', [CampaignController::class, 'viewPersonal'])->
 Route::get('/charity-campaigns', [CampaignController::class, 'viewCharity'])->name('charityCampagins');
 Route::get('/charityCauses-campaigns', [CampaignController::class, 'charityCauses'])->name('charityCauses');
 
+
 Route::middleware([LocaleMiddleware::class])->group(function () {
     Route::get('/personal-campaigns', [CampaignController::class, 'viewPersonal'])->name('personalCampagins');
     Route::get('/charity-campaigns', [CampaignController::class, 'viewCharity'])->name('charityCampagins');
@@ -144,22 +158,26 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
     Route::get('/campaignUpdate', [CampaignDetailController::class, 'campaignUpdate'])->name('campaignUpdate');
     Route::get('/campaignDonation', [CampaignDetailController::class, 'campaignDonation'])->name('campaignDonation');
     Route::get('/donateForm', [CampaignDetailController::class, 'donateForm'])->name('donateForm');
+
+    Route::get('/fundraiser', [FundraiserController::class, 'FundHeroSection'])->name('fundraiser.hero');
+    Route::get('/startFundraiser', [FundraiserController::class, 'StartFundraiser'])->name('startFundraiser');
+    Route::get('/personal-fundraiser/create', [FundraiserController::class, 'PersonalFundraiser'])->name('personalFundraiser.create');
+    Route::get('/charity-fundraiser/create', [FundraiserController::class, 'CharityFundraiser'])->name('charityFundraiser.create');
+    Route::get('/new-charity', [CharityController::class, 'create'])->name('new-charity');
+
 });
 
 
-Route::get('/fundraiser', [FundraiserController::class, 'FundHeroSection'])->name('fundraiser.hero');
-Route::get('/startFundraiser', [FundraiserController::class, 'StartFundraiser'])->name('startFundraiser');
-Route::get('/personal-fundraiser/create', [FundraiserController::class, 'PersonalFundraiser'])->name('personalFundraiser.create');
-Route::get('/charity-fundraiser/create', [FundraiserController::class, 'CharityFundraiser'])->name('charityFundraiser.create');
-
-
 // Create New Charity Route
-Route::get('/new-charity', [CharityController::class, 'create'])->name('new-charity');
 
 
 //feat: category module
-Route::middleware(['auth','admin'])->group(function () {
+Route::middleware(['auth', 'admin'])->group(function () {
     Route::resource('categories', CategoryController::class);
     Route::resource('users', UserController::class);
+
+    Route::resource('campaigns', CampaignController::class);
+    Route::resource('charities', CharityController::class);
+
 });
 require __DIR__ . '/auth.php';

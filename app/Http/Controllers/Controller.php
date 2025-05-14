@@ -37,7 +37,7 @@ abstract class Controller
     protected $ddlModel;
     protected $confService;
     protected $relModels;
-    
+
     protected string $model;
 
     public function __construct(
