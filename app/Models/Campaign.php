@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -35,5 +36,10 @@ class Campaign extends Model
     public function charities()
     {
         return $this->belongsToMany(Charity::class, 'campaign_charities');
+    }
+
+    public function donations(): HasMany
+    {
+        return $this->hasMany(Donation::class, 'campaign_id', 'id');
     }
 }

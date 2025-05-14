@@ -20,7 +20,7 @@ use App\Http\Controllers\Web\PermissionController;
 use App\Http\Controllers\Auth\SocialAuthController;
 
 
-use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\Web\Admin\CharityController;
 
 
 
@@ -29,14 +29,13 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 //     return view('welcome');
 // })->middleware([LocaleMiddleware::class])->name('home');
 Route::get('/', [HomeController::class, 'index'])->name('welcome');
-use App\Http\Controllers\Web\Admin\CharityController;
-
-
-
-
-
-
 use App\Http\Controllers\Web\Admin\CampaignController;
+
+
+
+
+
+
 use App\Http\Controllers\Web\Admin\CategoryController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 
@@ -57,7 +56,7 @@ Route::get('/auth/{provider}/callback', [SocialAuthController::class, 'callback'
 Route::post('/change-language', [LocaleController::class, 'changePost'])->name('language.change.post');
 
 
-Route::middleware('auth', 'log-request')->group(function () {
+Route::middleware(['auth', 'log-request'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
