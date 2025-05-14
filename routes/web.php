@@ -22,23 +22,15 @@ use App\Http\Controllers\Web\Admin\CategoryController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 
 
-// Route::get('/', function () {
-//     return view('welcome');
-// })->middleware([LocaleMiddleware::class])->name('home');
-Route::get('/', [HomeController::class, 'index'])->name('welcome');
+
+
 use App\Http\Controllers\Web\Admin\UserController;
 
 use App\Http\Controllers\FundraiserController;
 use App\Http\Controllers\CharityController;
 use App\Http\Controllers\CampaignController;
 
-
-
-
-
-Route::get('/', function () {
-    return view('welcome');
-})->middleware([LocaleMiddleware::class])->name('home');
+Route::get('/', [HomeController::class, 'index'])->middleware([LocaleMiddleware::class])->name('welcome');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
