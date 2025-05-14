@@ -20,10 +20,6 @@
             </span>
         </a>
 
-        <!-- Desktop Menu -->
-        <div class="hidden md:flex flex-wrap items-center gap-x-6 gap-y-2 {{ app()->getLocale() === 'mm' ? 'text-base' : '' }}">
-            <a href="{{ route('personalCampagins') }}" class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.campaigns') }}</a>
-            <a href="#fundraiser" class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.fundraiser') ?? 'Fundraiser' }}</a>
 
         <div class="hidden md:flex flex-wrap items-center gap-x-6 gap-y-2 {{ app()->getLocale() === 'mm' ? 'text-base' : '' }}">
             <a href="{{ route('personalCampagins') }}" class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.campaigns') }}</a>
@@ -52,10 +48,6 @@
         <!-- Auth & Hamburger -->
         <div class="flex items-center space-x-4">
             @guest
-
-                <a href="{{ route('login') }}" class="text-gray-600 hover:text-teal-600 no-underline">{{ __('messages.login') }}</a>
-                <a href="{{ route('register') }}" class="text-gray-600 hover:text-teal-600 no-underline">{{ __('messages.register') }}</a>
-
 
                 <a href="{{ route('login') }}" class="text-gray-600 hover:text-teal-600 no-underline">{{ __('messages.login') }}</a>
                 <a href="{{ route('register') }}" class="text-gray-600 hover:text-teal-600 no-underline">{{ __('messages.register') }}</a>
