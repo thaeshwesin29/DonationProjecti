@@ -35,8 +35,8 @@ class DatabaseSeeder extends Seeder
             PermissionRole::class,
             MessageSeeder::class,
             CategorySeeder::class,
+            CharitySeeder::class,
             CampaignSeeder::class,
-            CharitySeeder::class
         ]);
     }
 }
