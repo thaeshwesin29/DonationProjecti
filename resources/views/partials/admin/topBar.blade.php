@@ -4,8 +4,6 @@
 
     <div class="flex items-center space-x-4">
 
-        <!-- Search -->
-        <input type="text" placeholder="Search..." class="px-3 py-1 rounded border border-gray-300" />
 
         <!-- Notification Icon -->
         <div class="relative group">
@@ -39,7 +37,9 @@
         </a> --}}
 
         <!-- Admin Profile with Dropdown -->
+
         <div class="relative group" id="dropdownToggle">
+
             <div class="flex items-center space-x-2 bg-white px-3 py-2 rounded shadow cursor-pointer">
                 <div class="w-8 h-8 bg-gray-300 rounded-full"></div> <!-- Placeholder avatar -->
                 <span class="text-sm font-medium text-gray-700">
@@ -48,7 +48,9 @@
             </div>
 
             <!-- Dropdown Menu -->
+
             <div id="dropdownMenu" class="absolute right-0 mt-2 w-40 bg-white rounded shadow-lg text-sm text-gray-700 hidden z-50">
+
                 <a href="{{ url('/profile') }}" class="block px-4 py-2 hover:bg-gray-100">Profile</a>
                 <a href="{{ url('/settings') }}" class="block px-4 py-2 hover:bg-gray-100">Settings</a>
                 <form method="POST" action="{{ route('logout') }}">
@@ -59,6 +61,7 @@
         </div>
     </div>
 </div>
+
 <script>
     const toggle = document.getElementById('dropdownToggle');
     const menu = document.getElementById('dropdownMenu');
@@ -74,3 +77,4 @@
         }
     });
 </script>
+

@@ -20,6 +20,10 @@ use App\Http\Controllers\Web\PermissionController;
 use App\Http\Controllers\Auth\SocialAuthController;
 
 
+use App\Http\Controllers\Auth\RegisteredUserController;
+
+
+
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -31,11 +35,13 @@ use App\Http\Controllers\Web\Admin\CharityController;
 
 
 
+
 use App\Http\Controllers\Web\Admin\CampaignController;
 use App\Http\Controllers\Web\Admin\CategoryController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 
 Route::get('/', [HomeController::class, 'index'])->middleware([LocaleMiddleware::class])->name('welcome');
+
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -169,7 +175,9 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::resource('categories', CategoryController::class);
     Route::resource('users', UserController::class);
+
     Route::resource('campaigns', CampaignController::class);
     Route::resource('charities', CharityController::class);
+
 });
 require __DIR__ . '/auth.php';
