@@ -37,7 +37,7 @@
 
             <!-- Cards Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 w-full max-w-5xl">
-                @foreach ($categories as $index => $category)
+                {{-- @foreach ($categories as $index => $category)
                     @php
                         $emergencyNames = ['Emergency'];
                         $isEmergency = in_array($category->name, $emergencyNames);
@@ -48,7 +48,7 @@
                             class="h-20 w-20 mb-4 object-contain">
                         <h3 class="text-lg font-bold text-gray-800">{{ $category->name }}</h3>
                     </div>
-                @endforeach
+                @endforeach --}}
 
                 <!-- Hardcoded Emergency Cards -->
                 <div class="category-item bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center transition hover:shadow-xl"
