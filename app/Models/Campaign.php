@@ -31,4 +31,9 @@ class Campaign extends Model
     {
         return $this->belongsTo(User::class, 'approved_by', 'id');
     }
+
+    public function charities()
+    {
+        return $this->belongsToMany(Charity::class, 'campaign_charities');
+    }
 }
