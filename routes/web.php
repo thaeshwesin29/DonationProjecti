@@ -155,19 +155,17 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
     Route::get('/campaignUpdate', [CampaignDetailController::class, 'campaignUpdate'])->name('campaignUpdate');
     Route::get('/campaignDonation', [CampaignDetailController::class, 'campaignDonation'])->name('campaignDonation');
     Route::get('/donateForm', [CampaignDetailController::class, 'donateForm'])->name('donateForm');
+
+    Route::get('/fundraiser', [FundraiserController::class, 'FundHeroSection'])->name('fundraiser.hero');
+    Route::get('/startFundraiser', [FundraiserController::class, 'StartFundraiser'])->name('startFundraiser');
+    Route::get('/personal-fundraiser/create', [FundraiserController::class, 'PersonalFundraiser'])->name('personalFundraiser.create');
+    Route::get('/charity-fundraiser/create', [FundraiserController::class, 'CharityFundraiser'])->name('charityFundraiser.create');
+    Route::get('/new-charity', [CharityController::class, 'create'])->name('new-charity');
+
 });
 
 
-
-
-Route::get('/fundraiser', [FundraiserController::class, 'FundHeroSection'])->name('fundraiser.hero');
-Route::get('/startFundraiser', [FundraiserController::class, 'StartFundraiser'])->name('startFundraiser');
-Route::get('/personal-fundraiser/create', [FundraiserController::class, 'PersonalFundraiser'])->name('personalFundraiser.create');
-Route::get('/charity-fundraiser/create', [FundraiserController::class, 'CharityFundraiser'])->name('charityFundraiser.create');
-
-
 // Create New Charity Route
-Route::get('/new-charity', [CharityController::class, 'create'])->name('new-charity');
 
 
 //feat: category module

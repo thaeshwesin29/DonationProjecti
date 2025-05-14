@@ -35,4 +35,26 @@ return [
     'make' => 'ယနေ့ ကွဲပြားခြားနားမှုကို ပြုလုပ်ပါ',
     'hero_content' => 'သင်၏အကူအညီသည် လိုအပ်သူများအတွက် မျှော်လင့်ချက်၊ ကုသမှုနှင့် အသက်ကယ်စောင့်ရှောက်မှုကို ယူဆောင်လာပါသည်။ အတူတကွ၊ ကျွန်ုပ်တို့သည် ဘဝများကို ပြောင်းလဲနိုင်သည်။',
     'donate_now' => 'ယခုလှူဒါန်းပါ',
+
+    'charity_name' => 'အသင်း၏အမည်',
+    'charity_name_placeholder' => 'အကျိုးအမြတ်မယူသောအသင်းအမည်ကိုထည့်ပါ',
+    'charitable_purpose' => 'ကျေးဇူးပြုလိုသောရည်ရွယ်ချက်(များ)',
+    'charitable_purpose_placeholder' => 'အသင်း၏ရည်ရွယ်ချက်နှင့် အများပြည်သူအကျိုးကျေးဇူးကို ဖော်ပြပါ',
+    'contact_email' => 'ဆက်သွယ်ရန်အီးမေးလ်',
+    'contact_email_placeholder' => 'contact@example.com',
+    'date_of_establishment' => 'တည်ထောင်သည့်နေ့စွဲ',
+    'website_url' => 'ဝက်ဘ်ဆိုက်လိပ်စာ',
+    'website_url_placeholder' => 'https://example.org',
+    'charity_address' => 'လိပ်စာ',
+    'charity_address_placeholder' => 'ရုပ်ပိုင်းလိပ်စာ သို့မဟုတ် ရုံးချုပ်တည်နေရာ',
+    'governing_document' => 'အုပ်ချုပ်ရေးစာရွက်စာတမ်း (PDF တင်ပါ)',
+    'upload_charity_images' => 'အသင်း၏ပုံများတင်ပါ',
+
+    // Add to existing array
+    'create_charity' => 'အသစ်ဖန်တီးရန်',
+    'basic_info' => 'အခြေခံအချက်အလက်',
+    'details_documents' => 'အသေးစိတ်နှင့်စာရွက်စာတမ်းများ',
+    'previous' => 'နောက်သို့',
+    'next' => 'ရှေ့သို့',
+    'submit_charity_application' => 'လျှောက်လွှာတင်ပါ',
 ];
