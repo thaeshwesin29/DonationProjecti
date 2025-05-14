@@ -8,7 +8,6 @@ use App\Http\Middleware\AdminMiddleware;
 use Laravel\Socialite\Facades\Socialite;
 use App\Http\Middleware\LocaleMiddleware;
 use App\Http\Controllers\LocaleController;
-use App\Http\Controllers\CharityController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Web\RoleController;
 use App\Http\Controllers\Web\adminController;
@@ -27,14 +26,13 @@ use App\Http\Controllers\Auth\SocialAuthController;
 //     return view('welcome');
 // })->middleware([LocaleMiddleware::class])->name('home');
 Route::get('/', [HomeController::class, 'index'])->name('welcome');
+use App\Http\Controllers\Web\Admin\CharityController;
+
+
+
+
+
 use App\Http\Controllers\Web\Admin\CampaignController;
-
-
-
-use App\Http\Controllers\Web\Admin\UserController;
-
-
-
 use App\Http\Controllers\Web\Admin\CategoryController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 
@@ -175,5 +173,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::resource('categories', CategoryController::class);
     Route::resource('users', UserController::class);
     Route::resource('campaigns', CampaignController::class);
+    Route::resource('charities', CharityController::class);
 });
 require __DIR__ . '/auth.php';

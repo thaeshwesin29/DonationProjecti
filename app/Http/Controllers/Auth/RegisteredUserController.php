@@ -106,6 +106,7 @@ class RegisteredUserController
         // Mark the user as verified (if applicable)
         $user->update([
             'is_verified' => true,
+            'email_verified_at' => now(),
         ]);
 
         // Log in the user
