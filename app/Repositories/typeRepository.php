@@ -10,7 +10,10 @@ class typeRepository extends baseRepository implements typeInterface
 {
     public function __construct()
     {
-        parent::__construct(class_basename("type"));
+
+        parent::__construct(class_basename("Type"));
+
+
     }
     public function gettypebyId($typeId)
     {

@@ -1,5 +1,5 @@
 <!-- Add Google Font for Myanmar -->
-@if(app()->getLocale() === 'mm')
+@if (app()->getLocale() === 'mm')
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar&display=swap" rel="stylesheet">
     <style>
         body {
@@ -14,17 +14,25 @@
         <!-- Logo -->
         <a href="/" class="flex items-center space-x-2 no-underline">
             <img src="{{ asset('images/givemm.png') }}" alt="Logo" class="h-10 w-10">
-            <span class="text-xl font-bold text-teal-600
+            <span
+                class="text-xl font-bold text-teal-600
                 {{ app()->getLocale() === 'mm' ? 'text-lg tracking-wide leading-snug' : '' }}">
                 {{ __('messages.name') }}
             </span>
         </a>
 
-        <div class="hidden md:flex flex-wrap items-center gap-x-6 gap-y-2 {{ app()->getLocale() === 'mm' ? 'text-base' : '' }}">
-            <a href="{{ route('personalCampagins') }}" class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.campaigns') }}</a>
-            <a href="{{ route('fundraiser.hero') }}" class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.fundraiser') ?? 'Fundraiser' }}</a>
-            <a href="#about" class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.about') ?? 'About Us' }}</a>
-            <a href="#contact" class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.contact') ?? 'Contact' }}</a>
+        <!-- Desktop Menu -->
+
+        <div
+            class="hidden md:flex flex-wrap items-center gap-x-6 gap-y-2 {{ app()->getLocale() === 'mm' ? 'text-base' : '' }}">
+            <a href="{{ route('personalCampagins') }}"
+                class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.campaigns') }}</a>
+            <a href="{{ route('fundraiser.hero') }}"
+                class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.fundraiser') ?? 'Fundraiser' }}</a>
+            <a href="#about"
+                class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.about') ?? 'About Us' }}</a>
+            <a href="#contact"
+                class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.contact') ?? 'Contact' }}</a>
 
             <!-- Language Switch -->
             <form action="{{ route('language.change.post') }}" method="POST" style="display: inline;">
@@ -35,7 +43,6 @@
                     <option value="mm" {{ app()->getLocale() === 'mm' ? 'selected' : '' }}>Myanmar</option>
                 </select>
             </form>
-
 
             <!-- Search -->
             <form action="/search" method="GET" class="relative">
@@ -49,8 +56,11 @@
         <div class="flex items-center space-x-4">
             @guest
 
-                <a href="{{ route('login') }}" class="text-gray-600 hover:text-teal-600 no-underline">{{ __('messages.login') }}</a>
-                <a href="{{ route('register') }}" class="text-gray-600 hover:text-teal-600 no-underline">{{ __('messages.register') }}</a>
+                <a href="{{ route('login') }}"
+                    class="text-gray-600 hover:text-teal-600 no-underline">{{ __('messages.login') }}</a>
+                <a href="{{ route('register') }}"
+                    class="text-gray-600 hover:text-teal-600 no-underline">{{ __('messages.register') }}</a>
+
 
             @endguest
 
@@ -74,10 +84,13 @@
     <!-- Mobile Menu -->
     <div x-show="isOpen" @click.away="isOpen = false"
         class="md:hidden px-4 pb-4 space-y-3 bg-white shadow transition-all duration-300">
-        <a href="{{ route('personalCampagins') }}" class="block text-gray-700 hover:text-teal-600">{{ __('messages.campaigns') }}</a>
-        <a href="#fundraiser" class="block text-gray-700 hover:text-teal-600">{{ __('messages.fundraiser') ?? 'Fundraiser' }}</a>
+        <a href="{{ route('personalCampagins') }}"
+            class="block text-gray-700 hover:text-teal-600">{{ __('messages.campaigns') }}</a>
+        <a href="#fundraiser"
+            class="block text-gray-700 hover:text-teal-600">{{ __('messages.fundraiser') ?? 'Fundraiser' }}</a>
         <a href="#about" class="block text-gray-700 hover:text-teal-600">{{ __('messages.about') ?? 'About Us' }}</a>
-        <a href="#contact" class="block text-gray-700 hover:text-teal-600">{{ __('messages.contact') ?? 'Contact' }}</a>
+        <a href="#contact"
+            class="block text-gray-700 hover:text-teal-600">{{ __('messages.contact') ?? 'Contact' }}</a>
         <form action="/search" method="GET" class="relative">
             <input type="search" name="q" placeholder="{{ __('messages.search') ?? 'Search...' }}"
                 class="w-full pl-9 pr-3 py-1.5 text-sm border border-gray-300 rounded-md focus:ring-teal-500 focus:border-teal-500" />

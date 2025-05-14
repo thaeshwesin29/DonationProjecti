@@ -1,14 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('layouts.admin')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-
-<body class="bg-gray-200 flex justify-center items-center h-screen">
+@section('content')
+@include('partials.admin.topBar')
+<div class="bg-gray-200 flex justify-center items-center h-screen">
     @forelse ($categories as $category)
         <div class="bg-white p-4 m-2 rounded shadow-md w-1/3 text-center">
             <h2 class="text-xl font-bold">{{ $category->name }}</h2>
@@ -26,6 +20,5 @@
             <span>No categories available</span>
         </div>
     @endforelse
-</body>
-
-</html>
+    </div>
+@endsection
