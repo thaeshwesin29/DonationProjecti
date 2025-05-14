@@ -10,7 +10,7 @@ class mediaRepository extends baseRepository implements mediaInterface
 {
     public function __construct()
     {
-        parent::__construct(class_basename("media"));
+        parent::__construct(class_basename("Media"));
     }
     public function getmediabyId($mediaId)
     {
