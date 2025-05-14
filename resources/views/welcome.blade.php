@@ -5,7 +5,7 @@
     @include('partials.status')
     @include('partials.feature-campaigns')
 
-    @include('partials.category')
+    @include('partials.category', ['categories' => $categories])
 
     @include('partials.feature-charity-campaigns')
 @endsection

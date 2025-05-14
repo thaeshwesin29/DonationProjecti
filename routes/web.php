@@ -21,19 +21,7 @@ use App\Http\Controllers\Web\PermissionController;
 
 use App\Http\Controllers\Auth\SocialAuthController;
 
-
-
-// Route::get('/', function () {
-//     return view('welcome');
-// })->middleware([LocaleMiddleware::class])->name('home');
-Route::get('/', [HomeController::class, 'index'])->name('welcome');
 use App\Http\Controllers\Web\Admin\CampaignController;
-
-
-
-use App\Http\Controllers\Web\Admin\UserController;
-
-
 
 use App\Http\Controllers\Web\Admin\CategoryController;
 use App\Http\Controllers\Auth\RegisteredUserController;
