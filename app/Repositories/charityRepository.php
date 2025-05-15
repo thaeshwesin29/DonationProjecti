@@ -5,17 +5,17 @@ namespace App\Repositories;
 use App\Models\Role;
 use App\Contracts\roleInterface;
 use Illuminate\Support\Collection;
-use App\Contracts\campaignInterface;
+use App\Contracts\charityInterface;
 
 
-class campaignRepository extends baseRepository implements campaignInterface
+class charityRepository extends baseRepository implements charityInterface
 {
     public function __construct()
     {
-        parent::__construct(class_basename("Campaign"));
+        parent::__construct(class_basename("Charity"));
     }
-    public function getcampaignbyId($campaignId)
+    public function getcharitybyId($charityId)
     {
-        return $this->currentModel->find($campaignId);
+        return $this->currentModel->find($charityId);
     }
 }

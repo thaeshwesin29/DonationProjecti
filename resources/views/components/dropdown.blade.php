@@ -40,7 +40,7 @@ default => $width,
                 <li>
                     <a href="javascript:void(0);"
                         class="block px-4 py-2 text-sm text-gray-700"
-                        :class="selected.some(option => option.value === '{{ $value }}') ? 'bg-blue-500 text-white' : ''"
+                        {{-- :class="selected.some(option => option.value === '{{ $value }}') ? 'bg-blue-500 text-white' : ''" --}}
                         @click.prevent="
                            let selectedOption = { value: '{{ $value }}', label: '{{ $label }}' };
                            if (selected.some(option => option.value === '{{ $value }}')) {

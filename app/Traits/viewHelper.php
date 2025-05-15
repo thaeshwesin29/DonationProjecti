@@ -38,4 +38,12 @@ trait viewHelper
     {
         return strtolower(class_basename($className));
     }
+
+    protected function resolveModelClass($key)
+    {
+        // Adjust the model namespace if your models are elsewhere
+        $modelNamespace = 'App\\Models\\';
+        $className = ucfirst($key); // turns 'user' into 'User'
+        return $modelNamespace . $className;
+    }
 }
