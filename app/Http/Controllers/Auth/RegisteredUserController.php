@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Auth;
 
 use App\Models\User;
 use App\Services\users;
+use App\Traits\HasMessage;
+use App\Traits\HasCustomVariables;
 use Illuminate\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rules;
@@ -28,6 +30,14 @@ class RegisteredUserController
     //     $this->userService = $userService;
     // }
 
+    use HasCustomVariables;
+    use HasMessage;
+
+    public function __construct()
+    {
+        $this->initCustomVariables();
+        $this->initCustomMessages();
+    }
 
     public function create(): View
     {
@@ -90,13 +100,15 @@ class RegisteredUserController
         $stored = Redis::get("register:{$request->email}");
 
         if (!$stored) {
-            return back()->withErrors(['email' => 'Verification session expired. Please register again.']);
+             return redirect()->back()->withErrors([
+            'email' => $this->getMessage($this->SESSION_EXPIRED)
+        ]);
         }
 
         $data = json_decode($stored, true);
 
         if ($data['code'] !== $request->verification_code) {
-            return back()->withErrors(['verification_code' => 'Invalid verification code.']);
+            return back()->withErrors(['verification_code' => $this->getMessage($this->INVALID_CODE)]);
         }
 
         // Create the user in database
@@ -105,7 +117,7 @@ class RegisteredUserController
             'email'             => $data['email'],
             'password'          => $data['password'],
             'email_verified_at' => now(),
-            'is_verified'       => true, 
+            'is_verified'       => true,
         ]);
 
         // Cleanup Redis
@@ -119,5 +131,45 @@ class RegisteredUserController
 
         return redirect()->route('dashboard');
     }
+
+    public function resendCode(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email',
+        ]);
+
+        //  Rate-limit check
+        $key = "resend_limit:{$request->email}";
+        if (Redis::exists($key)) {
+            return redirect()->back()->withErrors([
+            'email' => $this->getMessage($this->RATE_LIMITED)
+        ]);
+        }
+        Redis::setex($key, 45, true); // 45 second cooldown
+
+        // 🔍 Check if registration data still exists
+        $stored = Redis::get("register:{$request->email}");
+
+        if (!$stored) {
+             return redirect()->back()->withErrors([
+            'email' => $this->getMessage($this->SESSION_EXPIRED)
+        ]);
+        }
+
+        $data = json_decode($stored, true);
+
+        // 🔄 Generate new verification code
+        $newCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+        $data['code'] = $newCode;
+
+        // 💾 Save updated data back to Redis (with reset 1-minute expiration)
+        Redis::setex("register:{$request->email}", 60, json_encode($data));
+
+        // ✉️ Send email
+        Mail::to($request->email)->send(new VerificationCodeMail($newCode));
+
+        return redirect()->back()->with('success', $this->getMessage($this->CODE_RESENT));
+    }
+
 
 }
