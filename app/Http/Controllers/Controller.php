@@ -59,6 +59,7 @@ abstract class Controller
      */
     public function index()
     {
+
         // Gate::authorize('view', $this->model);
         $cacheKey = $this->getClassBaseName($this->service) . '_index_data';
 
@@ -67,9 +68,11 @@ abstract class Controller
             $data = [];
             $serviceName = strtolower(class_basename($this->service));
             $data[$serviceName] = $this->service->all($this->relModels);
+
             if ($this->adminPage) {
                 $data['roleDropdown'] = $this->getDataByModel(Role::class);
                 $data['permissionDropdown'] = $this->getDataByModel(Permission::class);
+
             }
             return $data;
         });
@@ -105,6 +108,11 @@ abstract class Controller
     }
 
     public function edit($id)
+    {
+        $data = $this->service->findById($id);
+        return view($this->getBladePath(), compact('data'));
+    }
+    public function show($id)
     {
         $data = $this->service->findById($id);
         return view($this->getBladePath(), compact('data'));
