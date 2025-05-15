@@ -33,6 +33,7 @@ Route::get('/dashboard', function () {
 // Verification routes
 Route::get('/verify-email-form', [RegisteredUserController::class, 'showVerificationForm'])->name('verify.email.form');
 Route::post('/verify-email', [RegisteredUserController::class, 'verifyCode'])->name('verify.email.submit');
+Route::post('/resend-code', [RegisteredUserController::class, 'resendCode'])->name('resend.code');
 
 //socialite routes
 Route::get('/auth/{provider}/redirect', [SocialAuthController::class, 'redirect']);
