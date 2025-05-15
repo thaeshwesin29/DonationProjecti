@@ -22,7 +22,7 @@ use App\Http\Controllers\Auth\SocialAuthController;
 use App\Http\Controllers\Web\Admin\CampaignController;
 
 use App\Http\Controllers\Web\Admin\CategoryController;
-use App\Http\Controllers\Auth\RegisteredUserController;
+
 
 Route::get('/', [HomeController::class, 'index'])->middleware([LocaleMiddleware::class])->name('welcome');
 
