@@ -41,33 +41,32 @@ class RegisteredUserController
      */
     public function store(Request $request): RedirectResponse
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
-        ]);
-
-        // Create the user (no verification code or flag in DB)
-        $user = User::create([
-            'name'     => $request->name,
-            'email'    => $request->email,
-            'password' => Hash::make($request->password),
         ]);
 
         // Generate a numeric 6-digit verification code
         $verificationCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
 
-        // Store the code in Redis for 1 minutes
-        Redis::setex("verify:{$user->email}", 600, $verificationCode);
+        // Store the user data + verification code in Redis for 1 minutes
+        $dataToStore = [
+            'name'     => $validated['name'],
+            'email'    => $validated['email'],
+            'password' => bcrypt($validated['password']),
+            'code'     => $verificationCode,
+        ];
 
-        // Send email with the verification code
-        Mail::to($user->email)->send(new VerificationCodeMail($verificationCode));
+        Redis::setex("register:{$validated['email']}", 60, json_encode($dataToStore));
 
-        event(new Registered($user));
+        // Send verification code via email
+        Mail::to($validated['email'])->send(new VerificationCodeMail($verificationCode));
 
-        // Redirect to verification form (pass email in query)
-        return redirect()->route('verify.email.form', ['email' => $user->email]);
+        // Redirect to verification page
+        return redirect()->route('verify.email.form', ['email' => $validated['email']]);
     }
+
 
     public function showVerificationForm(Request $request)
     {
@@ -87,34 +86,38 @@ class RegisteredUserController
             'verification_code' => 'required|string|size:6',
         ]);
 
-        $user = User::where('email', $request->email)->first();
+        // Retrieve from Redis
+        $stored = Redis::get("register:{$request->email}");
 
-        if (!$user) {
-            return back()->withErrors(['email' => 'User not found.']);
+        if (!$stored) {
+            return back()->withErrors(['email' => 'Verification session expired. Please register again.']);
         }
 
-        // Retrieve the verification code from Redis
-        $storedCode = Redis::get("verify:{$user->email}");
+        $data = json_decode($stored, true);
 
-        if (!$storedCode || $storedCode !== $request->verification_code) {
-            return back()->withErrors(['verification_code' => 'Invalid or expired verification code.']);
+        if ($data['code'] !== $request->verification_code) {
+            return back()->withErrors(['verification_code' => 'Invalid verification code.']);
         }
 
-        // Clear the Redis key
-        Redis::del("verify:{$user->email}");
-
-        // Mark the user as verified (if applicable)
-        $user->update([
-            'is_verified' => true,
+        // Create the user in database
+        $user = User::create([
+            'name'              => $data['name'],
+            'email'             => $data['email'],
+            'password'          => $data['password'],
             'email_verified_at' => now(),
+            'is_verified'       => true, 
         ]);
 
-        // Log in the user
+        // Cleanup Redis
+        Redis::del("register:{$request->email}");
+
+        // Log the user in
         Auth::login($user);
 
+        // Fire registration event
+        event(new Registered($user));
 
         return redirect()->route('dashboard');
-
-        return redirect(route('home', absolute: false));
     }
+
 }
