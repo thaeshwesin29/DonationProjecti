@@ -12,6 +12,11 @@ class WithdrawSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\Withdraw::factory(10)->create();
+        \App\Models\Withdraw::factory(10)->create()->each(function ($withdraw) {
+            $withdraw->transitions()->create([
+                'status' => fake()->randomElement(['processing','completed','sunpended','rejected']),
+                'amount' => $withdraw->amount
+            ]);
+        });
     }
 }
