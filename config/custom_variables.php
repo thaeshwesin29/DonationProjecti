@@ -22,4 +22,5 @@ return array (
   'RATE_LIMITED' => 'rate_limited',
   'SESSION_EXPIRED' => 'session_expired',
   'INVALID_CODE' => 'invalid_code',
+  'UPDATE' => 'update',
 );

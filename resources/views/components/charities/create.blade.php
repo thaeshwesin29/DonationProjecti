@@ -11,7 +11,7 @@
             <!-- Heading -->
             <h1
                 class="text-4xl font-extrabold text-center mb-12 bg-gradient-to-r from-teal-500 to-coral-400 text-transparent bg-clip-text">
-                Create a New Charity
+                {{ __('messages.create_charity') }}
             </h1>
 
             <!-- Step Progress Bar -->
@@ -33,7 +33,10 @@
         function charityForm() {
             return {
                 currentStep: 1,
-                steps: ["Basic Info", "Details & Documents"],
+                steps: [
+                    "{{ __('messages.basic_info') }}",
+                    "{{ __('messages.details_documents') }}"
+                ],
 
                 validateStep() {
                     const fields = {

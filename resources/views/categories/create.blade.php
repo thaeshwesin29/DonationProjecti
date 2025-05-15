@@ -1,22 +1,40 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="bg-gray-200 flex justify-center items-center h-screen">
-    <form action="{{ route('categories.store') }}" method="post">
-        @csrf
-        <div>
-            <label>Category Name</label>
-            <input type="text" name="name">
-            @error('name')
-                <div class="text-red-200">{{ $message }}</div>
-            @enderror
+@extends('layouts.admin')
+
+@section('content')
+    @include('partials.admin.topBar')
+
+    <section class="p-6">
+        <div class="max-w-xl mx-auto bg-white shadow-lg rounded-xl p-8">
+            <h2 class="text-2xl font-semibold text-slate-700 mb-6 text-center">Create New Category</h2>
+
+            <form action="{{ route('categories.store') }}" method="POST" class="space-y-4">
+                @csrf
+
+                {{-- Category Name Field --}}
+                <div>
+                    <label for="name" class="block text-sm font-medium text-slate-700">Category Name</label>
+                    <input
+                        type="text"
+                        name="name"
+                        id="name"
+                        value="{{ old('name') }}"
+                        class="mt-1 block w-full px-4 py-2 border border-slate-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 focus:outline-none"
+                        placeholder="Enter category name"
+                        required
+                    >
+                    @error('name')
+                        <p class="text-sm text-red-500 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                {{-- Submit Button --}}
+                <div class="flex justify-end">
+                    <button type="submit"
+                            class="px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                        Create
+                    </button>
+                </div>
+            </form>
         </div>
-        <button type="submit" class="border bg-blue-400 p-2 rounded-sm">Create</button>
-    </form>
-</body>
-</html>
+    </section>
+@endsection

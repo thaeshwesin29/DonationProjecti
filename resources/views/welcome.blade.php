@@ -3,9 +3,9 @@
 @section('content')
     @include('partials.hero')
     @include('partials.status')
-    @include('partials.feature-campaigns')
+    @include('partials.feature-campaigns', ['campaigns' => $campaigns])
 
-    @include('partials.category')
+    @include('partials.category', ['categories' => $categoryDropdown])
 
-    @include('partials.feature-charity-campaigns')
+    @include('partials.feature-charity-campaigns', ['campaigns' => $campaigns])
 @endsection

@@ -20,9 +20,9 @@ return new class extends Migration
             $table->tinyInteger('board_member');
             $table->date('established_date');
             $table->string('website_link',100)->nullable();
-            $table->string('company_email',100)->unique();
-            $table->string('company_phone',100);
-            $table->string('company_address');
+            $table->string('company_email',50)->unique();
+            $table->string('company_phone',50);
+            $table->string('company_address',100);
             $table->timestamps();
         });
     }

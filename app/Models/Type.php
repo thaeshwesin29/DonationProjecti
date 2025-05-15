@@ -15,4 +15,14 @@ class Type extends Model
     {
         return $this->hasMany(Media::class);
     }
+
+    public function donations(): HasMany
+    {
+        return $this->hasMany(Donation::class, 'type_id', 'id');
+    }
+
+    public function withdraws(): HasMany
+    {
+        return $this->hasMany(Withdraw::class, 'type_id', 'id');
+    }
 }
