@@ -19,24 +19,8 @@ use App\Http\Controllers\Web\Admin\UserController;
 use App\Http\Controllers\Web\PermissionController;
 use App\Http\Controllers\Auth\SocialAuthController;
 
-
-use App\Http\Controllers\Auth\RegisteredUserController;
-
-
-
-
-// Route::get('/', function () {
-//     return view('welcome');
-// })->middleware([LocaleMiddleware::class])->name('home');
-Route::get('/', [HomeController::class, 'index'])->name('welcome');
-use App\Http\Controllers\Web\Admin\CharityController;
-
-
-
-
-
-
 use App\Http\Controllers\Web\Admin\CampaignController;
+
 use App\Http\Controllers\Web\Admin\CategoryController;
 
 
@@ -49,6 +33,7 @@ Route::get('/dashboard', function () {
 // Verification routes
 Route::get('/verify-email-form', [RegisteredUserController::class, 'showVerificationForm'])->name('verify.email.form');
 Route::post('/verify-email', [RegisteredUserController::class, 'verifyCode'])->name('verify.email.submit');
+Route::post('/resend-code', [RegisteredUserController::class, 'resendCode'])->name('resend.code');
 
 //socialite routes
 Route::get('/auth/{provider}/redirect', [SocialAuthController::class, 'redirect']);
@@ -57,7 +42,7 @@ Route::get('/auth/{provider}/callback', [SocialAuthController::class, 'callback'
 Route::post('/change-language', [LocaleController::class, 'changePost'])->name('language.change.post');
 
 
-Route::middleware('auth', 'log-request')->group(function () {
+Route::middleware(['auth', 'log-request'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');

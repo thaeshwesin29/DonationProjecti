@@ -37,12 +37,14 @@ abstract class Controller
     protected $ddlModel;
     protected $confService;
     protected $relModels;
+    protected $dropDownData;
 
     protected string $model;
 
     public function __construct(
         $service,
         bool $isAdminPage = false,
+        array $dropDownData = [],
         array $getRelModels = [],
     ) {
         // Assigning the custom variables
@@ -50,6 +52,7 @@ abstract class Controller
         $this->initCustomMessages();
         $this->service = $service;
         $this->adminPage = $isAdminPage;
+        $this->dropDownData = $dropDownData ?? [];
         $this->bladeFolder = $isAdminPage ? $this->ADMIN : class_basename($this->service);
         $this->relModels = $getRelModels;
     }
@@ -69,19 +72,32 @@ abstract class Controller
             $serviceName = strtolower(class_basename($this->service));
             $data[$serviceName] = $this->service->all($this->relModels);
 
+            // Dynamically resolve dropdowns from string keys
+            if (!empty($this->dropDownData)) {
+                foreach ($this->dropDownData as $modelKey) {
+                    $modelClass = $this->resolveModelClass($modelKey);
+                    if ($modelClass && class_exists($modelClass)) {
+                        $data[$modelKey . 'Dropdown'] = $this->getDataByModel($modelClass);
+                    }
+                }
+            }
+
             if ($this->adminPage) {
                 $data['roleDropdown'] = $this->getDataByModel(Role::class);
                 $data['permissionDropdown'] = $this->getDataByModel(Permission::class);
 
             }
+
             return $data;
         });
 
         if ($this->isApiRequest()) {
             return $this->apiResponse($viewData);
         }
+        // dd($viewData);
         return view($this->getBladePath(), $viewData);
     }
+
 
     public function create()
     {

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\campaigns;
 use App\Services\categories;
 use App\Services\users;
 use App\Traits\HasCustomVariables;
@@ -14,12 +15,15 @@ class HomeController extends Controller
     use HasMessage;
     protected $user;
     protected $relModels;
-    public function __construct(categories $user)
+    protected $dropDownData;
+    protected $campaigns;
+    public function __construct(campaigns $campaigns)
     {
         $this->initCustomVariables();
         $this->initCustomMessages();
-        $this->user = $user;
-        $this->relModels = ['roles', 'permissions'];
-        parent::__construct($this->user, $this->FALSE, []);
+        $this->campaigns = $campaigns;
+        $this->relModels = ['category', 'user', 'approvedBy'];
+        $this->dropDownData = ['category'];
+        parent::__construct($this->campaigns, $this->FALSE, $this->dropDownData, $this->relModels);
     }
 }

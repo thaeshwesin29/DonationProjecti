@@ -18,5 +18,9 @@ return array (
   'ACCOUNT_ACTIVATED' => 'account_activated',
   'ROLE_PERM_ASSIGN' => 'role_perm_assign',
   'USER_ROLE_PERM_DEL' => 'USER_ROLE_PERM_DEL',
+  'CODE_RESENT' => 'code_resent',
+  'RATE_LIMITED' => 'rate_limited',
+  'SESSION_EXPIRED' => 'session_expired',
+  'INVALID_CODE' => 'invalid_code',
   'UPDATE' => 'update',
 );

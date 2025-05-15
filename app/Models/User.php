@@ -113,6 +113,26 @@ class User extends Authenticatable
 
     public function charities()
     {
-        return $this->belongsToMany(Charity::class,'charity_users','user_id','charity_id');
+        return $this->belongsToMany(Charity::class, 'charity_users', 'user_id', 'charity_id');
+    }
+
+    public function donations(): HasMany
+    {
+        return $this->hasMany(Donation::class, 'user_id', 'id');
+    }
+    
+     public function checkedDonations(): HasMany
+    {
+        return $this->hasMany(Donation::class, 'checked_by', 'id');
+    }
+    
+    public function withdraws(): HasMany
+    {
+        return $this->hasMany(Withdraw::class, 'user_id', 'id');
+    }
+    
+    public function issuedWithdraws(): HasMany
+    {
+        return $this->hasMany(Withdraw::class, 'issued_by', 'id');
     }
 }
