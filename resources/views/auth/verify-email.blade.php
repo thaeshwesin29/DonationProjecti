@@ -97,17 +97,27 @@
             </button>
         </form>
 
-        @if ($errors->any() && !$errors->has('verification_code'))
-            <p class="mt-6 text-center text-red-600 font-semibold">
+        @if (session('success'))
+            <div class="mt-6 text-center text-green-600 font-semibold">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @if ($errors->any())
+            <div class="mt-6 text-center text-red-600 font-semibold">
                 {{ $errors->first() }}
-            </p>
+            </div>
         @endif
 
         <p class="mt-8 text-center text-sm text-gray-500">
             {{ __('messages.did_not_receive_code') }}
-            <a href="#" class="font-semibold text-indigo-600 hover:underline">
-                {{ __('messages.resend_code') }}
-            </a>
+           <form class="text-center" method="POST" action="{{ route('resend.code') }}" class="inline">
+                @csrf
+                <input type="hidden" name="email" value="{{ $email }}">
+                <button type="submit" class="font-semibold text-indigo-600 hover:underline">
+                    {{ __('messages.resend_code') }}
+                </button>
+            </form>
         </p>
     </div>
 

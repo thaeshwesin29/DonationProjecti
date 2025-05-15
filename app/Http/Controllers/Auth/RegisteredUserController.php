@@ -129,7 +129,7 @@ class RegisteredUserController
         // Fire registration event
         event(new Registered($user));
 
-        return redirect()->route('dashboard');
+        return redirect()->route('welcome');
     }
 
     public function resendCode(Request $request)
@@ -147,7 +147,7 @@ class RegisteredUserController
         }
         Redis::setex($key, 45, true); // 45 second cooldown
 
-        // 🔍 Check if registration data still exists
+        //  Check if registration data still exists
         $stored = Redis::get("register:{$request->email}");
 
         if (!$stored) {
@@ -158,14 +158,14 @@ class RegisteredUserController
 
         $data = json_decode($stored, true);
 
-        // 🔄 Generate new verification code
+        //Generate new verification code
         $newCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
         $data['code'] = $newCode;
 
-        // 💾 Save updated data back to Redis (with reset 1-minute expiration)
+        //  Save updated data back to Redis (with reset 1-minute expiration)
         Redis::setex("register:{$request->email}", 60, json_encode($data));
 
-        // ✉️ Send email
+        //  Send email
         Mail::to($request->email)->send(new VerificationCodeMail($newCode));
 
         return redirect()->back()->with('success', $this->getMessage($this->CODE_RESENT));
