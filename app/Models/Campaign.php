@@ -42,4 +42,9 @@ class Campaign extends Model
     {
         return $this->hasMany(Donation::class, 'campaign_id', 'id');
     }
+
+    public function withdraws()
+    {
+        return $this->hasMany(Withdraw::class, 'campaign_id', 'id');
+    }
 }

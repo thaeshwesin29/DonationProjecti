@@ -38,6 +38,7 @@ class DatabaseSeeder extends Seeder
             CharitySeeder::class,
             CampaignSeeder::class,
             DonationSeeder::class,
+            WithdrawSeeder::class
         ]);
     }
 }

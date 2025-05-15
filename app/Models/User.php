@@ -125,4 +125,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(Donation::class, 'checked_by', 'id');
     }
+    
+    public function withdraws(): HasMany
+    {
+        return $this->hasMany(Withdraw::class, 'user_id', 'id');
+    }
+    
+    public function issuedWithdraws(): HasMany
+    {
+        return $this->hasMany(Withdraw::class, 'issued_by', 'id');
+    }
 }
