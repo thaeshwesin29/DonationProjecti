@@ -14,7 +14,7 @@ class WithdrawSeeder extends Seeder
     {
         \App\Models\Withdraw::factory(10)->create()->each(function ($withdraw) {
             $withdraw->transitions()->create([
-                'status' => fake()->randomElement(['processing','completed','sunpended','rejected']),
+                'status_id' => $withdraw->status_id,
                 'amount' => $withdraw->amount
             ]);
         });

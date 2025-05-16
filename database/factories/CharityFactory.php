@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Status;
 use App\Models\RoleUser;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -11,6 +12,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 class CharityFactory extends Factory
 {
     protected static int $cachedAdminId;
+    protected static array $cachedStatusIds;
     /**
      * Define the model's default state.
      *
@@ -18,13 +20,14 @@ class CharityFactory extends Factory
      */
     public function definition(): array
     {
+        static::$cachedStatusIds ??= Status::pluck('id')->toArray();
         static::$cachedAdminId ??= RoleUser::whereHas('role', function ($query) {
             $query->where('name', 'Admin');
         })->value('user_id');
         return [
             'approved_by' => static::$cachedAdminId,
+            'status_id' => $this->faker->randomElement(static::$cachedStatusIds),
             'name' => $this->faker->company,
-            'status' => $this->faker->randomElement(['pending', 'approved', 'rejected', 'active', 'unactive']),
             'purpose' => $this->faker->text(200),
             'board_member' => $this->faker->numberBetween(1, 10),
             'established_date' => $this->faker->date(),

@@ -114,7 +114,7 @@ class User extends Authenticatable
 
     public function charities()
     {
-        return $this->belongsToMany(Charity::class, 'charity_users', 'user_id', 'charity_id');
+        return $this->belongsToMany(Charity::class, 'charity_user', 'user_id', 'charity_id');
     }
 
     public function donations(): HasMany

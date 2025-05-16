@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('charities', function (Blueprint $table) {
             $table->id();
             $table->foreignId('approved_by')->constrained('users')->ondelete('cascade');
+            $table->foreignId('status_id')->constrained('statuses')->cascadeOnDelete();
             $table->string('name',100);
-            $table->enum('status',['pending','approved','rejected','active','unactive'])->default('pending');
             $table->text('purpose');
             $table->tinyInteger('board_member');
             $table->date('established_date');

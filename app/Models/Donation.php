@@ -31,4 +31,9 @@ class Donation extends Model
     {
         return $this->belongsTo(User::class, 'checked_by', 'id');
     }
+    
+    public function status(): BelongsTo
+    {
+        return $this->belongsTo(Status::class, 'status_id', 'id');
+    }
 }
