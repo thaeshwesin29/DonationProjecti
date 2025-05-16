@@ -47,4 +47,9 @@ class Campaign extends Model
     {
         return $this->hasMany(Withdraw::class, 'campaign_id', 'id');
     }
+
+    public function type(): BelongsTo
+    {
+        return $this->belongsTo(Type::class, 'type_id', 'id');
+    }
 }

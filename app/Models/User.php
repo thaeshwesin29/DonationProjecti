@@ -8,6 +8,7 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class User extends Authenticatable
 {
@@ -134,5 +135,10 @@ class User extends Authenticatable
     public function issuedWithdraws(): HasMany
     {
         return $this->hasMany(Withdraw::class, 'issued_by', 'id');
+    }
+    
+    public function addresses(): BelongsToMany
+    {
+        return $this->belongsToMany(Address::class,'user_address');
     }
 }

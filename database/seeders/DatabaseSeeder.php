@@ -25,7 +25,7 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('password')
         ]);
 
-        
+
         $this->call([
             TypeSeeder::class,
             RoleSeeder::class,
@@ -37,7 +37,14 @@ class DatabaseSeeder extends Seeder
             CharitySeeder::class,
             CampaignSeeder::class,
             DonationSeeder::class,
-            WithdrawSeeder::class
+            WithdrawSeeder::class,
+            StateSeeder::class,
+            CitySeeder::class,
+            TownshipSeeder::class,
+            WardSeeder::class,
+            StreetSeeder::class,
+            AddressSeeder::class,
+
         ]);
     }
 }
