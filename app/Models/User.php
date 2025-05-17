@@ -8,6 +8,7 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class User extends Authenticatable
 {
@@ -109,5 +110,35 @@ class User extends Authenticatable
     public function approvedCampaings(): HasMany
     {
         return $this->hasMany(Campaign::class, 'approved_by', 'id');
+    }
+
+    public function charities()
+    {
+        return $this->belongsToMany(Charity::class, 'charity_user', 'user_id', 'charity_id');
+    }
+
+    public function donations(): HasMany
+    {
+        return $this->hasMany(Donation::class, 'user_id', 'id');
+    }
+    
+     public function checkedDonations(): HasMany
+    {
+        return $this->hasMany(Donation::class, 'checked_by', 'id');
+    }
+    
+    public function withdraws(): HasMany
+    {
+        return $this->hasMany(Withdraw::class, 'user_id', 'id');
+    }
+    
+    public function issuedWithdraws(): HasMany
+    {
+        return $this->hasMany(Withdraw::class, 'issued_by', 'id');
+    }
+    
+    public function addresses(): BelongsToMany
+    {
+        return $this->belongsToMany(Address::class,'user_address');
     }
 }

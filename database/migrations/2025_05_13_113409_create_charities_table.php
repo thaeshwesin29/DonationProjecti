@@ -14,15 +14,15 @@ return new class extends Migration
         Schema::create('charities', function (Blueprint $table) {
             $table->id();
             $table->foreignId('approved_by')->constrained('users')->ondelete('cascade');
+            $table->foreignId('status_id')->constrained('statuses')->cascadeOnDelete();
             $table->string('name',100);
-            $table->enum('status',['pending','approved','rejected','active','unactive'])->default('pending');
             $table->text('purpose');
             $table->tinyInteger('board_member');
             $table->date('established_date');
             $table->string('website_link',100)->nullable();
-            $table->string('company_email',100)->unique();
-            $table->string('company_phone',100);
-            $table->string('company_address');
+            $table->string('company_email',50)->unique();
+            $table->string('company_phone',50);
+            $table->string('company_address',100);
             $table->timestamps();
         });
     }

@@ -11,8 +11,27 @@ class Type extends Model
     use HasFactory;
     protected $guarded = false;
 
+    public function campaigns(): HasMany
+    {
+        return $this->hasMany(Campaign::class, 'type_id', 'id');
+    }
     public function medias(): HasMany
     {
         return $this->hasMany(Media::class);
+    }
+
+    public function donations(): HasMany
+    {
+        return $this->hasMany(Donation::class, 'type_id', 'id');
+    }
+
+    public function withdraws(): HasMany
+    {
+        return $this->hasMany(Withdraw::class, 'type_id', 'id');
+    }
+
+    public function addresses()
+    {
+        return $this->hasMany(Address::class, 'type_id', 'id');
     }
 }

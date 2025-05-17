@@ -12,6 +12,7 @@ class UserController extends Controller
     protected $requestType;
     public function __construct(users $userService)
     {
+
         parent::__construct($userService,false, []);
         $this->userService = $userService;
     }

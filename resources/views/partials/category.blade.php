@@ -12,7 +12,6 @@
         'https://cdn-icons-png.flaticon.com/512/3105/3105791.png',
     ];
 @endphp
-
 <section class="py-16 bg-gray-100">
     <div class="max-w-7xl mx-auto px-4">
         <h2 class="text-3xl font-bold text-gray-800 mb-10 text-center">Categories</h2>
@@ -37,16 +36,15 @@
 
             <!-- Cards Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 w-full max-w-5xl">
-                @foreach ($categories as $index => $category)
+                @foreach ($categories as $id => $category)
                     @php
                         $emergencyNames = ['Emergency'];
-                        $isEmergency = in_array($category->name, $emergencyNames);
+                        $isEmergency = in_array($category, $emergencyNames);
                     @endphp
                     <div class="category-item bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center transition hover:shadow-xl"
                         data-type="{{ $isEmergency ? 'emergency' : 'regular' }}">
-                        <img src="{{ $icons[$index] ?? $icons[0] }}" alt="icon"
-                            class="h-20 w-20 mb-4 object-contain">
-                        <h3 class="text-lg font-bold text-gray-800">{{ $category->name }}</h3>
+                        <img src="{{ $icons[$id] ?? $icons[0] }}" alt="icon" class="h-20 w-20 mb-4 object-contain">
+                        <h3 class="text-lg font-bold text-gray-800">{{ $category }}</h3>
                     </div>
                 @endforeach
 

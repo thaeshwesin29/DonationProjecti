@@ -8,7 +8,6 @@ use App\Http\Middleware\AdminMiddleware;
 use Laravel\Socialite\Facades\Socialite;
 use App\Http\Middleware\LocaleMiddleware;
 use App\Http\Controllers\LocaleController;
-use App\Http\Controllers\CharityController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Web\RoleController;
 use App\Http\Controllers\Web\adminController;
@@ -18,15 +17,15 @@ use App\Http\Controllers\Web\PaymentController;
 use App\Http\Controllers\CampaignDetailController;
 use App\Http\Controllers\Web\Admin\UserController;
 use App\Http\Controllers\Web\PermissionController;
-
 use App\Http\Controllers\Auth\SocialAuthController;
 
 use App\Http\Controllers\Web\Admin\CampaignController;
 
 use App\Http\Controllers\Web\Admin\CategoryController;
-use App\Http\Controllers\Auth\RegisteredUserController;
+
 
 Route::get('/', [HomeController::class, 'index'])->middleware([LocaleMiddleware::class])->name('welcome');
+
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -34,6 +33,7 @@ Route::get('/dashboard', function () {
 // Verification routes
 Route::get('/verify-email-form', [RegisteredUserController::class, 'showVerificationForm'])->name('verify.email.form');
 Route::post('/verify-email', [RegisteredUserController::class, 'verifyCode'])->name('verify.email.submit');
+Route::post('/resend-code', [RegisteredUserController::class, 'resendCode'])->name('resend.code');
 
 //socialite routes
 Route::get('/auth/{provider}/redirect', [SocialAuthController::class, 'redirect']);
@@ -42,7 +42,7 @@ Route::get('/auth/{provider}/callback', [SocialAuthController::class, 'callback'
 Route::post('/change-language', [LocaleController::class, 'changePost'])->name('language.change.post');
 
 
-Route::middleware('auth', 'log-request')->group(function () {
+Route::middleware(['auth', 'log-request'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
@@ -143,25 +143,26 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
     Route::get('/campaignUpdate', [CampaignDetailController::class, 'campaignUpdate'])->name('campaignUpdate');
     Route::get('/campaignDonation', [CampaignDetailController::class, 'campaignDonation'])->name('campaignDonation');
     Route::get('/donateForm', [CampaignDetailController::class, 'donateForm'])->name('donateForm');
+
+    Route::get('/fundraiser', [FundraiserController::class, 'FundHeroSection'])->name('fundraiser.hero');
+    Route::get('/startFundraiser', [FundraiserController::class, 'StartFundraiser'])->name('startFundraiser');
+    Route::get('/personal-fundraiser/create', [FundraiserController::class, 'PersonalFundraiser'])->name('personalFundraiser.create');
+    Route::get('/charity-fundraiser/create', [FundraiserController::class, 'CharityFundraiser'])->name('charityFundraiser.create');
+    Route::get('/new-charity', [CharityController::class, 'create'])->name('new-charity');
+
 });
 
 
-
-
-Route::get('/fundraiser', [FundraiserController::class, 'FundHeroSection'])->name('fundraiser.hero');
-Route::get('/startFundraiser', [FundraiserController::class, 'StartFundraiser'])->name('startFundraiser');
-Route::get('/personal-fundraiser/create', [FundraiserController::class, 'PersonalFundraiser'])->name('personalFundraiser.create');
-Route::get('/charity-fundraiser/create', [FundraiserController::class, 'CharityFundraiser'])->name('charityFundraiser.create');
-
-
 // Create New Charity Route
-Route::get('/new-charity', [CharityController::class, 'create'])->name('new-charity');
 
 
 //feat: category module
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::resource('categories', CategoryController::class);
     Route::resource('users', UserController::class);
+
     Route::resource('campaigns', CampaignController::class);
+    Route::resource('charities', CharityController::class);
+
 });
 require __DIR__ . '/auth.php';

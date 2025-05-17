@@ -13,6 +13,6 @@ class Category extends Model
     
     public function campaigns(): HasMany
     {
-        return $this->hasMany(Campaign::class);
+        return $this->hasMany(Campaign::class,'category_id','id');
     }
 }

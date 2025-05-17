@@ -22,6 +22,9 @@ class TypeSeeder extends Seeder
             'cash',
             'personal_campaign',
             'charity_campaign',
+            'home',
+            'work',
+            'current'
         ];
         foreach ($types as $type) {
             \App\Models\Type::create([

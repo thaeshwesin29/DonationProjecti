@@ -3,15 +3,13 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Models\Charity;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
         //User::factory(10)->create();
@@ -27,17 +25,27 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('password')
         ]);
 
-        User::factory(10)->create();
 
         $this->call([
             TypeSeeder::class,
+            StatusSeeder::class,
             RoleSeeder::class,
             PermissionSeeder::class,
             RoleUserSeeder::class,
             PermissionRole::class,
             MessageSeeder::class,
             CategorySeeder::class,
-            CampaignSeeder::class
+            CharitySeeder::class,
+            CampaignSeeder::class,
+            DonationSeeder::class,
+            WithdrawSeeder::class,
+            StateSeeder::class,
+            CitySeeder::class,
+            TownshipSeeder::class,
+            WardSeeder::class,
+            StreetSeeder::class,
+            AddressSeeder::class,
+
         ]);
     }
 }
