@@ -36,7 +36,7 @@ class AuthenticatedSessionController
         }
 
         // Default redirect
-        return redirect()->intended(route('home', absolute: false));
+        return redirect()->intended(route('welcome', absolute: false));
     }
 
     /**
