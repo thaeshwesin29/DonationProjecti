@@ -30,7 +30,9 @@
     </div>
 
     <!-- CTA -->
-    <a href="{{ route('user.charity-users.create') }}" class="self-start bg-teal-500 hover:bg-teal-600 transition text-sm font-medium text-white px-6 py-3 rounded-lg h-fit no-underline">
+
+    <a href="#" class="self-start bg-teal-500 hover:bg-teal-600 transition text-sm font-medium text-white px-6 py-3 rounded-lg h-fit no-underline">
+
       Create New Charity
     </a>
 
