@@ -14,7 +14,7 @@ class CampaignSeeder extends Seeder
     {
         static::$cachedCharityIds ??= Charity::query()
             ->pluck('id')->toArray();
-        Campaign::factory(10)->create()->each(function ($campaign) {
+        Campaign::factory(40)->create()->each(function ($campaign) {
             //creating data for media table
             $count = rand(1, 3);
             $campaign->medias()->createMany(

@@ -12,14 +12,22 @@ use App\Observers\RoleObserver;
 use App\Contracts\baseInterface;
 use App\Contracts\roleInterface;
 use App\Contracts\userInterface;
+use App\Contracts\mediaInterface;
+use App\Contracts\charityInterface;
 use App\Contracts\messageInterface;
+use App\Contracts\campaignInterface;
+use App\Contracts\categoryInterface;
 use App\Repositories\baseRepository;
 use App\Repositories\userRepository;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Filesystem\Filesystem;
+use App\Repositories\mediaRepository;
 
+use Illuminate\Filesystem\Filesystem;
+use App\Repositories\charityRepository;
 use App\Repositories\messageRepository;
 use Illuminate\Support\ServiceProvider;
+use App\Repositories\campaignRepository;
+use App\Repositories\categoryRepository;
 use App\Repositories\permissionRepository;
 
 class AppServiceProvider extends ServiceProvider
@@ -35,6 +43,11 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(roleInterface::class, roles::class);
         $this->app->bind(userInterface::class, userRepository::class);
         $this->app->bind(messageInterface::class, messageRepository::class);
+        $this->app->bind(campaignInterface::class, campaignRepository::class);
+        $this->app->bind(permissions::class, permissionRepository::class);
+        $this->app->bind(categoryInterface::class,categoryRepository::class);
+        $this->app->bind(charityInterface::class, charityRepository::class);
+        $this->app->bind(mediaInterface::class, mediaRepository::class);
 
         // Register ConfigFileService to the service container
         $this->app->bind(configFiles::class, function ($app) {
