@@ -2,13 +2,31 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\charities;
+use App\Services\categories;
+use App\Services\users;
+use App\Traits\HasCustomVariables;
+use App\Traits\HasMessage;
 use Illuminate\Http\Request;
 
-class CharityController 
+class CharityController extends Controller
 {
-    public function create()
+    use HasCustomVariables;
+    use HasMessage;
+
+    protected $user;
+    protected $relModels;
+    protected $dropDownData;
+    protected $charities;
+
+    public function __construct(charities $charities)
     {
-        return view('charities.create'); 
+        $this->initCustomVariables();
+        $this->initCustomMessages();
+        $this->charities = $charities;
+        $this->relModels = ['category', 'user'];
+        $this->dropDownData = [];
+        $this->bladeFolder = 'Charities';
+        parent::__construct($this->charities, $this->FALSE, $this->dropDownData, $this->relModels);
     }
-    
 }
