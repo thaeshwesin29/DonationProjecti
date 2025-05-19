@@ -72,9 +72,15 @@ class User extends Authenticatable
     }
 
 
-    public function hasRole($role)
+    // public function hasRole($role)
+    // {
+    //     return $this->roles->contains('name', $role);
+    // }
+    public function hasRole($roles)
     {
-        return $this->roles->contains('name', $role);
+        return $this->roles->contains(function ($role) use ($roles)  {
+            return in_array($role->name, (array) $roles);
+        });
     }
 
     // Custom method to assign a role to the user
@@ -121,17 +127,17 @@ class User extends Authenticatable
     {
         return $this->hasMany(Donation::class, 'user_id', 'id');
     }
-    
+
      public function checkedDonations(): HasMany
     {
         return $this->hasMany(Donation::class, 'checked_by', 'id');
     }
-    
+
     public function withdraws(): HasMany
     {
         return $this->hasMany(Withdraw::class, 'user_id', 'id');
     }
-    
+
     public function issuedWithdraws(): HasMany
     {
         return $this->hasMany(Withdraw::class, 'issued_by', 'id');

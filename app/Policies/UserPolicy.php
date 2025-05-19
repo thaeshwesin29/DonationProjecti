@@ -3,66 +3,70 @@
 namespace App\Policies;
 
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class UserPolicy
 {
     /**
-     * Determine whether the user can view any models.
+     * View any users.
      */
-    public function viewAny(User $user): bool
+    public function viewAny(User $authUser): bool
     {
-        return true;
+        return true; // Or: return $authUser->hasPermissionTo('user.view');
     }
 
     /**
-     * Determine whether the user can view the model.
+     * View a specific user.
      */
-    public function view(User $user): bool
+    public function view(User $authUser, User $user): bool
     {
-        return auth()->user()->hasPermissionTo('user.view')
-            ? true : false;
+        return $authUser->id === $user->id
+            || $authUser->hasRole(['Admin', 'Editor'])
+            || $authUser->hasPermissionTo('user.view');
     }
 
     /**
-     * Determine whether the user can create models.
+     * Create users.
      */
-    public function create(User $user): bool
+    public function create(User $authUser): bool
     {
-        return auth()->user()->hasPermissionTo('user.create')
-            ? true : false;
+        return $authUser->hasPermissionTo('user.create');
     }
 
     /**
-     * Determine whether the user can update the model.
+     * Update user.
      */
-    public function update(User $user): bool
+    public function update(User $authUser, User $user): bool
     {
-        return auth()->user()->hasPermissionTo('user.update')
-            ? true : false;
+        return $authUser->hasRole('Admin')
+            || $authUser->hasPermissionTo('user.update');
     }
 
     /**
-     * Determine whether the user can delete the model.
+     * Delete user.
      */
-    public function delete(User $user): bool
+
+    public function delete(User $authUser, User $user): bool
     {
-        return auth()->user()->hasPermissionTo('user.delete')
-            ? true : false;
+        // dd($user);
+        return (
+            $authUser->hasRole('Admin')
+            // && !$user->hasRole('Admin')
+            || $authUser->hasPermissionTo('user.delete')
+        );
     }
 
     /**
-     * Determine whether the user can restore the model.
+     * Restore user.
      */
-    public function restore(User $user, User $model): bool
+    public function restore(User $authUser, User $user): bool
     {
         return false;
     }
 
     /**
-     * Determine whether the user can permanently delete the model.
+     * Force delete user.
      */
-    public function forceDelete(User $user, User $model): bool
+    public function forceDelete(User $authUser, User $user): bool
     {
         return false;
     }

@@ -1,3 +1,4 @@
+
 <aside class="w-64 bg-slate-800 text-white p-6 flex flex-col space-y-6">
     <h1 class="text-2xl font-bold mb-4">Give<span class="text-teal-400">MM</span></h1>
 
