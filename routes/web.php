@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\Web\Admin\CategoryController;
+use App\Http\Controllers\Web\Admin\CharityController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\XSSProtection;
 
@@ -21,7 +24,8 @@ use App\Http\Controllers\Auth\SocialAuthController;
 
 use App\Http\Controllers\Web\Admin\CampaignController;
 
-use App\Http\Controllers\Web\Admin\CategoryController;
+// use App\Http\Controllers\Web\Admin\CategoryController as AdminCategoryController;
+
 
 
 Route::get('/', [HomeController::class, 'index'])->middleware([LocaleMiddleware::class])->name('welcome');
@@ -50,6 +54,10 @@ Route::middleware(['auth', 'log-request'])->group(function () {
 
 Route::middleware(['auth', 'log-request', 'xss-protection'])->group(function () {
     Route::get('/admin/index', [adminController::class, 'index'])->name('admin.index');
+
+    // Route::get('/admin/categories/index', [AdminCategoryController::class, 'index'])->name('admin.categories.index');
+    //  Route::get('/admin/categories/create', [AdminCategoryController::class, 'create'])->name('admin.categories.create');
+    //  Route::post('/admin/categories/store', [AdminCategoryController::class, 'store'])->name('admin.categories.store');
 
     // Admin Route to edit a user's roles and permissions
     // Route::get('/admin/edit/{userId}', [adminController::class, 'editUserPermissions'])->name('admin.edit');
@@ -148,7 +156,7 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
     Route::get('/startFundraiser', [FundraiserController::class, 'StartFundraiser'])->name('startFundraiser');
     Route::get('/personal-fundraiser/create', [FundraiserController::class, 'PersonalFundraiser'])->name('personalFundraiser.create');
     Route::get('/charity-fundraiser/create', [FundraiserController::class, 'CharityFundraiser'])->name('charityFundraiser.create');
-    Route::get('/new-charity', [CharityController::class, 'create'])->name('new-charity');
+    // Route::get('/new-charity', [CharityController::class, 'create'])->name('new-charity');
 
 });
 
@@ -157,7 +165,7 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
 
 
 //feat: category module
-Route::middleware(['auth', 'admin'])->group(function () {
+Route::middleware(['auth', 'admin-editor'])->group(function () {
     Route::resource('categories', CategoryController::class);
     Route::resource('users', UserController::class);
 

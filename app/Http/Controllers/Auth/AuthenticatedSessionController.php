@@ -31,12 +31,22 @@ class AuthenticatedSessionController
         // Regenerate the session to prevent session fixation
         $request->session()->regenerate();
 
-        if (Auth::user()->roles->contains('name', 'Admin')) {
+        // if (Auth::user()->roles->contains('name', 'Admin',)) {
+        //     return redirect(route('dashboard'));
+        // }
+
+    //     if (Auth::user()->roles->contains(function ($role) {
+    //        return in_array($role->name, ['Admin', 'Editor']);
+    //     })) {
+    //     return redirect(route('dashboard'));
+    //    }
+        if (auth()->check() && auth()->user()->hasRole(['Admin','Editor'])) {
             return redirect(route('dashboard'));
         }
 
+
         // Default redirect
-        return redirect()->intended(route('home', absolute: false));
+        return redirect()->intended(route('welcome', absolute: false));
     }
 
     /**

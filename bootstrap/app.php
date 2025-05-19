@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Middleware\AdminEditorMiddleware;
 use App\Http\Middleware\XSSProtection;
 use Illuminate\Foundation\Application;
 use App\Http\Middleware\loggingRequest;
 use App\Http\Middleware\AdminMiddleware;
+use App\Http\Middleware\EditorMiddleware;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 
@@ -22,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             "admin" => AdminMiddleware::class,
+            "admin-editor" => AdminEditorMiddleware::class,
             "xss-protection" => XSSProtection::class,
             "log-request" => loggingRequest::class,
             // "api" =>
