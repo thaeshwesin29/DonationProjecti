@@ -24,9 +24,9 @@
 
         <div
             class="hidden md:flex flex-wrap items-center gap-x-6 gap-y-2 {{ app()->getLocale() === 'mm' ? 'text-base' : '' }}">
-            <a href="{{ route('personalCampagins') }}"
+            <a href="{{ route('user.personal-campaigns.index') }}"
                 class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.campaigns') }}</a>
-            <a href="{{ route('fundraiser.hero') }}"
+            <a href="{{ route('user.herosection') }}"
                 class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.fundraiser') ?? 'Fundraiser' }}</a>
             <a href="#about"
                 class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.about') ?? 'About Us' }}</a>
@@ -55,8 +55,10 @@
         <div class="flex items-center space-x-4">
             @guest
 
-                <a href="{{ route('login') }}" class="text-gray-600 hover:text-teal-600 no-underline">{{ __('messages.login') }}</a>
-                <a href="{{ route('register') }}" class="text-gray-600 hover:text-teal-600 no-underline">{{ __('messages.register') }}</a>
+                <a href="{{ route('login') }}"
+                    class="text-gray-600 hover:text-teal-600 no-underline">{{ __('messages.login') }}</a>
+                <a href="{{ route('register') }}"
+                    class="text-gray-600 hover:text-teal-600 no-underline">{{ __('messages.register') }}</a>
 
 
             @endguest
@@ -81,7 +83,7 @@
     <!-- Mobile Menu -->
     <div x-show="isOpen" @click.away="isOpen = false"
         class="md:hidden px-4 pb-4 space-y-3 bg-white shadow transition-all duration-300">
-        <a href="{{ route('personalCampagins') }}"
+        <a href="#"
             class="block text-gray-700 hover:text-teal-600">{{ __('messages.campaigns') }}</a>
         <a href="#fundraiser"
             class="block text-gray-700 hover:text-teal-600">{{ __('messages.fundraiser') ?? 'Fundraiser' }}</a>

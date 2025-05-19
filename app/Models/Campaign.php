@@ -28,6 +28,12 @@ class Campaign extends Model
         return $this->belongsTo(User::class, 'user_id', 'id');
     }
 
+    //type table
+    public function type(): BelongsTo
+    {
+        return $this->belongsTo(Type::class, 'type_id', 'id');
+    }
+
     public function approvedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'approved_by', 'id');
