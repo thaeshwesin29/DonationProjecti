@@ -22,7 +22,7 @@
       </div>
       <div>
         <div class="animate-scale-in">
-          <a href="{{ route('startFundraiser') }}"
+          <a href="{{ route('user.start') }}"
              class="inline-flex items-center space-x-2 bg-gradient-to-br from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white font-medium text-base px-8 py-3.5 rounded-xl shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-xl focus:ring-2 focus:ring-blue-300/40 no-underline">
             <span>Start A Fundraiser</span>
           </a>
