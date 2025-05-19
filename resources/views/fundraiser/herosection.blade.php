@@ -5,5 +5,4 @@
     @include('components.fundraiser.fundraiser-hero')
     @include('components.fundraiser.steps')
 
-
 @endsection

@@ -4,5 +4,4 @@
 
     @include('components.fundraiser.charity-fundraiser')
 
-
 @endsection

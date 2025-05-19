@@ -37,4 +37,9 @@ class users extends common
     {
         return $this->userRepository->getByEmail($email);
     }
+
+    public function query()
+    {
+        return \App\Models\User::query();
+    }
 }

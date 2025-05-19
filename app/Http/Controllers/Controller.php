@@ -74,12 +74,7 @@ abstract class Controller
 
             // Dynamically resolve dropdowns from string keys
             if (!empty($this->dropDownData)) {
-                foreach ($this->dropDownData as $modelKey) {
-                    $modelClass = $this->resolveModelClass($modelKey);
-                    if ($modelClass && class_exists($modelClass)) {
-                        $data[$modelKey . 'Dropdown'] = $this->getDataByModel($modelClass);
-                    }
-                }
+                $data += $this->buildDropdownData($this->dropDownData);
             }
 
             if ($this->adminPage) {
@@ -87,22 +82,26 @@ abstract class Controller
                 $data['permissionDropdown'] = $this->getDataByModel(Permission::class);
 
             }
-
+  //dd($data);
             return $data;
         });
 
         if ($this->isApiRequest()) {
             return $this->apiResponse($viewData);
         }
-        // dd($viewData);
+
         return view($this->getBladePath(), $viewData);
     }
 
 
     public function create()
     {
+        $data = [];
         // Gate::authorize('create', $this->model);
-        return view($this->getBladePath());
+        if (!empty($this->dropDownData)) {
+                $data = $this->buildDropdownData($this->dropDownData);
+            }
+        return view($this->getBladePath(), compact('data'));
     }
 
     /**
@@ -126,6 +125,9 @@ abstract class Controller
     public function edit($id)
     {
         $data = $this->service->findById($id);
+        if (!empty($this->dropDownData)) {
+                $data += $this->buildDropdownData($this->dropDownData);
+            }
         return view($this->getBladePath(), compact('data'));
     }
     public function show($id)

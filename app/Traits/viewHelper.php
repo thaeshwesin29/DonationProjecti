@@ -46,4 +46,18 @@ trait viewHelper
         $className = ucfirst($key); // turns 'user' into 'User'
         return $modelNamespace . $className;
     }
+
+    protected function buildDropdownData(array $dropDownData): array
+    {
+        $dropdowns = [];
+
+        foreach ($dropDownData as $modelKey) {
+            $modelClass = $this->resolveModelClass($modelKey);
+            if ($modelClass && class_exists($modelClass)) {
+                $dropdowns[$modelKey . 'Dropdown'] = $this->getDataByModel($modelClass);
+            }
+        }
+
+        return $dropdowns;
+    }
 }
