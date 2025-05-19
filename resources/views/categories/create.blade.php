@@ -1,3 +1,6 @@
+@php
+    $authUser = Auth::user();
+@endphp
 @extends('layouts.admin')
 
 @section('content')

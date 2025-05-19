@@ -1,3 +1,7 @@
+@php
+    $admin = Auth::check() && Auth::user()->roles->contains('name', 'Admin');
+    $editor = Auth::check() && Auth::user()->roles->contains('name', 'Editor');
+@endphp
 @extends('layouts.admin')
 
 @section('content')
@@ -62,24 +66,25 @@
                 ← Back
             </a>
 
-            {{-- Approve / Reject --}}
-            @if ($data->status === 'pending')
-                <div class="flex space-x-4">
-                    <form action="#" method="POST">
-                        @csrf
-                        <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
-                            Approve
-                        </button>
-                    </form>
+            {{-- Approve / Reject (Admins Only) --}}
+@if ($admin && $data->status === 'pending')
+    <div class="flex space-x-4">
+        <form action="#" method="POST">
+            @csrf
+            <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+                Approve
+            </button>
+        </form>
 
-                    <form action="#" method="POST">
-                        @csrf
-                        <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
-                            Reject
-                        </button>
-                    </form>
-                </div>
-            @endif
+        <form action="#" method="POST">
+            @csrf
+            <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+                Reject
+            </button>
+        </form>
+    </div>
+@endif
+
         </div>
 
     </section>

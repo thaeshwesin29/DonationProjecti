@@ -13,4 +13,9 @@ class Transition extends Model
     {
         return $this->belongsTo(Withdraw::class, 'withdraw_id', 'id');
     }
+    
+     public function status(): BelongsTo
+    {
+        return $this->belongsTo(Status::class, 'status_id', 'id');
+    }
 }

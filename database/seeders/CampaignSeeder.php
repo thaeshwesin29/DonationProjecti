@@ -9,11 +9,11 @@ use Illuminate\Database\Seeder;
 
 class CampaignSeeder extends Seeder
 {
-    // protected static array $cachedCharityIds;
+    protected static array $cachedCharityIds;
     public function run(): void
     {
-        // static::$cachedCharityIds ??= Charity::query()
-        //     ->pluck('id')->toArray();
+        static::$cachedCharityIds ??= Charity::query()
+            ->pluck('id')->toArray();
         Campaign::factory(10)->create()->each(function ($campaign) {
             //creating data for media table
             $count = rand(1, 3);
@@ -21,11 +21,11 @@ class CampaignSeeder extends Seeder
                 Media::factory($count)->make()->toArray()
             );
 
-            //creating data for charity table
-            // if ($campaign->type_id === 9) {
-            //     $randomCharityIds = collect(static::$cachedCharityIds)->random(rand(1, 2))->all();
-            //     $campaign->charities()->sync($randomCharityIds);
-            // }
+            //creating data for campaign_charity table
+            if ($campaign->type_id === 9) {
+                $randomCharityIds = collect(static::$cachedCharityIds)->random(rand(1, 2))->all();
+                $campaign->charities()->sync($randomCharityIds);
+            }
         });
     }
 }

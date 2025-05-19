@@ -41,7 +41,7 @@ class Campaign extends Model
 
     public function charities()
     {
-        return $this->belongsToMany(Charity::class, 'campaign_charities');
+        return $this->belongsToMany(Charity::class, 'campaign_charity');
     }
 
     public function donations(): HasMany
@@ -52,5 +52,15 @@ class Campaign extends Model
     public function withdraws()
     {
         return $this->hasMany(Withdraw::class, 'campaign_id', 'id');
+    }
+
+    public function type(): BelongsTo
+    {
+        return $this->belongsTo(Type::class, 'type_id', 'id');
+    }
+    
+    public function status(): BelongsTo
+    {
+        return $this->belongsTo(Status::class, 'status_id', 'id');
     }
 }

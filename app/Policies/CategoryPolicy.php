@@ -18,11 +18,12 @@ class CategoryPolicy
 
     /**
      * Determine whether the user can view the model.
+     * This supports both old (no $category) and new style.
      */
-    public function view(User $user): bool
+    public function view(User $user, Category $category): bool
     {
-        return auth()->user()->hasPermissionTo('category.view')
-            ? true : false;
+        return $user->hasRole(['Admin', 'Editor']) ||
+               $user->hasPermissionTo('category.view');
     }
 
     /**
@@ -30,30 +31,31 @@ class CategoryPolicy
      */
     public function create(User $user): bool
     {
-        return auth()->user()->hasPermissionTo('category.create')
-            ? true : false;
+        return $user->hasRole('Admin') ||
+               $user->hasPermissionTo('category.create');
     }
 
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user): bool
+    public function update(User $user, Category $category): bool
     {
-        return auth()->user()->hasPermissionTo('category.update')
-            ? true : false;
+        return $user->hasRole(['Admin', 'Editor']) ||
+               $user->hasPermissionTo('category.update');
     }
 
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(User $user): bool
+    public function delete(User $user, Category $category ): bool
     {
-        return auth()->user()->hasPermissionTo('category.delete')
-            ? true : false;
+        // dd($category);
+        return $user->hasRole(['Admin', 'Editor']) ||
+               $user->hasPermissionTo('category.delete');
     }
 
     /**
-     * Determine whether the user can restore the model.
+     * Restore is disabled.
      */
     public function restore(User $user, Category $category): bool
     {
@@ -61,7 +63,7 @@ class CategoryPolicy
     }
 
     /**
-     * Determine whether the user can permanently delete the model.
+     * Force delete is disabled.
      */
     public function forceDelete(User $user, Category $category): bool
     {

@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Type;
 use App\Models\User;
+use App\Models\Status;
 use App\Models\Campaign;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -16,6 +17,7 @@ class WithdrawFactory extends Factory
     protected static $cachedUserIds;
     protected static $cachedAdminId;
     protected static $cachedTypeIds;
+    protected static $cachedStatusIds;
 
     /**
      * Define the model's default state.
@@ -27,6 +29,7 @@ class WithdrawFactory extends Factory
         static::$cachedCampaignIds ??= Campaign::pluck('id')->toArray();
         static::$cachedUserIds ??= User::pluck('id')->toArray();
         static::$cachedTypeIds ??= Type::whereIn('name', ['kbzpay', 'wavepay', 'bank', 'cash'])->pluck('id')->toArray();
+        static::$cachedStatusIds ??= Status::pluck('id')->toArray();
         static::$cachedAdminId ??= User::whereHas('roles', function ($q) {
             $q->where('name', 'Admin');
         })->value('id');
@@ -34,8 +37,8 @@ class WithdrawFactory extends Factory
             'campaign_id' => $this->faker->randomElement(static::$cachedCampaignIds),
             'user_id' => $this->faker->randomElement(static::$cachedUserIds),
             'type_id' => $this->faker->randomElement(static::$cachedTypeIds),
+            'status_id' => $this->faker->randomElement(static::$cachedStatusIds),
             'amount' => $this->faker->randomFloat(2, 100, 10000),
-            'status' => $this->faker->randomElement(['pending', 'approved', 'completed', 'rejected']),
             'issued_by' => static::$cachedAdminId,
         ];
     }

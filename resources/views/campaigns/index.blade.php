@@ -48,16 +48,24 @@
                             </td>
                             <td class="px-4 py-4">{{ $campaign->created_at->format('Y-m-d') }}</td>
                             <td class="px-4 py-4 text-right space-x-2">
-                                <a href="{{ route('campaigns.show', $campaign->id) }}" class="text-sm text-blue-400 hover:underline">View</a>
-                                <a href="{{ route('campaigns.edit', $campaign->id) }}" class="text-sm text-teal-400 hover:underline">Edit</a>
-                                <form action="{{ route('campaigns.destroy', $campaign->id) }}" method="POST" class="inline-block">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="text-sm text-red-400 hover:underline"
-                                            onclick="return confirm('Are you sure you want to delete this campaign?')">
-                                        Delete
-                                    </button>
-                                </form>
+                                @can('view', $campaign)
+                                    <a href="{{ route('campaigns.show', $campaign->id) }}" class="text-sm text-blue-400 hover:underline">View</a>
+                                @endcan
+
+                                @can('update', $campaign)
+                                    <a href="{{ route('campaigns.edit', $campaign->id) }}" class="text-sm text-teal-400 hover:underline">Edit</a>
+                                @endcan
+
+                                @can('delete', $campaign)
+                                    <form action="{{ route('campaigns.destroy', $campaign->id) }}" method="POST" class="inline-block">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="text-sm text-red-400 hover:underline"
+                                                onclick="return confirm('Are you sure you want to delete this campaign?')">
+                                            Delete
+                                        </button>
+                                    </form>
+                                @endcan
                             </td>
                         </tr>
                     @empty

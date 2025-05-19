@@ -17,8 +17,8 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->foreignId('type_id')->constrained('types')->cascadeOnDelete();
             $table->foreignId('issued_by')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('status_id')->constrained('statuses')->cascadeOnDelete();
             $table->decimal('amount',10,2);
-            $table->enum('status',['pending','approved','completed','rejected'])->default('pending');
             $table->timestamps();
         });
     }

@@ -1,3 +1,7 @@
+@php
+    $admin = Auth::check() && Auth::user()->roles->contains('name', 'Admin');
+    $editor = Auth::check() && Auth::user()->roles->contains('name', 'Editor');
+@endphp
 @extends('layouts.admin')
 
 @section('content')
@@ -50,8 +54,14 @@
                             <td class="px-4 py-4">{{ $charity->company_phone }}</td>
                             <td class="px-4 py-4">{{ $charity->created_at->format('Y-m-d') }}</td>
                             <td class="px-4 py-4 text-right space-x-2">
-                                <a href="{{ route('charities.show', $charity->id) }}" class="text-sm text-blue-400 hover:underline">View</a>
-                                <a href="{{ route('charities.edit', $charity->id) }}" class="text-sm text-teal-400 hover:underline">Edit</a>
+                            {{-- View link (both Admin and Editor) --}}
+                            <a href="{{ route('charities.show', $charity->id) }}" class="text-sm text-blue-400 hover:underline">View</a>
+
+                            {{-- Edit link (both Admin and Editor) --}}
+                            <a href="{{ route('charities.edit', $charity->id) }}" class="text-sm text-teal-400 hover:underline">Edit</a>
+
+                            {{-- Delete form (Admin only) --}}
+                            @if ($admin)
                                 <form action="{{ route('charities.destroy', $charity->id) }}" method="POST" class="inline-block">
                                     @csrf
                                     @method('DELETE')
@@ -60,7 +70,9 @@
                                         Delete
                                     </button>
                                 </form>
-                            </td>
+                            @endif
+                        </td>
+
                         </tr>
                     @empty
                         <tr>

@@ -8,6 +8,7 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class User extends Authenticatable
 {
@@ -71,9 +72,15 @@ class User extends Authenticatable
     }
 
 
-    public function hasRole($role)
+    // public function hasRole($role)
+    // {
+    //     return $this->roles->contains('name', $role);
+    // }
+    public function hasRole($roles)
     {
-        return $this->roles->contains('name', $role);
+        return $this->roles->contains(function ($role) use ($roles)  {
+            return in_array($role->name, (array) $roles);
+        });
     }
 
     // Custom method to assign a role to the user
@@ -113,26 +120,31 @@ class User extends Authenticatable
 
     public function charities()
     {
-        return $this->belongsToMany(Charity::class, 'charity_users', 'user_id', 'charity_id');
+        return $this->belongsToMany(Charity::class, 'charity_user', 'user_id', 'charity_id');
     }
 
     public function donations(): HasMany
     {
         return $this->hasMany(Donation::class, 'user_id', 'id');
     }
-    
+
      public function checkedDonations(): HasMany
     {
         return $this->hasMany(Donation::class, 'checked_by', 'id');
     }
-    
+
     public function withdraws(): HasMany
     {
         return $this->hasMany(Withdraw::class, 'user_id', 'id');
     }
-    
+
     public function issuedWithdraws(): HasMany
     {
         return $this->hasMany(Withdraw::class, 'issued_by', 'id');
+    }
+    
+    public function addresses(): BelongsToMany
+    {
+        return $this->belongsToMany(Address::class,'user_address');
     }
 }

@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('transitions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('withdraw_id')->constrained('withdraws')->cascadeOnDelete();
+            $table->foreignId('status_id')->constrained('statuses')->cascadeOnDelete();
             $table->decimal('amount',10,2);
-            $table->enum('status',['processing','completed','sunpended','rejected'])->default('processing');
             $table->timestamps();
         });
     }

@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class CharityUser extends Model
 {
-    //
+    protected $table = 'charity_user';
 }
