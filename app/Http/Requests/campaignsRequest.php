@@ -24,7 +24,7 @@ class CampaignsRequest extends FormRequest
         // dd($this->all());
         return [
             'category_id'     => 'required|exists:categories,id',
-            'type_id'         => 'null|exists:types,id',
+            'type_id'         => 'nullable|exists:types,id',
             'title'           => 'required|string|max:255',
             'goal_amount'     => 'required|numeric|min:1',
             // 'current_amount'  => 'required|numeric|min:0',
