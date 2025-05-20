@@ -35,6 +35,7 @@ class CharityFactory extends Factory
             'company_email' => $this->faker->unique()->safeEmail,
             'company_phone' => $this->faker->phoneNumber,
             'company_address' => $this->faker->address,
+            'remark' => $this->faker->text(100),
         ];
     }
 }
