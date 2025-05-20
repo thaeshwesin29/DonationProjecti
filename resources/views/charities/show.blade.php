@@ -48,11 +48,11 @@
         </div>
 
         @can('approve', $data)
-           @if (in_array(strtolower($data->status->name ?? ''), ['pending', 'processing']))
+           {{-- @if (in_array(strtolower($data->status->name ?? ''), ['pending', 'processing'])) --}}
                 {{-- Remark Box --}}
                 <div>
                     <label for="remark" class="block text-sm font-medium text-gray-200 mb-1">Remark</label>
-                    <textarea name="remark" id="remark" rows="3"
+                    <textarea name="remark" id="remark" rows=c"3"
                         class="w-full px-4 py-2 bg-slate-800 border border-slate-600 rounded-md text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                         placeholder="Add a remark (optional)..."></textarea>
                 </div>
@@ -76,21 +76,29 @@
                         <form action="#" method="POST">
                             @csrf
                             <button type="submit"
+                                    class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700">
+                                Suspended
+                            </button>
+                        </form>
+
+
+                        <form action="#" method="POST">
+                            @csrf
+                            <button type="submit"
                                     class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
                                 Reject
                             </button>
                         </form>
                     </div>
                 </div>
-            @else
-                {{-- Just Back Button --}}
+            {{-- @else
                 <div class="flex justify-between items-center mt-4">
                     <a href="{{ route('campaigns.index') }}"
                        class="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded transition">
                         ← Back
                     </a>
                 </div>
-            @endif
+            @endif --}}
         @else
             {{-- No Approve Access - Only Back Button --}}
             <div class="flex justify-between items-center mt-4">

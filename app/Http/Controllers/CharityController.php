@@ -29,4 +29,5 @@ class CharityController extends Controller
         $this->bladeFolder = 'Charities';
         parent::__construct($this->charities, $this->FALSE, $this->dropDownData, $this->relModels);
     }
+
 }
