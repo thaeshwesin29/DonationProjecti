@@ -101,7 +101,7 @@ abstract class Controller
         if (!empty($this->dropDownData)) {
                 $data = $this->buildDropdownData($this->dropDownData);
             }
-        return view($this->getBladePath(), compact('data'));
+        return view($this->getBladePath(),$data);
     }
 
     /**
@@ -128,7 +128,7 @@ abstract class Controller
         if (!empty($this->dropDownData)) {
                 $data += $this->buildDropdownData($this->dropDownData);
             }
-        return view($this->getBladePath(), compact('data'));
+        return view($this->getBladePath(),$data);
     }
     public function show($id)
     {

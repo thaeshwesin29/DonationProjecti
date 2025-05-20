@@ -26,4 +26,15 @@ class HomeController extends Controller
         $this->dropDownData = ['category'];
         parent::__construct($this->campaigns, $this->FALSE, $this->dropDownData, $this->relModels);
     }
+
+    public function index()
+    {
+        $viewData = parent::index()->getData();
+
+        $viewData['featuredPersonalCampaigns'] = $this->campaigns->getFeaturedCampaignsByType('8', 10);
+        $viewData['featuredCharityCampaigns'] = $this->campaigns->getFeaturedCampaignsByType('9', 10);
+
+        return view('welcome', $viewData);
+    }
 }
+

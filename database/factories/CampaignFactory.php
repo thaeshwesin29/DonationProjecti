@@ -43,8 +43,8 @@ class CampaignFactory extends Factory
             'status_id' => $this->faker->randomElement(static::$cachedStatusId),
             'title' => $this->faker->sentence(3),
             'description' => $this->faker->paragraph(5),
-            'goal_amount' => $this->faker->randomFloat(2, 1000, 100000),
-            'current_amount' => $this->faker->randomFloat(2, 0, 100000),
+            'goal_amount' => $goal = $this->faker->randomFloat(2, 1000, 100000),
+            'current_amount' => $this->faker->randomFloat(2, 0, $goal),
         ];
     }
 }

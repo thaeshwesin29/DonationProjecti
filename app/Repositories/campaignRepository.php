@@ -36,26 +36,28 @@ class campaignRepository extends baseRepository implements campaignInterface
         return $query->get();
     }
 
-    public function getFeaturedCampaignsByType(string $type, int $limit): Collection
+     protected function baseCampaignQuery(string $type, array $excludeIds = []): \Illuminate\Database\Eloquent\Builder
     {
         return $this->currentModel->newQuery()
-            ->where('type_id', $type)
-            ->whereIn('status_id', [2, 3, 5, 8])
-            ->whereRaw('current_amount >= goal_amount * 0.5')
-            ->orderByRaw('current_amount / goal_amount DESC')
+            ->ofType($type)
+            ->validStatus()
+            ->when(!empty($excludeIds), fn($query) => $query->whereNotIn('id', $excludeIds));
+    }
+
+    public function getFeaturedCampaignsByType(string $type, int $limit): Collection
+    {
+        return $this->baseCampaignQuery($type)
+            ->featured()
             ->limit($limit)
             ->get();
     }
 
     public function getAlphabeticalCampaignsByType(string $type, int $limit, array $excludeIds = []): Collection
     {
-        return $this->currentModel->newQuery()
-                ->where('type_id', $type)
-                ->whereIn('status_id', [2, 3, 5, 8])
-                ->whereNotIn('id', $excludeIds)
-                ->orderBy('title')
-                ->limit($limit)
-                ->get();
+        return $this->baseCampaignQuery($type, $excludeIds)
+            ->alphabetical()
+            ->limit($limit)
+            ->get();
     }
 
 }
