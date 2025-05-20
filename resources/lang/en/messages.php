@@ -19,6 +19,8 @@ return [
     // New entries for Login page
     'login_quote' => 'Welcome Back To Our Website',
     'email_placeholder' => 'you@example.com',
+    //phone
+    'phone_placeholder' => '*********',
     'password_placeholder' => '********',
     'remember_me' => 'Remember me',
     'forgot_password' => 'Forgot your password?',

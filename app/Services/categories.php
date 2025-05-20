@@ -21,5 +21,9 @@ class categories extends common
     }
 
     // Role-specific logic, not CRUD
+    public function query()
+    {
+        return \App\Models\Category::query();
+    }
 
 }
