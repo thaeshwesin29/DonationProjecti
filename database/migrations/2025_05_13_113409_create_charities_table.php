@@ -23,6 +23,7 @@ return new class extends Migration
             $table->string('company_email',50)->unique();
             $table->string('company_phone',50);
             $table->string('company_address',100);
+            $table->text('remark')->nullable();
             $table->timestamps();
         });
     }

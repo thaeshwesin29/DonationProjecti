@@ -21,6 +21,9 @@ return new class extends Migration {
             $table->decimal('goal_amount', 10, 2);
             $table->decimal('current_amount', 10, 2);
             $table->text('description');
+            $table->dateTime('start_date');
+            $table->dateTime('end_date');
+            $table->text('remark')->nullable();
             $table->timestamps();
         });
     }

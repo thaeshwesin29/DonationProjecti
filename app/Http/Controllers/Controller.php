@@ -10,6 +10,8 @@ use App\Traits\viewHelper;
 use App\Traits\apiResponse;
 use Illuminate\Http\Request;
 use App\Traits\serviceHelper;
+use App\Helper\CustomMessages;
+use App\Helper\CustomVariables;
 use App\Events\CacheInvalidated;
 use App\Traits\configFileHandler;
 use App\Traits\HasCustomVariables;
@@ -19,14 +21,15 @@ use Illuminate\Support\Facades\Cache;
 abstract class Controller
 {
     /* Using Traits */
-    use HasCustomVariables,
-        HasMessage,
+    use 
         apiResponse,
         serviceHelper,
         configFileHandler,
         viewHelper;
 
     protected $service;
+    protected CustomVariables $customVariables;
+    protected CustomMessages $customMessages;
     public $bladeFolder;
     protected $bladeFile;
     protected $bladePath;
@@ -48,12 +51,15 @@ abstract class Controller
         array $getRelModels = [],
     ) {
         // Assigning the custom variables
-        $this->initCustomVariables();
-        $this->initCustomMessages();
+        // $this->initCustomVariables();
+        // dd(CustomVariables::ADMIN);
+        // $this->initCustomMessages();
+        $this->customVariables = app(CustomVariables::class);
+        $this->customMessages = app(CustomMessages::class);
         $this->service = $service;
         $this->adminPage = $isAdminPage;
         $this->dropDownData = $dropDownData ?? [];
-        $this->bladeFolder = $isAdminPage ? $this->ADMIN : class_basename($this->service);
+        $this->bladeFolder = $isAdminPage ? $this->customVariables->ADMIN : class_basename($this->service);
         $this->relModels = $getRelModels;
     }
 
@@ -82,7 +88,7 @@ abstract class Controller
                 $data['permissionDropdown'] = $this->getDataByModel(Permission::class);
 
             }
-  //dd($data);
+            //dd($data);
             return $data;
         });
 
@@ -99,8 +105,8 @@ abstract class Controller
         $data = [];
         // Gate::authorize('create', $this->model);
         if (!empty($this->dropDownData)) {
-                $data = $this->buildDropdownData($this->dropDownData);
-            }
+            $data = $this->buildDropdownData($this->dropDownData);
+        }
         return view($this->getBladePath(), compact('data'));
     }
 
@@ -126,8 +132,8 @@ abstract class Controller
     {
         $data = $this->service->findById($id);
         if (!empty($this->dropDownData)) {
-                $data += $this->buildDropdownData($this->dropDownData);
-            }
+            $data += $this->buildDropdownData($this->dropDownData);
+        }
         return view($this->getBladePath(), compact('data'));
     }
     public function show($id)

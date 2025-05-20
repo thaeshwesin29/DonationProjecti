@@ -45,6 +45,9 @@ class CampaignFactory extends Factory
             'description' => $this->faker->paragraph(5),
             'goal_amount' => $this->faker->randomFloat(2, 1000, 100000),
             'current_amount' => $this->faker->randomFloat(2, 0, 100000),
+            'start_date' => $this->faker->dateTimeBetween('-1 year', '+1 year'),
+            'end_date' => $this->faker->dateTimeBetween('+1 year', '+2 years'),
+            'remark' => $this->faker->text(100),
         ];
     }
 }
