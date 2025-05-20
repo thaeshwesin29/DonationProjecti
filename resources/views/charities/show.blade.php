@@ -48,7 +48,7 @@
         </div>
 
         @can('approve', $data)
-            @if (strtolower($data->status->name ?? '') === 'pending')
+           @if (in_array(strtolower($data->status->name ?? ''), ['pending', 'processing']))
                 {{-- Remark Box --}}
                 <div>
                     <label for="remark" class="block text-sm font-medium text-gray-200 mb-1">Remark</label>
