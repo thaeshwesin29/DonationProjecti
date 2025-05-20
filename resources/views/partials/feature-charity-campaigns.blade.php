@@ -75,7 +75,7 @@
             class="flex space-x-6 px-10 py-4 pointer-events-auto"
             style="scroll-snap-type: x mandatory;"
         >
-            @foreach ($campaigns->shuffle()->take(10) as $campaign)
+            @foreach ($campaigns->take(10) as $campaign)
                 <div
                     class="min-w-[320px] max-w-[320px] bg-white rounded-xl shadow-lg overflow-hidden transform transition duration-500 hover:scale-105"
                     style="scroll-snap-align: start;"
@@ -96,7 +96,7 @@
                                 @endif
                             </div>
                             <span class="bg-teal-100 text-teal-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
-                                74% Funded
+                                {{ intval(($campaign->current_amount / $campaign->goal_amount) * 100) }}% Funded
                             </span>
                         </div>
                         <h3 class="text-lg font-bold text-gray-900 leading-snug mb-2">{{ Str::limit($campaign->title, 20) }}</h3>
