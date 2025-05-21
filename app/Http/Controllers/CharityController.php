@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\users;
+use App\Traits\HasMessage;
 use App\Services\charities;
 use App\Services\categories;
-use App\Services\users;
-use App\Traits\HasCustomVariables;
-use App\Traits\HasMessage;
 use Illuminate\Http\Request;
+use App\Traits\HasCustomVariables;
 
 class CharityController extends Controller
 {
@@ -29,4 +29,5 @@ class CharityController extends Controller
         $this->bladeFolder = 'Charities';
         parent::__construct($this->charities, $this->FALSE, $this->dropDownData, $this->relModels);
     }
+
 }

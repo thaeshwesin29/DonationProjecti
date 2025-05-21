@@ -65,4 +65,26 @@ class Campaign extends Model
     {
         return $this->belongsTo(Status::class, 'status_id', 'id');
     }
+
+    public function scopeValidStatus($query)
+    {
+        return $query->whereIn('status_id', [2, 3, 5, 8]);
+    }
+
+    public function scopeOfType($query, $typeId)
+    {
+        return $query->where('type_id', $typeId);
+    }
+
+    public function scopeFeatured($query)
+    {
+        return $query->whereRaw('current_amount >= goal_amount * 0.5')
+                    ->orderByRaw('current_amount / goal_amount DESC');
+    }
+
+    public function scopeAlphabetical($query)
+    {
+        return $query->orderBy('title');
+    }
+
 }

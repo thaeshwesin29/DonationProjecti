@@ -45,4 +45,10 @@ class CampaignPolicy
     {
         return false;
     }
+
+    public function approve(User $user, Campaign $campaign): bool
+    {
+        return $user->hasRole('Admin');
+    }
+
 }
