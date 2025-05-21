@@ -1,3 +1,6 @@
+@php
+    $typeId = Str::contains(Route::currentRouteName(), 'personal-campaigns') ? 8 : 9;
+@endphp
 <x-campaign-form-layout title="Launch Your Mission<br />Change the World"
     description="Tell your story, connect with people, and start your fundraising journey." :backHref="route('user.start')">
     <form method="POST" action="{{ route('user.personal-campaigns.store') }}" enctype="multipart/form-data"
@@ -6,6 +9,11 @@
 
         <x-form-header title="New Personal Campaign" subtitle="Start making a difference today" />
 
+        {{-- Hidden Fields --}}
+        <input type="hidden" name="type_id" value="{{ $typeId }}">
+        <input type="hidden" name="user_id" value="{{ auth()->id() }}">
+        {{-- <input type="hidden" name="status_id" value="1">
+        <input type="hidden" name="current_amount" value="0"> --}}
 
         <x-input-label for="title" :value="__('Campaign Title')" />
         <x-text-input id="title" name="title" type="text" class="w-full" placeholder="Amazing Project 2024" />
@@ -19,9 +27,9 @@
         <x-text-input id="goal_amount" name="goal_amount" type="number" class="w-full" placeholder="500000 MMK" />
         <x-input-error :messages="$errors->get('goal_amount')" class="mt-1" />
 
-        <x-input-label for="end_date" :value="__('Campaign End Date')" />
+        {{-- <x-input-label for="end_date" :value="__('Campaign End Date')" />
         <x-text-input id="end_date" name="end_date" type="date" required class="w-full" />
-        <x-input-error :messages="$errors->get('end_date')" class="mt-1" />
+        <x-input-error :messages="$errors->get('end_date')" class="mt-1" /> --}}
 
         <x-input-label for="image" :value="__('Upload Image')" />
         <x-file-upload label="Upload Image" id="image" name="image" accept="image/*" required />

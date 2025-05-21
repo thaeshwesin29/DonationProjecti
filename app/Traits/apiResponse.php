@@ -26,9 +26,11 @@ trait apiResponse
 
     protected function generateResponse(array $data = [])
     {
+        // dd($data);
         if ($this->isApiRequest()) {
             return $this->apiResponse($data);
         }
+        // dd($this->getIndexRoute());
 
         return redirect()->route($this->getIndexRoute());
     }

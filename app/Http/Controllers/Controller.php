@@ -107,7 +107,9 @@ abstract class Controller
         if (!empty($this->dropDownData)) {
                 $data = $this->buildDropdownData($this->dropDownData);
             }
-        return view($this->getBladePath(),$data);
+
+        return view($this->getBladePath(), $data);
+
     }
 
     /**
@@ -115,7 +117,14 @@ abstract class Controller
      */
     public function store(Request $request)
     {
+        // dd([
+        // 'all_inputs' => $request->all(),
+        // 'image' => $request->file('image'),
+        // 'video' => $request->file('video'),
+        //  ]);
+
         $data = $this->getValidatedData($request);
+        // dd($data);
         $this->createResource($data);
 
         if ($this->shouldHandleConfigFile()) {

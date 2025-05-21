@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class Type extends Model
 {
     use HasFactory;
+    const IMAGE = 1;
+    const VIDEO = 2;
     protected $guarded = false;
 
     public function campaigns(): HasMany
