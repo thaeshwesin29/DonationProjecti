@@ -19,7 +19,7 @@ return new class extends Migration
             $table->text('purpose');
             $table->tinyInteger('board_member');
             $table->date('established_date');
-            $table->string('website_link',100)->nullable();
+            $table->string('website_link',200)->nullable();
             $table->string('company_email',50)->unique();
             $table->string('company_phone',50);
             $table->string('company_address',100);

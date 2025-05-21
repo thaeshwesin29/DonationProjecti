@@ -16,10 +16,10 @@ return new class extends Migration {
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('approved_by')->constrained('users')->onDelete('cascade');
             $table->foreignId('type_id')->constrained('types')->onDelete('cascade');
-            $table->foreignId('status_id')->constrained('statuses')->cascadeOnDelete();
+            $table->foreignId('status_id')->default(1)->constrained('statuses')->cascadeOnDelete();
             $table->string('title');
             $table->decimal('goal_amount', 10, 2);
-            $table->decimal('current_amount', 10, 2);
+            $table->decimal('current_amount', 10, 2)->default(0);
             $table->text('description');
             $table->dateTime('start_date');
             $table->dateTime('end_date');
