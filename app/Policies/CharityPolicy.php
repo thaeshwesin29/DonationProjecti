@@ -64,7 +64,7 @@ class CharityPolicy
         return false;
     }
 
-    public function approve(User $user, Charity $campaign): bool
+    public function approve(User $user, Charity $charity): bool
     {
         return $user->hasRole('Admin');
     }

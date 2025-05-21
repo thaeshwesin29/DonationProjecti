@@ -37,27 +37,14 @@
                     <p class="text-gray-300 whitespace-pre-line mt-2">{{ $data->description }}</p>
                 </div>
             @endif
-
-            {{-- Media --}}
-            {{-- <div class="mt-6">
-                <h3 class="text-lg font-semibold">Media</h3>
-                <div class="mt-2 grid grid-cols-2 md:grid-cols-3 gap-4">
-                    @forelse ($data->medias as $media)
-                        @if(Str::startsWith($media->mime_type, 'image/'))
-                            <img src="{{ asset('storage/' . $media->path) }}"
-                                 alt="Campaign Image"
-                                 class="w-full h-40 object-cover rounded shadow">
-                        @endif
-                    @empty
-                        <p class="text-gray-400 col-span-full">No media available for this campaign.</p>
-                    @endforelse
-                </div>
-            </div> --}}
         </div>
 
-        {{-- Show Remark Box and Action Buttons (Admin Only via Policy & Status is Pending) --}}
+        {{-- Remark Box and Action Buttons for Admin --}}
         @can('approve', $data)
-            @if (strtolower($data->status->name ?? '') === 'pending')
+            <form action="#" method="POST" class="space-y-4">
+                @csrf
+                @method('PUT')
+
                 {{-- Remark Box --}}
                 <div>
                     <label for="remark" class="block text-sm font-medium text-gray-200 mb-1">Remark</label>
@@ -74,34 +61,23 @@
                     </a>
 
                     <div class="flex space-x-4">
-                        <form action="#" method="POST">
-                            @csrf
-                            <button type="submit"
-                                    class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
-                                Approve
-                            </button>
-                        </form>
-
-                        <form action="#" method="POST">
-                            @csrf
-                            <button type="submit"
-                                    class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
-                                Reject
-                            </button>
-                        </form>
+                        <button type="submit" name="action" value="approve"
+                                class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+                            Approve
+                        </button>
+                        <button type="submit" name="action" value="reject"
+                                class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+                            Reject
+                        </button>
+                        <button type="submit" name="action" value="suspend"
+                                class="bg-yellow-600 text-white px-4 py-2 rounded hover:bg-yellow-700">
+                            Suspend
+                        </button>
                     </div>
                 </div>
-            @else
-                {{-- Just Back Button --}}
-                <div class="flex justify-between items-center mt-4">
-                    <a href="{{ route('campaigns.index') }}"
-                       class="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded transition">
-                        ← Back
-                    </a>
-                </div>
-            @endif
+            </form>
         @else
-            {{-- No Approve Access - Only Back Button --}}
+            {{-- Only Back Button --}}
             <div class="flex justify-between items-center mt-4">
                 <a href="{{ route('campaigns.index') }}"
                    class="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded transition">
