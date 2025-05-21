@@ -13,6 +13,14 @@ class Campaign extends Model
     use HasFactory;
     protected $guarded = false;
 
+    protected static function booted()
+    {
+        static::creating(function ($campaign) {
+            $campaign->status_id = $campaign->status_id ?? 1;
+            $campaign->current_amount = $campaign->current_amount ?? 0;
+        });
+    }
+
     public function medias(): MorphMany
     {
         return $this->morphMany(Media::class, 'mediable');

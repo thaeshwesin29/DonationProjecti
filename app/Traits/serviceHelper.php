@@ -9,6 +9,7 @@ trait serviceHelper
     protected function getValidatedData(Request $request)
     {
         $requestClass = $this->resolveRequestClass();
+        // dd($requestClass);
         if (!$requestClass) {
             return [];
         }
@@ -18,6 +19,7 @@ trait serviceHelper
 
     protected function createResource(array $data)
     {
+        // dd($data);
         $this->service->create($data);
     }
 
