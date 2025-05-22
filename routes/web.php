@@ -161,7 +161,6 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
     Route::get('/campaignDonation', [CampaignDetailController::class, 'campaignDonation'])->name('campaignDonation');
     Route::get('/donateForm', [CampaignDetailController::class, 'donateForm'])->name('donateForm');
 
-
     Route::get('/fundraiser', [userCampaignsController::class, 'index'])->name('user.herosection');
     Route::get('/startFundraiser', [userCampaignsController::class, 'index'])->name('user.start');
 

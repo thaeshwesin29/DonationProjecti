@@ -29,9 +29,12 @@
       <p class="text-sm text-gray-400"><span class="text-teal-400">Phone:</span> +959956586882</p>
     </div>
 
-    <!-- CTA -->
 
     <a href="#" class="self-start bg-teal-500 hover:bg-teal-600 transition text-sm font-medium text-white px-6 py-3 rounded-lg h-fit no-underline">
+
+
+    <a href="#" class="self-start bg-teal-500 hover:bg-teal-600 transition text-sm font-medium text-white px-6 py-3 rounded-lg h-fit no-underline">
+
 
       Create New Charity
     </a>

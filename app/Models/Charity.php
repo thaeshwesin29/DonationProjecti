@@ -16,6 +16,10 @@ class Charity extends Model
     {
         return $this->belongsToMany(User::class, 'charity_user', 'charity_id', 'user_id');
     }
+    public function approvedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'approved_by', 'id');
+    }
 
     public function campaigns(): BelongsToMany
     {

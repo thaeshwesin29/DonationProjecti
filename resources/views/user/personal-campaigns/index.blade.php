@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-    @include('components.campaigns.campaigns-category')
+    {{-- @include('components.campaigns.campaigns-category') --}}
 
     @include('components.campaigns.campaigns-filter', [
         'categories' => $categoryDropdown,
@@ -14,3 +14,4 @@
 
     @include('components.campaigns.campaigns-pagination')
 @endsection
+

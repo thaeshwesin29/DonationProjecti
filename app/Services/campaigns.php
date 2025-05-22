@@ -25,7 +25,6 @@ class campaigns extends common
     public function getFeaturedCampaignsByType(string $type, int $limit = 10): Collection
     {
         $featured = $this->campaignRepository->getFeaturedCampaignsByType($type, $limit);
-
         $count = $featured->count();
 
         if ($count < $limit) {
@@ -51,6 +50,7 @@ class campaigns extends common
             });
         }
 
+
         // ✅ Apply sorting
         if (!empty($filters['sort'])) {
             switch ($filters['sort']) {
@@ -75,4 +75,5 @@ class campaigns extends common
             'charity' => $grouped[9] ?? collect(),
         ];
     }
+
 }

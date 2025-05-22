@@ -12,22 +12,23 @@ use Illuminate\Http\Request;
 
 class CampaignController extends Controller
 {
-    use HasCustomVariables;
-    use HasMessage;
-
+    protected string $MSG_SERVICE = 'Campaigns';
     protected $user;
     protected $relModels;
     protected $dropDownData;
     protected $campaigns;
-    protected $calculateData;
+
+    use HasMessage;
 
     public function __construct(campaigns $campaigns)
     {
-        $this->initCustomVariables();
-        $this->initCustomMessages();
+        // $this->initCustomVariables();
         $this->campaigns = $campaigns;
         $this->relModels = ['category', 'user', 'approvedBy'];
+
         $this->dropDownData = ['category'];
+        parent::__construct($this->campaigns, false, $this->dropDownData, $this->relModels);
+
 
         parent::__construct(
             $this->campaigns,
@@ -54,3 +55,4 @@ class CampaignController extends Controller
         return view($this->getBladePath(), $viewData);
     }
 }
+

@@ -8,7 +8,7 @@ trait configFileHandler
 {
     protected function shouldHandleConfigFile(): bool
     {
-        return class_basename($this->service) === $this->MSG_SERVICE;
+        return class_basename($this->service) === config('custom_variables.MSG_SERVICE');
     }
 
     public function handleConfigFile($data)
