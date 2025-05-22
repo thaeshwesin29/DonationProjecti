@@ -7,8 +7,9 @@ use App\Models\Role;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
+use App\Traits\Media;
 
-/** The repository is responsible for managing data operations 
+/** The repository is responsible for managing data operations
  * and interactions with the database. */
 
 
@@ -17,6 +18,7 @@ class baseRepository implements baseInterface
     public Model $currentModel;
     protected $currentTable;
     protected $data;
+    use Media;
 
     public function __construct(string $modelName)
     {
@@ -28,7 +30,23 @@ class baseRepository implements baseInterface
 
     public function create(array $data)
     {
-        return $this->currentModel->create($data);
+        // dd($data);
+        $image = $data['image'] ?? null;
+        $video = $data['video'] ?? null;
+
+        unset($data['image'], $data['video']);
+
+        $model = $this->currentModel->create($data);
+
+        if ($image instanceof \Illuminate\Http\UploadedFile) {
+            $this->attachMedia($model, $image, 'image');
+        }
+
+        if ($video instanceof \Illuminate\Http\UploadedFile) {
+            $this->attachMedia($model, $video, 'video');
+        }
+
+        return $model;
     }
 
     public function update(int $id, array $data)

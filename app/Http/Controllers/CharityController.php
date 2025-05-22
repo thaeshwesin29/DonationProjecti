@@ -11,9 +11,6 @@ use App\Traits\HasCustomVariables;
 
 class CharityController extends Controller
 {
-    use HasCustomVariables;
-    use HasMessage;
-
     protected $user;
     protected $relModels;
     protected $dropDownData;
@@ -21,12 +18,10 @@ class CharityController extends Controller
 
     public function __construct(charities $charities)
     {
-        $this->initCustomVariables();
-        $this->initCustomMessages();
         $this->charities = $charities;
-        $this->relModels = ['category', 'user'];
+        $this->relModels = ['campaigns'];
         $this->dropDownData = [];
         $this->bladeFolder = 'Charities';
-        parent::__construct($this->charities, $this->FALSE, $this->dropDownData, $this->relModels);
+        parent::__construct($this->charities, false, $this->dropDownData, $this->relModels);
     }
 }

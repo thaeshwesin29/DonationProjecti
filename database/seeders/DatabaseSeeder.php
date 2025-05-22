@@ -45,7 +45,7 @@ class DatabaseSeeder extends Seeder
             WardSeeder::class,
             StreetSeeder::class,
             AddressSeeder::class,
-
+            CommonTableSeeder::class
         ]);
     }
 }

@@ -9,15 +9,15 @@ use App\Services\users;
 
 class UserController extends Controller
 {
-    use HasCustomVariables;
-    use HasMessage;
+    // use HasCustomVariables;
+    // use HasMessage;
     protected $userService;
     protected $requestType;
     protected $dropdownData;
     public function __construct(users $userService)
     {
-        $this->initCustomVariables();
-        $this->initCustomMessages();
+        // $this->initCustomVariables();
+        // $this->initCustomMessages();
         $this->relModels = ['roles', 'permissions'];
         $this->dropdownData = ['roles'];
         parent::__construct($userService,true,$this->dropdownData, $this->relModels);

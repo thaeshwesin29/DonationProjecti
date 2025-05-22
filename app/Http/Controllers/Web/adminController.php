@@ -15,18 +15,24 @@ use Illuminate\Support\Facades\Route;
 
 class adminController extends Controller
 {
-    use HasCustomVariables;
-    use HasMessage;
+    // use HasCustomVariables;
+    // use HasMessage;
     protected $user;
     protected $relModels;
     public function __construct(users $user)
     {
-        $this->initCustomVariables();
-        $this->initCustomMessages();
+        // $this->initCustomVariables();
+        // $this->initCustomMessages();
+        // dd($this->PERMISSIONS);
+
         $this->user = $user;
         $this->relModels = ['roles', 'permissions'];
-        parent::__construct($user, $this->TRUE, $this->relModels);
-        /* $this->TRUE means , tell the parent controller that call is 
+        parent::__construct($user, true, $this->relModels);
+        // dd($this->customVariables->ADMIN,
+        //     $this->customMessages->getMessage($this->customVariables->CR_SUCC),
+        //     $this->customMessages->getAllMessages()
+        // );
+        /* $this->TRUE means , tell the parent controller that call is
            coming from admin controller */
     }
 
@@ -43,7 +49,7 @@ class adminController extends Controller
         // Redirect back with a success message
         return redirect()->route('admin.index')->with(
             'success',
-            $this->getMessage($this->ROLE_PERM_ASSIGN)
+            $this->customMessages->getMessage($this->customVariables->ROLE_PERM_ASSIGN)
         );
     }
 
@@ -74,19 +80,19 @@ class adminController extends Controller
         try {
             // Find the user by ID
             $user = $this->user->findById($userId);
-            $this->user->syncOrDetachRelationship($user, $this->ROLES, [], false);
-            $this->user->syncOrDetachRelationship($user, $this->PERMISSIONS, [], false);
+            $this->user->syncOrDetachRelationship($user, $this->customVariables->ROLES, [], false);
+            $this->user->syncOrDetachRelationship($user, $this->customVariables->PERMISSIONS, [], false);
             $user->delete();
             DB::commit();
             $this->invalidateCache();
             return redirect()->route('admin.index')->with(
                 'success',
-                $this->getMessage($this->USER_ROLE_PERM_DEL)
+                $this->customMessages->getMessage($this->customVariables->USER_ROLE_PERM_DEL)
             );
         } catch (\Exception $e) { // Rollback the transaction if anything goes wrong
             DB::rollBack();
             Log::error('Error deleting user: ' . $e->getMessage());
-            return response()->json(['error' => $this->getMessage($this->ACT_FAIL)], 500);
+            return response()->json(['error' => $this->customMessages->getMessage($this->customVariables->ACT_FAIL)], 500);
         }
     }
 }
