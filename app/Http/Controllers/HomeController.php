@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\users;
+use App\Traits\HasMessage;
 use App\Services\campaigns;
 use App\Services\categories;
-use App\Services\users;
-use App\Traits\HasCustomVariables;
-use App\Traits\HasMessage;
 use Illuminate\Http\Request;
+use App\Traits\HasCustomVariables;
+use Illuminate\Support\Collection;
 
 class HomeController extends Controller
 {
@@ -31,10 +32,49 @@ class HomeController extends Controller
     {
         $viewData = parent::index()->getData();
 
-        $viewData['featuredPersonalCampaigns'] = $this->campaigns->getFeaturedCampaignsByType('8', 10);
-        $viewData['featuredCharityCampaigns'] = $this->campaigns->getFeaturedCampaignsByType('9', 10);
+        $campaigns = $viewData['campaigns'];
 
+        $limit = 10;
+
+        $viewData['featuredPersonalCampaigns'] = $this->filterCampaignsByTypeWithFallback($campaigns, 8, $limit);
+        $viewData['featuredCharityCampaigns'] = $this->filterCampaignsByTypeWithFallback($campaigns, 9, $limit);
         return view('welcome', $viewData);
+    }
+
+
+    protected function filterCampaignsByTypeWithFallback(Collection $campaigns, int $typeId, int $limit): Collection
+    {
+        $filtered = $campaigns->filter(function ($c) use ($typeId) {
+            return $c->type_id == $typeId && in_array($c->status_id, [3, 8]);
+        });
+
+        $featured = $filtered
+            ->filter(function ($c) {
+                return $c->goal_amount > 0 && ($c->current_amount >= ($c->goal_amount * 0.5));
+            })
+            ->sortByDesc(function ($c) {
+                return $c->current_amount / max($c->goal_amount, 1);
+            })
+            ->take($limit);
+
+        $count = $featured->count();
+
+        if ($count < $limit) {
+            $excludeIds = $featured->pluck('id')->toArray();
+
+            $additional = $filtered
+                ->reject(function ($c) use ($excludeIds) {
+                    return in_array($c->id, $excludeIds);
+                })
+                ->sortBy(function ($c) {
+                    return strtolower($c->title);
+                })
+                ->take($limit - $count);
+
+            return $featured->concat($additional)->values();
+        }
+
+        return $featured->values();
     }
 }
 

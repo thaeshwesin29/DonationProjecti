@@ -14,6 +14,7 @@ use App\Events\CacheInvalidated;
 use App\Traits\configFileHandler;
 use App\Traits\HasCustomVariables;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Cache;
 
 abstract class Controller
@@ -124,12 +125,15 @@ abstract class Controller
 
     public function edit($id)
     {
-        $data = $this->service->findById($id);
+        $data = [
+            'campaign' => $this->service->findById($id),
+        ];
         if (!empty($this->dropDownData)) {
-                $data += $this->buildDropdownData($this->dropDownData);
+            $data += $this->buildDropdownData($this->dropDownData);
+        }
+        return view($this->getBladePath(), $data);
             }
-        return view($this->getBladePath(),$data);
-    }
+
     public function show($id)
     {
         $data = $this->service->findById($id);
@@ -189,4 +193,5 @@ abstract class Controller
         //     Cache::forget($key);
         // }
     }
+
 }
