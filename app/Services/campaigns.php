@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\CommonTable;
 use Illuminate\Support\Collection;
 use App\Repositories\campaignRepository;
 use App\Models\Campaign;
@@ -99,6 +100,14 @@ class campaigns extends common
             Mail::to($campaign->user->email)->send(new CampaignStatusChanged($campaign));
             return $campaign;
 
+    }
+
+
+    public function getCommonTableData()
+    {
+        return CommonTable::where('type', 'sort_option')
+            ->orderBy('sort_order')
+            ->pluck('value', 'key');
     }
 
 }

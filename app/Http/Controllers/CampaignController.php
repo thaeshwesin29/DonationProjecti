@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\users;
 use App\Models\Campaign;
+use App\Traits\HasMessage;
+use App\Models\CommonTable;
 use App\Services\campaigns;
 use App\Services\categories;
-use App\Services\users;
-use App\Traits\HasCustomVariables;
-use App\Traits\HasMessage;
 use Illuminate\Http\Request;
+use App\Traits\HasCustomVariables;
 
 class CampaignController extends Controller
 {
@@ -39,7 +40,9 @@ class CampaignController extends Controller
     public function index()
     {
         $viewData = parent::index()->getData();
-        // dd($viewData);
+
+        $sortOptions = $this->campaigns->getCommonTableData();
+
         // Pass filters to the service
         $filters = [
             'category' => request()->input('category'),
@@ -49,6 +52,8 @@ class CampaignController extends Controller
         $groupedCampaigns = $this->campaigns->getAllWithGroupedTypes($viewData, $filters);
         $viewData['allPersonalCampaigns'] = $groupedCampaigns['personal'];
         $viewData['allCharityCampaigns'] = $groupedCampaigns['charity'];
+        $viewData['sortOptions'] = $sortOptions;
+        // dd($viewData);
 
         return view($this->getBladePath(), $viewData);
     }
