@@ -68,7 +68,7 @@
                 {{-- Company Email --}}
                 <div>
                     <label for="company_email" class="block text-sm font-medium text-slate-700">Email</label>
-                    <input type="email" name="company_email" id="company_email"
+                    <input type="email" name="company_email"
                         value="{{ old('company_email', $data->company_email) }}"
                         class="mt-1 block w-full px-4 py-2 border border-slate-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
                     @error('company_email')

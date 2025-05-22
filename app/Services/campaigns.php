@@ -4,7 +4,11 @@ namespace App\Services;
 
 use Illuminate\Support\Collection;
 use App\Repositories\campaignRepository;
-
+use App\Models\Campaign;
+use App\Models\Status;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\CampaignStatusChanged;
+use Illuminate\Support\Facades\Auth;
 
 class campaigns extends common
 {
@@ -74,6 +78,27 @@ class campaigns extends common
             'personal' => $grouped[8] ?? collect(),
             'charity' => $grouped[9] ?? collect(),
         ];
+    }
+
+    public function approveCampaign(Campaign $campaign,  $validatedData)
+    {
+         $statusData = Status::whereIn('name', ['approved', 'rejected', 'suspended'])->get();
+            $statusName = match ($validatedData['action']) {
+                'approve' => 'approved',
+                'reject' => 'rejected',
+                'suspend' => 'suspended',
+            };
+            $statusId = $statusData->firstWhere('name', $statusName)?->id;
+
+        // Save changes to campaign
+            $campaign->status_id  = $statusId;
+            $campaign->remark = $validatedData['remark'];
+            $campaign->approved_by =  Auth::user()->id;
+            $campaign->save();
+            // dd($campaign->user->email);
+            Mail::to($campaign->user->email)->send(new CampaignStatusChanged($campaign));
+            return $campaign;
+
     }
 
 }

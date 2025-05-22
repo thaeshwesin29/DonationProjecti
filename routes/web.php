@@ -187,5 +187,13 @@ Route::middleware(['auth', 'admin-editor'])->group(function () {
 
     Route::resource('campaigns', adminCampaignController::class);
     Route::resource('charities', AdminCharityController::class);
+
+
+
+
+});
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::put('/campaigns/{campaign}/approval', [adminCampaignController::class, 'handleApproval'])
+    ->name('campaigns.handleApproval');
 });
 require __DIR__ . '/auth.php';

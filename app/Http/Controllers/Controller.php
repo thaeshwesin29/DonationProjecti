@@ -15,13 +15,14 @@ use App\Helper\CustomVariables;
 use App\Events\CacheInvalidated;
 use App\Traits\configFileHandler;
 use App\Traits\HasCustomVariables;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Cache;
 
 abstract class Controller
 {
     /* Using Traits */
-    use 
+    use
         apiResponse,
         serviceHelper,
         configFileHandler,
@@ -80,7 +81,12 @@ abstract class Controller
 
             // Dynamically resolve dropdowns from string keys
             if (!empty($this->dropDownData)) {
-                $data += $this->buildDropdownData($this->dropDownData);
+                foreach ($this->dropDownData as $modelKey) {
+                    $modelClass = $this->resolveModelClass($modelKey);
+                    if ($modelClass && class_exists($modelClass)) {
+                        $data[$modelKey . 'Dropdown'] = $this->getDataByModel($modelClass);
+                    }
+                }
             }
 
             if ($this->adminPage) {
@@ -88,14 +94,14 @@ abstract class Controller
                 $data['permissionDropdown'] = $this->getDataByModel(Permission::class);
 
             }
-            //dd($data);
+
             return $data;
         });
 
         if ($this->isApiRequest()) {
             return $this->apiResponse($viewData);
         }
-
+        // dd($viewData);
         return view($this->getBladePath(), $viewData);
     }
 
@@ -137,27 +143,43 @@ abstract class Controller
         return $this->generateResponse($data);
     }
 
+    // public function edit($id)
+    // {
+    //     $data = $this->service->findById($id);
+    //     if (!empty($this->dropDownData)) {
+    //             $data += $this->buildDropdownData($this->dropDownData);
+    //         }
+    //     return view($this->getBladePath(),$data);
+    // }
+
     public function edit($id)
     {
         $data = $this->service->findById($id);
+        $viewData = ['data' => $data];
         if (!empty($this->dropDownData)) {
-                $data += $this->buildDropdownData($this->dropDownData);
+                $viewData += $this->buildDropdownData($this->dropDownData);
             }
-        return view($this->getBladePath(),$data);
+        return view($this->getBladePath(),$viewData);
     }
     public function show($id)
     {
         $data = $this->service->findById($id);
         return view($this->getBladePath(), compact('data'));
     }
+
     /**
      * Update method with cache invalidation
      */
     public function update(Request $request, $id)
     {
+        // dd($this->bladeFolder);
         // Gate::authorize('update', $this->model);
+        $request['user_id'] = Auth::user()->id;
         $data = $this->getValidatedData($request);
+        // dd($data);
         $updatedData = $this->updateResource($id, $data);
+
+        // dd($updatedData);
 
         // Invalidate cache after updating the resource
         $this->invalidateCache();
@@ -183,7 +205,8 @@ abstract class Controller
         return $this->generateResponse(
             [],
             200,
-            $this->getMessage($this->DE_SUCC)
+            // $this->getMessage($this->DE_SUCC)
+
         );
     }
 
