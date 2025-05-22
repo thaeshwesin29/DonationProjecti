@@ -14,8 +14,8 @@ class CampaignController extends Controller
     protected $dropdownData;
     public function __construct(campaigns $campaignService)
     {
-        $this->initCustomVariables();
-        $this->initCustomMessages();
+        // $this->initCustomVariables();
+        // $this->initCustomMessages();
         $this->relModels = ['user', 'category', 'approvedBy','type','status'];
         $this->dropdownData = ['category','type'];
         parent::__construct($campaignService, true, $this->dropdownData ,$this->relModels);

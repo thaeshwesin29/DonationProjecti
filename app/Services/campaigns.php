@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\CommonTable;
 use Illuminate\Support\Collection;
 use App\Repositories\campaignRepository;
 
@@ -76,4 +77,10 @@ class campaigns extends common
         ];
     }
 
+    public function getCommonTableData()
+    {
+        return CommonTable::where('type', 'sort_option')
+            ->orderBy('sort_order')
+            ->pluck('value', 'key');
+    }
 }
