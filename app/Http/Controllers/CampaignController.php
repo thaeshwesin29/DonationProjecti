@@ -18,11 +18,9 @@ class CampaignController extends Controller
     protected $dropDownData;
     protected $campaigns;
 
-    use HasMessage;
 
     public function __construct(campaigns $campaigns)
     {
-        // $this->initCustomVariables();
         $this->campaigns = $campaigns;
         $this->relModels = ['category', 'user', 'approvedBy'];
 
@@ -32,7 +30,7 @@ class CampaignController extends Controller
 
         parent::__construct(
             $this->campaigns,
-            $this->FALSE,
+            false,
             $this->dropDownData,
             $this->relModels,
         );
@@ -55,4 +53,3 @@ class CampaignController extends Controller
         return view($this->getBladePath(), $viewData);
     }
 }
-
