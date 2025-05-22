@@ -24,9 +24,17 @@ class CharityController extends Controller
         $this->initCustomVariables();
         $this->initCustomMessages();
         $this->charities = $charities;
-        $this->relModels = ['category', 'user'];
+        $this->relModels = ['campaigns'];
         $this->dropDownData = [];
         $this->bladeFolder = 'Charities';
         parent::__construct($this->charities, $this->FALSE, $this->dropDownData, $this->relModels);
     }
+
+    // public function index()
+    // {
+    //     // dd('index');
+    //     $viewData = parent::index()->getData();
+    //     // dd($viewData);
+    //     // dd($viewData);
+    // }
 }

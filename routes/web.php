@@ -172,10 +172,12 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
 
 
 
-Route::group(['as'=>'user.','middleware' => ['auth']],function(){
+Route::group(['as' => 'user.', 'middleware' => ['auth']], function () {
+
     Route::resource('personal-campaigns', userCampaignsController::class);
     Route::resource('charity-campaigns', userCampaignsController::class);
     Route::resource('charity-users', UserCharityController::class);
+    Route::resource('charities-organization', UserCharityController::class);
 });
 
 
@@ -186,6 +188,5 @@ Route::middleware(['auth', 'admin-editor'])->group(function () {
 
     Route::resource('campaigns', adminCampaignController::class);
     Route::resource('charities', AdminCharityController::class);
-
 });
 require __DIR__ . '/auth.php';
