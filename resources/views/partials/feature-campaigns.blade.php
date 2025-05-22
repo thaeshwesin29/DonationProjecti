@@ -70,7 +70,7 @@
         class="overflow-hidden no-scrollbar scroll-smooth pointer-events-none"
     >
         <div class="flex space-x-6 px-10 py-4 pointer-events-auto">
-            @foreach ($campaigns->shuffle()->take(10) as $campaign)
+            @foreach ($campaigns->take(10) as $campaign)
                 <div class="min-w-[300px] max-w-sm bg-white rounded-xl shadow-lg overflow-hidden transform transition duration-500 hover:scale-105">
                     <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=600&auto=format&fit=crop&q=60"
                          alt="Myanmar Student" class="w-full h-48 object-cover object-center">

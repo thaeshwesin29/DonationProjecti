@@ -25,7 +25,6 @@ class campaigns extends common
     public function getFeaturedCampaignsByType(string $type, int $limit = 10): Collection
     {
         $featured = $this->campaignRepository->getFeaturedCampaignsByType($type, $limit);
-
         $count = $featured->count();
 
         if ($count < $limit) {
@@ -39,6 +38,7 @@ class campaigns extends common
 
         return $featured;
     }
+
 
 
 }

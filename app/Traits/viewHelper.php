@@ -2,11 +2,11 @@
 
 namespace App\Traits;
 
-use Illuminate\Support\Facades\Route;
 use App\Models\Role;
 use App\Models\Permission;
 use App\Services\commonDropdown;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Route;
 
 trait viewHelper
 {
@@ -31,7 +31,7 @@ trait viewHelper
 
     public function getIndexRoute()
     {
-        return strtolower($this->bladeFolder) . "." . $this->INDEX;
+        return strtolower($this->bladeFolder) . "." . $this->customVariables->INDEX;
     }
 
     public function getClassBaseName($className)

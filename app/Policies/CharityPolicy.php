@@ -27,10 +27,10 @@ class CharityPolicy
     /**
      * Determine whether the user can create charities.
      */
-    public function create(User $user): bool
-    {
-        return $user->hasRole('Admin') || $user->hasPermissionTo('charity.create');
-    }
+    // public function create(User $user): bool
+    // {
+    //     return $user->hasRole('Admin') || $user->hasPermissionTo('charity.create');
+    // }
 
     /**
      * Determine whether the user can update the charity.
@@ -64,7 +64,7 @@ class CharityPolicy
         return false;
     }
 
-    public function approve(User $user, Charity $campaign): bool
+    public function approve(User $user, Charity $charity): bool
     {
         return $user->hasRole('Admin');
     }

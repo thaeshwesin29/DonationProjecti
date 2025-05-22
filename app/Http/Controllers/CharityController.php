@@ -2,6 +2,18 @@
 
 namespace App\Http\Controllers;
 
+
+use Illuminate\Http\Request;
+
+class CharityController
+{
+    public function create()
+    {
+        return view('charities.create');
+    }
+
+}
+=========
 use App\Services\charities;
 use App\Services\categories;
 use App\Services\users;
@@ -30,3 +42,4 @@ class CharityController extends Controller
         parent::__construct($this->charities, $this->FALSE, $this->dropDownData, $this->relModels);
     }
 }
+>>>>>>>>> Temporary merge branch 2
