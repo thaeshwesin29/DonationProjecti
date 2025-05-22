@@ -39,6 +39,41 @@ class campaigns extends common
         return $featured;
     }
 
+    public function getAllWithGroupedTypes($allDatas = null, $filters = [])
+    {
+        $campaigns = collect($allDatas['campaigns'] ?? []);
 
+        // ✅ Apply category filter (collection filter)
+        if (!empty($filters['category'])) {
+            $campaigns = $campaigns->filter(function ($campaign) use ($filters) {
+                return $campaign->category->name === $filters['category'];
+            });
+        }
+
+
+        // ✅ Apply sorting
+        if (!empty($filters['sort'])) {
+            switch ($filters['sort']) {
+                case 'Most Funded':
+                    $campaigns = $campaigns->sortByDesc('current_amount');
+                    break;
+                case 'Ending Soon':
+                    $campaigns = $campaigns->sortBy('end_date');
+                    break;
+                default: // Newest
+                    $campaigns = $campaigns->sortByDesc('created_at');
+            }
+        } else {
+            $campaigns = $campaigns->sortByDesc('created_at'); // default
+        }
+
+        // ✅ Group after filtering
+        $grouped = $campaigns->whereIn('type_id', [8, 9])->groupBy('type_id');
+
+        return [
+            'personal' => $grouped[8] ?? collect(),
+            'charity' => $grouped[9] ?? collect(),
+        ];
+    }
 
 }
