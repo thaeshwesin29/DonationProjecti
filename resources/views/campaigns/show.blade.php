@@ -41,14 +41,14 @@
 
         {{-- Remark Box and Action Buttons for Admin --}}
         @can('approve', $data)
-            <form action="#" method="POST" class="space-y-4">
+            <form action="{{ route('campaigns.handleApproval', $data->id) }}" method="POST" class="space-y-4">
                 @csrf
                 @method('PUT')
 
                 {{-- Remark Box --}}
                 <div>
                     <label for="remark" class="block text-sm font-medium text-gray-200 mb-1">Remark</label>
-                    <textarea name="remark" id="remark" rows="3"
+                    <textarea name="remark" id="remark" rows="3" required
                         class="w-full px-4 py-2 bg-slate-800 border border-slate-600 rounded-md text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                         placeholder="Add a remark (optional)..."></textarea>
                 </div>
