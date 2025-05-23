@@ -175,7 +175,7 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
 
 
 Route::group(['middleware' => ['auth']],function(){
-    // Route::resource('personal-campaigns', userCampaignsController::class);
+    // Route::resource('personal_campaigns', userCampaignsController::class);
     Route::resource('personal_campaigns', PersonalCampaignController::class);
     Route::resource('charity_campaigns', CharityCampaignController::class);
     Route::resource('charity', UserCharityController::class);

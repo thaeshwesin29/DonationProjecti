@@ -207,7 +207,7 @@ abstract class Controller
         return $this->generateResponse(
             [],
             200,
-            $this->getMessage($this->DE_SUCC)
+            // $this->getMessage($this->DE_SUCC)
         );
     }
 
