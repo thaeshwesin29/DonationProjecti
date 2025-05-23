@@ -54,7 +54,7 @@
     </main>
 
     {{-- Footer --}}
-    @include('partials/footer')
+    @include('partials.footer')
 
     {{-- Scripts --}}
 

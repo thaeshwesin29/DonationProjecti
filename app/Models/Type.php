@@ -11,6 +11,7 @@ class Type extends Model
     use HasFactory;
     const IMAGE = 1;
     const VIDEO = 2;
+    const DOCUMENT = 3;
     protected $guarded = false;
 
     public function campaigns(): HasMany

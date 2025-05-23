@@ -30,6 +30,8 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 
 use App\Http\Controllers\CharityController as UserCharityController;
 use App\Http\Controllers\CampaignController as userCampaignsController;
+use App\Http\Controllers\CharityCampaignController;
+use App\Http\Controllers\PersonalCampaignController;
 use App\Http\Controllers\Web\Admin\CharityController as AdminCharityController;
 
 // use App\Http\Controllers\Web\Admin\CategoryController as AdminCategoryController;
@@ -171,10 +173,14 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
 
 
 
-Route::group(['as'=>'user.','middleware' => ['auth']],function(){
-    Route::resource('personal-campaigns', userCampaignsController::class);
-    Route::resource('charity-campaigns', userCampaignsController::class);
-    Route::resource('charity-users', UserCharityController::class);
+
+Route::group(['middleware' => ['auth']],function(){
+    // Route::resource('personal_campaigns', userCampaignsController::class);
+    Route::resource('personal_campaigns', PersonalCampaignController::class);
+    Route::resource('charity_campaigns', CharityCampaignController::class);
+    Route::resource('charity', UserCharityController::class);
+
+
 });
 
 
@@ -186,5 +192,12 @@ Route::middleware(['auth', 'admin-editor'])->group(function () {
     Route::resource('campaigns', adminCampaignController::class);
     Route::resource('charities', AdminCharityController::class);
 
+
+
+
+});
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::put('/campaigns/{campaign}/approval', [adminCampaignController::class, 'handleApproval'])
+    ->name('campaigns.handleApproval');
 });
 require __DIR__ . '/auth.php';

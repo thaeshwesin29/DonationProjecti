@@ -118,7 +118,7 @@ class User extends Authenticatable
         return $this->hasMany(Campaign::class, 'approved_by', 'id');
     }
 
-    public function charities()
+    public function charities(): BelongsToMany
     {
         return $this->belongsToMany(Charity::class, 'charity_user', 'user_id', 'charity_id');
     }
@@ -142,7 +142,7 @@ class User extends Authenticatable
     {
         return $this->hasMany(Withdraw::class, 'issued_by', 'id');
     }
-    
+
     public function addresses(): BelongsToMany
     {
         return $this->belongsToMany(Address::class,'user_address');

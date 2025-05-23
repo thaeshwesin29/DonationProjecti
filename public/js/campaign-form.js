@@ -1,26 +1,36 @@
+function getLocalDateTimeString(date = new Date()) {
+    const offset = date.getTimezoneOffset();
+    const localDate = new Date(date.getTime() - offset * 60 * 1000);
+    return localDate.toISOString().slice(0, 16);
+}
 document.addEventListener('DOMContentLoaded', function() {
     const startDateInput = document.getElementById('start_date');
     const endDateInput = document.getElementById('end_date');
+    const form = startDateInput.closest('form');
 
     function updateEndDateMin() {
-        const startDateValue = startDateInput.value;
-        if (startDateValue) {
-            // Set the min attribute of end date to the selected start date
-            endDateInput.min = startDateValue;
-
-            // If current end date is before the new min, reset it
-            if (endDateInput.value && endDateInput.value < startDateValue) {
-                endDateInput.value = startDateValue;
+        const startVal = startDateInput.value;
+        if (startVal) {
+            endDateInput.min = startVal;
+            // If end date is less than start date, reset it
+            if (endDateInput.value && endDateInput.value < startVal) {
+                endDateInput.value = startVal;
             }
-        } else {
-            // If no start date selected, set min to today
-            endDateInput.min = document.body.dataset.today;
         }
     }
 
-    // Initial update on page load
+    // Update min on page load and when start date changes
     updateEndDateMin();
-
-    // Update min whenever start date changes
     startDateInput.addEventListener('change', updateEndDateMin);
+
+    // Prevent submission if end < start
+    form.addEventListener('submit', function(e) {
+        const startVal = startDateInput.value;
+        const endVal = endDateInput.value;
+        if (startVal && endVal && endVal < startVal) {
+            alert('End Date & Time must be after Start Date & Time.');
+            endDateInput.focus();
+            e.preventDefault();
+        }
+    });
 });

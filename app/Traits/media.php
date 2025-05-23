@@ -7,9 +7,6 @@ use App\Models\Type;
 
 trait Media
 {
-    /**
-     * Attach media file (image/video) to a model via polymorphic relation.
-     */
     public function attachMedia(Model $model, \Illuminate\Http\UploadedFile $file, string $typeName): void
     {
         $type = Type::where('name', $typeName)->first();
@@ -17,7 +14,6 @@ trait Media
 
         $folder = "uploads/{$model->getTable()}";
         $filePath = $file->store($folder, 'public');
-
         $model->medias()->create([
             'type_id' => $type->id,
             'url' => $filePath,
