@@ -25,7 +25,7 @@ class CampaignController extends Controller
 
         $this->relModels = ['user', 'category', 'approvedBy','type','status'];
         $this->dropdownData = ['category','type'];
-        parent::__construct($campaignService, true, $this->dropdownData ,$this->relModels);
+        parent::__construct($campaignService, false, $this->dropdownData ,$this->relModels);
 
         $this->campaignService = $campaignService;
 
@@ -41,16 +41,29 @@ class CampaignController extends Controller
     }
 
 
-    public function handleApproval( Campaign $campaign)
-    {
-        $validatedData = request()->validate([
-            'action' => 'required|in:approve,reject,suspend',
-            'remark' => 'required|string|max:1000',
-        ]);
-        $this->campaignService->approveCampaign($campaign, $validatedData);
+    // public function handleApproval( Campaign $campaign)
+    // {
+    //     $validatedData = request()->validate([
+    //         'action' => 'required|in:approve,reject,suspend',
+    //         'remark' => 'required|string|max:1000',
+    //     ]);
+    //     $this->campaignService->approveCampaign($campaign, $validatedData);
 
 
-        return redirect()->route('campaigns.index');
-    }
+    //     return redirect()->route('campaigns.index');
+    // }
+
+    public function handleApproval(Campaign $campaign)
+{
+    $validatedData = request()->validate([
+        'status_id' => 'required|exists:statuses,id',
+        'remark' => 'required|string|max:1000',
+    ]);
+
+    $this->campaignService->approveCampaign($campaign, $validatedData);
+
+    return redirect()->route('campaigns.index');
+}
+
 
 }
