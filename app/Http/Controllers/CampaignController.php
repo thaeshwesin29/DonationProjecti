@@ -16,7 +16,7 @@ class CampaignController extends Controller
     protected $relModels;
     protected $dropDownData;
     protected $campaigns;
-    use HasMessage;
+    // use HasMessage;
 
 
     public function __construct(campaigns $campaigns)

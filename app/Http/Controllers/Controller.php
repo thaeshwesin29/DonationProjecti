@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Cache;
 abstract class Controller
 {
     /* Using Traits */
-    use 
+    use
         apiResponse,
         serviceHelper,
         configFileHandler,
@@ -122,6 +122,7 @@ abstract class Controller
         // 'image' => $request->file('image'),
         // 'video' => $request->file('video'),
         //  ]);
+        // dd($request->all());
 
         $data = $this->getValidatedData($request);
         // dd($data);
@@ -139,6 +140,7 @@ abstract class Controller
 
     public function edit($id)
     {
+        // dd($id);
         $data = $this->service->findById($id);
         if (!empty($this->dropDownData)) {
                 $data += $this->buildDropdownData($this->dropDownData);
@@ -155,6 +157,7 @@ abstract class Controller
      */
     public function update(Request $request, $id)
     {
+        // dd($request->all());
         // Gate::authorize('update', $this->model);
         $data = $this->getValidatedData($request);
         $updatedData = $this->updateResource($id, $data);
@@ -183,7 +186,7 @@ abstract class Controller
         return $this->generateResponse(
             [],
             200,
-            $this->getMessage($this->DE_SUCC)
+            // $this->getMessage($this->DE_SUCC)
         );
     }
 

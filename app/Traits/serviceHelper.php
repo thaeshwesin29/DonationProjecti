@@ -8,9 +8,11 @@ trait serviceHelper
 {
     protected function getValidatedData(Request $request)
     {
+        // dd($request->all());
         $requestClass = $this->resolveRequestClass();
         // dd($requestClass);
         if (!$requestClass) {
+            // dd('Request class not found: ' . $this->bladeFolder);
             return [];
         }
 
@@ -35,7 +37,10 @@ trait serviceHelper
 
     protected function resolveRequestClass()
     {
+        // dd($this->bladeFolder);
         $requestClass = 'App\\Http\\Requests\\' . $this->bladeFolder . 'Request';
+        // dd($requestClass);
+        // dd(class_exists($requestClass) ? $requestClass : null);
         return class_exists($requestClass) ? $requestClass : null;
     }
 }

@@ -4,7 +4,7 @@
     <section
         class="min-h-screen flex items-center justify-center bg-gradient-to-br from-teal-50 via-white to-coral-50 px-6 py-16 font-sans">
 
-        <form x-data="charityForm()" method="POST" action="{{ route('user.charity-users.store') }}" enctype="multipart/form-data"
+        <form x-data="charityForm()" method="POST" action="{{ route('charity.store') }}" enctype="multipart/form-data"
             class="w-full max-w-4xl bg-white rounded-3xl shadow-2xl p-12 space-y-10 border border-teal-200">
             @csrf
 

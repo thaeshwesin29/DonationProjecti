@@ -12,6 +12,7 @@ trait viewHelper
 {
     protected function getBladePath()
     {
+        // dd($this->bladeFolder);
         return Route::currentRouteName();
     }
 
@@ -31,6 +32,9 @@ trait viewHelper
 
     public function getIndexRoute()
     {
+        // dd(Route::currentRouteName());
+        // dd($this->bladeFolder);
+        // dd(strtolower($this->bladeFolder) . "." . $this->customVariables->INDEX);
         return strtolower($this->bladeFolder) . "." . $this->customVariables->INDEX;
     }
 

@@ -87,4 +87,11 @@ class Campaign extends Model
         return $query->orderBy('title');
     }
 
+
+    //CampaignCharity
+    public function campaignCharity()
+    {
+        return $this->hasMany(CampaignCharity::class, 'campaign_id', 'id');
+    }
+
 }

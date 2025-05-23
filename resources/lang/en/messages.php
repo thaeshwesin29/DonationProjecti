@@ -47,7 +47,7 @@ return [
     'date_of_establishment' => 'Date of Establishment',
     'website_url' => 'Website URL',
     'website_url_placeholder' => 'https://example.org',
-    'charity_address' => 'Address',
+    'charity_address' => 'Company Address',
     'charity_address_placeholder' => 'Physical address or headquarters location',
     'governing_document' => 'Governing Document (upload PDF)',
     'upload_charity_images' => 'Upload Charity Images',

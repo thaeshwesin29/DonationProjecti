@@ -4,8 +4,7 @@
 
 <x-campaign-form-layout title="Launch Your Mission<br />Change the World"
     description="Tell your story, connect with people, and start your fundraising journey." :backHref="route('user.start')">
-    <form method="POST" action="{{ route('user.personal-campaigns.store') }}" enctype="multipart/form-data"
-        class="space-y-10">
+    <form method="POST" action="{{ route('personal_campaigns.store') }}" enctype="multipart/form-data" class="space-y-10">
         @csrf
 
         {{-- Hidden Fields --}}
@@ -40,21 +39,19 @@
             </div>
 
             @php
-                $today = now()->toDateString(); // Current date: 'Y-m-d'
+                $today = now()->format('Y-m-d\TH:i'); // Use 'Y-m-d\TH:i' for datetime-local
             @endphp
 
-            {{-- Start Date --}}
             <div>
-                <x-input-label for="start_date" :value="__('Start Date')" />
-                <x-text-input id="start_date" name="start_date" type="date" required class="w-full"
+                <x-input-label for="start_date" :value="__('Start Date & Time')" />
+                <x-text-input id="start_date" name="start_date" type="datetime-local" required class="w-full"
                     min="{{ $today }}" value="{{ old('start_date', $today) }}" />
                 <x-input-error :messages="$errors->get('start_date')" class="mt-1" />
             </div>
 
-            {{-- End Date --}}
             <div>
-                <x-input-label for="end_date" :value="__('End Date')" />
-                <x-text-input id="end_date" name="end_date" type="date" required class="w-full"
+                <x-input-label for="end_date" :value="__('End Date & Time')" />
+                <x-text-input id="end_date" name="end_date" type="datetime-local" required class="w-full"
                     min="{{ old('start_date', $today) }}" value="{{ old('end_date') }}" />
                 <x-input-error :messages="$errors->get('end_date')" class="mt-1" />
             </div>
@@ -64,7 +61,7 @@
         <div class="grid md:grid-cols-2 gap-6">
             <div>
                 <x-input-label for="image" :value="__('Upload Image')" />
-                <x-file-upload label="Upload Image" id="image" name="image" accept="image/*" required />
+                <x-file-upload label="Upload Image" id="image" name="image[]" accept="image/*" multiple required />
                 <x-input-error :messages="$errors->get('image')" class="mt-1" />
             </div>
 
