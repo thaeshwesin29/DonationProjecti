@@ -39,6 +39,34 @@
             @endif
         </div>
 
+        {{-- Media Section --}}
+        @if ($data->medias->isNotEmpty())
+        {{-- @dd($data->medias); --}}
+            <div class="mt-6">
+                <h3 class="text-lg font-semibold text-gray mb-4">Media</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                    @foreach ($data->medias as $media)
+                        @if ($media->type_id == \App\Models\Type::IMAGE)
+                            {{-- Image Preview --}}
+                            <div class="rounded overflow-hidden shadow">
+                                <img src="{{ $media->url }}" alt="Campaign Image" class="w-full h-auto rounded">
+                            </div>
+                        @elseif ($media->type_id == \App\Models\Type::VIDEO)
+                            {{-- Video Preview --}}
+                            <div class="rounded overflow-hidden shadow">
+                                <video controls class="w-full rounded">
+                                    <source src="{{ $media->url }}" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                        @endif
+                    @endforeach
+
+                </div>
+            </div>
+        @endif
+
         {{-- Remark Box and Action Buttons for Admin --}}
         @can('approve', $data)
             <form action="{{ route('campaigns.handleApproval', $data->id) }}" method="POST" class="space-y-4">
@@ -61,18 +89,16 @@
                     </a>
 
                     <div class="flex space-x-4">
-                        <button type="submit" name="action" value="approve"
-                                class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+                        <button type="submit" name="status_id" value="3" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
                             Approve
                         </button>
-                        <button type="submit" name="action" value="reject"
-                                class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+                        <button type="submit" name="status_id" value="4" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
                             Reject
                         </button>
-                        <button type="submit" name="action" value="suspend"
-                                class="bg-yellow-600 text-white px-4 py-2 rounded hover:bg-yellow-700">
+                        <button type="submit" name="status_id" value="7" class="bg-yellow-600 text-white px-4 py-2 rounded hover:bg-yellow-700">
                             Suspend
                         </button>
+
                     </div>
                 </div>
             </form>
