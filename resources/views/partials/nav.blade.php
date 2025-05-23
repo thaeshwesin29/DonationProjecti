@@ -59,10 +59,7 @@
                     class="text-gray-600 hover:text-teal-600 no-underline">{{ __('messages.login') }}</a>
                 <a href="{{ route('register') }}"
                     class="text-gray-600 hover:text-teal-600 no-underline">{{ __('messages.register') }}</a>
-
-
             @endguest
-
             @auth
                 <span class="text-teal-600 font-semibold">{{ Auth::user()->name }}</span>
                 <form method="POST" action="{{ route('logout') }}">
