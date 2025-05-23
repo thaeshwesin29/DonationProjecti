@@ -173,11 +173,14 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
 
 
 
+
 Route::group(['middleware' => ['auth']],function(){
     // Route::resource('personal-campaigns', userCampaignsController::class);
     Route::resource('personal_campaigns', PersonalCampaignController::class);
     Route::resource('charity_campaigns', CharityCampaignController::class);
     Route::resource('charity', UserCharityController::class);
+
+
 });
 
 
@@ -189,5 +192,12 @@ Route::middleware(['auth', 'admin-editor'])->group(function () {
     Route::resource('campaigns', adminCampaignController::class);
     Route::resource('charities', AdminCharityController::class);
 
+
+
+
+});
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::put('/campaigns/{campaign}/approval', [adminCampaignController::class, 'handleApproval'])
+    ->name('campaigns.handleApproval');
 });
 require __DIR__ . '/auth.php';

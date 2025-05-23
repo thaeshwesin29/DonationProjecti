@@ -28,11 +28,11 @@ class adminController extends Controller
         $this->user = $user;
         $this->relModels = ['roles', 'permissions'];
         parent::__construct($user, true, $this->relModels);
-        dd($this->customVariables->ADMIN,
-            $this->customMessages->getMessage($this->customVariables->CR_SUCC),
-            $this->customMessages->getAllMessages()
-        );
-        /* $this->TRUE means , tell the parent controller that call is 
+        // dd($this->customVariables->ADMIN,
+        //     $this->customMessages->getMessage($this->customVariables->CR_SUCC),
+        //     $this->customMessages->getAllMessages()
+        // );
+        /* $this->TRUE means , tell the parent controller that call is
            coming from admin controller */
     }
 

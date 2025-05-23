@@ -68,7 +68,7 @@ class Campaign extends Model
 
     public function scopeValidStatus($query)
     {
-        return $query->whereIn('status_id', [2, 3, 5, 8]);
+        return $query->whereIn('status_id', [ 3, 8]);
     }
 
     public function scopeOfType($query, $typeId)
