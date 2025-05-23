@@ -29,13 +29,7 @@ class CampaignsRequest extends FormRequest
             'title'           => 'required|string|max:255',
             'goal_amount'     => 'required|numeric|min:1',
             'description'     => 'required|string',
-
-             'start_date'      => 'required|date|after:today',
-             'end_date'        => 'required|date|after:start_date',
             // 'approved_by'     => 'nullable|exists:users,id',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
-            'video' => 'nullable|mimetypes:video/mp4,video/quicktime|max:51200',
-
             'start_date'      => 'required|date|after:today',
             'end_date'        => 'required|date|after:start_date',
             'image'           => 'required|array|min:1',
