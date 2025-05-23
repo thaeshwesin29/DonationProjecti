@@ -6,7 +6,7 @@
     @include('components.campaigns.campaigns-filter', [
         'categories' => $categoryDropdown,
         'sortOptions' => $sortOptions,
-        'formAction' => route('user.charity-campaigns.index'),
+        'formAction' => route('charity_campaigns.index'),
     ])
 
 
