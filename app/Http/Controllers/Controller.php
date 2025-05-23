@@ -17,6 +17,7 @@ use App\Traits\configFileHandler;
 use App\Traits\HasCustomVariables;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Cache;
 
 abstract class Controller
@@ -128,6 +129,7 @@ abstract class Controller
         // 'image' => $request->file('image'),
         // 'video' => $request->file('video'),
         //  ]);
+        // dd($request->all());
 
         $data = $this->getValidatedData($request);
         // dd($data);
@@ -161,6 +163,7 @@ abstract class Controller
             }
         return view($this->getBladePath(),$viewData);
     }
+
     public function show($id)
     {
         $data = $this->service->findById($id);
@@ -172,7 +175,6 @@ abstract class Controller
      */
     public function update(Request $request, $id)
     {
-        // dd($this->bladeFolder);
         // Gate::authorize('update', $this->model);
         $request['user_id'] = Auth::user()->id;
         $data = $this->getValidatedData($request);
@@ -206,7 +208,6 @@ abstract class Controller
             [],
             200,
             // $this->getMessage($this->DE_SUCC)
-
         );
     }
 
@@ -227,4 +228,5 @@ abstract class Controller
         //     Cache::forget($key);
         // }
     }
+
 }

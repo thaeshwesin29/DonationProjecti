@@ -24,7 +24,7 @@
 
         <div
             class="hidden md:flex flex-wrap items-center gap-x-6 gap-y-2 {{ app()->getLocale() === 'mm' ? 'text-base' : '' }}">
-            <a href="{{ route('user.personal-campaigns.index') }}"
+            <a href="{{ route('personal_campaigns.index') }}"
                 class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.campaigns') }}</a>
             <a href="{{ route('user.herosection') }}"
                 class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.fundraiser') ?? 'Fundraiser' }}</a>

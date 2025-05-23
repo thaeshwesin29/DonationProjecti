@@ -21,22 +21,27 @@ class CampaignsRequest extends FormRequest
     //  */
     public function rules(): array
     {
-        // dd($this->all());
         return [
             'user_id'         => 'required|exists:users,id',
             'charity_id'      => 'nullable|exists:charities,id',
             'category_id'     => 'required|exists:categories,id',
-            'type_id'         => 'nullable|exists:types,id',
-            'status_id'       => 'nullable|exists:statuses,id',
+            'type_id'         => 'required|exists:types,id',
             'title'           => 'required|string|max:255',
             'goal_amount'     => 'required|numeric|min:1',
-            // 'current_amount'  => 'nullable|numeric|min:0',
             'description'     => 'required|string',
-            // 'start_date'      => 'required|date|after:today',
-            // 'end_date'        => 'required|date|after:start_date',
+
+             'start_date'      => 'required|date|after:today',
+             'end_date'        => 'required|date|after:start_date',
             // 'approved_by'     => 'nullable|exists:users,id',
             'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
             'video' => 'nullable|mimetypes:video/mp4,video/quicktime|max:51200',
+
+            'start_date'      => 'required|date|after:today',
+            'end_date'        => 'required|date|after:start_date',
+            'image'           => 'required|array|min:1',
+            'image.*'         => 'image|mimes:jpeg,png,jpg|max:2048',
+            'video' => 'required|mimetypes:video/mp4,video/quicktime|max:51200',
+
         ];
     }
 

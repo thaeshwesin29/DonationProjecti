@@ -36,8 +36,8 @@ use App\Repositories\permissionRepository;
 
 class AppServiceProvider extends ServiceProvider
 {
-    use HasCustomVariables,
-        HasMessage;
+    // use HasCustomVariables,
+    //     HasMessage;
     /**
      * Register any application services.
      */

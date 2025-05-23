@@ -6,7 +6,7 @@
     @include('components.campaigns.campaigns-filter', [
         'categories' => $categoryDropdown,
         'sortOptions' => $sortOptions,
-        'formAction' => route('user.personal-campaigns.index'), // dynamically set
+        'formAction' => route('personal_campaigns.index'), // dynamically set
     ])
 
 
