@@ -18,7 +18,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
 
       <!-- Personal -->
-      <a href="{{ route('user.personal-campaigns.create') }}"
+      <a href="{{ route('personal_campaigns.create') }}"
          class="group relative rounded-xl p-8 text-center shadow-md hover:shadow-xl transition no-underline overflow-hidden"
          style="background-image: url('https://images.unsplash.com/photo-1504600922674-490c7cd27264?w=600&auto=format&fit=crop&q=60'); background-size: cover; background-position: center;">
         <!-- Overlay on hover -->
@@ -36,7 +36,7 @@
       </a>
 
       <!-- Charity -->
-      <a href="{{ route('user.charity-campaigns.create') }}"
+      <a href="{{ route('charity_campaigns.create') }}"
          class="group relative rounded-xl p-8 text-center shadow-md hover:shadow-xl transition no-underline overflow-hidden"
          style="background-image: url('https://images.unsplash.com/photo-1694286068611-d0c24cbc2cd5?w=600&auto=format&fit=crop&q=60'); background-size: cover; background-position: center;">
         <!-- Overlay on hover -->

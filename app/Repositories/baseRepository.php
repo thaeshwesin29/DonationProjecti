@@ -30,24 +30,64 @@ class baseRepository implements baseInterface
 
     public function create(array $data)
     {
-        // dd($data);
-        $image = $data['image'] ?? null;
+        $images = $data['image'] ?? null;
         $video = $data['video'] ?? null;
+        $document = $data['document'] ?? null;   // single document file
+        $charityId = $data['charity_id'] ?? null;
 
-        unset($data['image'], $data['video']);
+        unset($data['image'], $data['video'], $data['document'], $data['charity_id']);
+        // dd($this->currentModel);
 
         $model = $this->currentModel->create($data);
 
-        if ($image instanceof \Illuminate\Http\UploadedFile) {
-            $this->attachMedia($model, $image, 'image');
+        if (is_array($images)) {
+            foreach ($images as $image) {
+                if ($image instanceof \Illuminate\Http\UploadedFile) {
+                    $this->attachMedia($model, $image, 'image');
+                }
+            }
+        } elseif ($images instanceof \Illuminate\Http\UploadedFile) {
+            $this->attachMedia($model, $images, 'image');
         }
 
         if ($video instanceof \Illuminate\Http\UploadedFile) {
             $this->attachMedia($model, $video, 'video');
         }
 
+        if ($document instanceof \Illuminate\Http\UploadedFile) {
+            $this->attachMedia($model, $document, 'document');
+        }
+
+        if ($charityId && method_exists($model, 'charities')) {
+            $model->charities()->syncWithoutDetaching([$charityId]);
+        }
+
         return $model;
     }
+
+
+    // public function create(array $data)
+    // {
+    //     // dd($data);
+    //     $image = $data['image'] ?? null;
+    //     $video = $data['video'] ?? null;
+
+    //     unset($data['image'], $data['video']);
+
+    //     $model = $this->currentModel->create($data);
+
+    //     if ($image instanceof \Illuminate\Http\UploadedFile) {
+    //         $this->attachMedia($model, $image, 'image');
+    //     }
+
+    //     if ($video instanceof \Illuminate\Http\UploadedFile) {
+    //         $this->attachMedia($model, $video, 'video');
+    //     }
+
+    //     return $model;
+    // }
+
+
 
     public function update(int $id, array $data)
     {

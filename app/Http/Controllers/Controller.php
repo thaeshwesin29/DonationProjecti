@@ -129,6 +129,7 @@ abstract class Controller
         // 'image' => $request->file('image'),
         // 'video' => $request->file('video'),
         //  ]);
+        // dd($request->all());
 
         $data = $this->getValidatedData($request);
         // dd($data);
@@ -155,16 +156,6 @@ abstract class Controller
 
     public function edit($id)
     {
-        $data = [
-            'campaign' => $this->service->findById($id),
-        ];
-        if (!empty($this->dropDownData)) {
-            $data += $this->buildDropdownData($this->dropDownData);
-        }
-        return view($this->getBladePath(), $data);
-            }
-
-
         $data = $this->service->findById($id);
         $viewData = ['data' => $data];
         if (!empty($this->dropDownData)) {
@@ -184,7 +175,6 @@ abstract class Controller
      */
     public function update(Request $request, $id)
     {
-        // dd($this->bladeFolder);
         // Gate::authorize('update', $this->model);
         $request['user_id'] = Auth::user()->id;
         $data = $this->getValidatedData($request);
@@ -217,8 +207,7 @@ abstract class Controller
         return $this->generateResponse(
             [],
             200,
-            // $this->getMessage($this->DE_SUCC)
-
+            $this->getMessage($this->DE_SUCC)
         );
     }
 

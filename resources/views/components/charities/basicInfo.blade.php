@@ -7,19 +7,19 @@
     <x-input-error :messages="$errors->get('name')" class="text-sm text-red-500" />
 
     <!-- Charitable Purpose -->
-    <x-input-label for="charitablePurpose" :value="__('messages.charitable_purpose')" required />
-    <x-textarea id="charitablePurpose" name="charitablePurpose" rows="4" :placeholder="__('messages.charitable_purpose_placeholder')"
-        value="{{ old('charitablePurpose') }}" />
-    <x-input-error :messages="$errors->get('charitablePurpose')" class="text-sm text-red-500" />
+    <x-input-label for="purpose" :value="__('messages.charitable_purpose')" required />
+    <x-textarea id="purpose" name="purpose" rows="4" :placeholder="__('messages.charitable_purpose_placeholder')"
+        value="{{ old('purpose') }}" />
+    <x-input-error :messages="$errors->get('purpose')" class="text-sm text-red-500" />
 
     <!-- Contact Email -->
-    <x-input-label for="contactEmail" :value="__('messages.contact_email')" required />
-    <x-text-input id="contactEmail" name="contactEmail" type="email" value="{{ old('contactEmail') }}"
+    <x-input-label for="company_email" :value="__('messages.contact_email')" required />
+    <x-text-input id="company_email" name="company_email" type="email" value="{{ old('company_email') }}"
         :placeholder="__('messages.contact_email_placeholder')" class="w-full rounded-xl border-gray-300 focus:ring-teal-500" />
-    <x-input-error :messages="$errors->get('contactEmail')" class="text-sm text-red-500" />
+    <x-input-error :messages="$errors->get('company_email')" class="text-sm text-red-500" />
 
     <!-- Contact Phone no -->
-    <x-input-label for="contactPhone" :value="__('messages.phone')" />
+    <x-input-label for="company_phone" :value="__('messages.phone')" />
     <div class="flex">
         <span
             class="inline-flex items-center px-3 rounded-l-xl border border-r-0 border-gray-300 bg-gray-100 text-gray-600 text-sm select-none">+959</span>
@@ -27,11 +27,16 @@
             value="{{ old('company_phone') ? ltrim(old('company_phone'), '+959') : '' }}" :placeholder="__('messages.phone_placeholder')"
             class="w-full rounded-r-xl border-gray-300 focus:ring-teal-500" pattern="\d{9}" inputmode="numeric" />
     </div>
-    <x-input-error :messages="$errors->get('contactPhone')" class="text-sm text-red-500" />
+    <x-input-error :messages="$errors->get('company_phone')" class="text-sm text-red-500" />
 
     <!-- Date of Establishment -->
-    {{-- <x-input-label for="dateOfEstablishment" :value="__('messages.date_of_establishment')" required />
-    <x-text-input id="dateOfEstablishment" name="dateOfEstablishment" type="date"
-        value="{{ old('dateOfEstablishment') }}" class="w-full rounded-xl border-gray-300 focus:ring-teal-500" />
-    <x-input-error :messages="$errors->get('dateOfEstablishment')" class="text-sm text-red-500" /> --}}
+    <x-input-label for="established_date" :value="__('messages.date_of_establishment')" required />
+    <x-text-input id="established_date" name="established_date" type="datetime-local"
+        value="{{ old('established_date') }}" class="w-full rounded-xl border-gray-300 focus:ring-teal-500" />
+    <x-input-error :messages="$errors->get('established_date')" class="text-sm text-red-500" />
+
+    <x-input-label for="board_member" :value="__('messages.board_members')" required />
+    <x-text-input id="board_member" name="board_member" type="number" value="{{ old('board_member') }}"
+        :placeholder="__('messages.board_members_placeholder')" class="w-full rounded-xl border-gray-300 focus:ring-teal-500" />
+    <x-input-error :messages="$errors->get('board_member')" class="text-sm text-red-500" />
 </div>
