@@ -4,106 +4,98 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{ __('messages.register') }} | GiveMM</title>
-
-    <!-- Fonts and Tailwind CSS -->
+    <title>{{ __('messages.register') }} | Golden Kindness</title>
     <link rel="preconnect" href="https://fonts.bunny.net" />
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Inline Styles -->
     <style>
         body {
             font-family: 'Figtree', sans-serif;
         }
 
-        .register-bg {
+        .auth-bg {
             background: linear-gradient(135deg, #6e8efb 0%, #a777e3 100%);
         }
     </style>
 </head>
 
-<body class="register-bg min-h-screen flex items-center justify-center">
+<body class="auth-bg min-h-screen flex items-center justify-center">
 
-    <!-- Registration Container -->
     <div class="w-full max-w-5xl flex flex-col md:flex-row rounded-2xl shadow-xl overflow-hidden my-10 bg-transparent">
-
-        <!-- Left Side (Logo & Tagline) -->
+        <!-- Left Side Branding -->
         <aside class="hidden md:flex flex-col justify-center items-center w-1/2 p-10 bg-transparent">
             <h1 class="text-5xl font-bold text-white mb-4">GiveMM</h1>
             <p class="text-xl text-white italic">{{ __('messages.tagline') }}</p>
         </aside>
 
-        <!-- Right Side (Registration Form) -->
+        <!-- Right Side Register Card -->
         <section class="bg-white w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center rounded-2xl">
-
-            <!-- Header Section -->
             <header class="flex flex-col items-center mb-6">
                 <a href="/" class="flex items-center mb-2">
-                    <img src="{{ asset('images/givemm.png') }}" alt="GiveMM Logo" class="w-12 h-12" />
+                    <img src="{{ asset('images/givemm.png') }}" alt="Golden Kindness Logo" class="w-12 h-12" />
                 </a>
                 <h2 class="text-xl font-semibold text-gray-800">{{ __('messages.register') }}</h2>
-                <p class="text-gray-500 text-sm italic mt-1">{{ __('messages.registration_quote') }}</p>
+                <p class="text-gray-500 text-sm mt-1">{{ __('messages.registration_quote') }}</p>
             </header>
 
-
-            <!-- Registration Form -->
-            <form method="POST" action="{{ route('register') }}" class="space-y-6" novalidate>
+            <form method="POST" action="{{ route('register') }}" enctype="multipart/form-data" class="space-y-6"
+                novalidate>
                 @csrf
 
-                <!-- Full Name and Email -->
-                <div class="flex gap-4">
-                    <div class="flex-1">
-                        <label for="name" class="block text-sm font-medium text-gray-700">{{ __('messages.full_name') }}</label>
-                        <input id="name" name="name" type="text" value="{{ old('name') }}" autocomplete="name" placeholder="{{ __('messages.full_name') }}"
-                            class="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:ring-indigo-500 @error('name') border-red-500 @enderror" />
-                        <x-input-error :messages="$errors->get('name')" class="mt-1" />
-                    </div>
+                <!-- Profile Image Upload -->
+                <x-profile-image-upload />
 
-                    <div class="flex-1">
-                        <label for="email" class="block text-sm font-medium text-gray-700">{{ __('messages.email') }}</label>
-                        <input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="email" placeholder="{{ __('messages.email') }}"
-                            class="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:ring-indigo-500 @error('email') border-red-500 @enderror" />
-                        <x-input-error :messages="$errors->get('email')" class="mt-1" />
-                    </div>
+                <!-- Full Name -->
+                <div>
+                    <x-input-label for="name" :value="__('messages.full_name')" />
+                    <x-text-input id="name" name="name" type="text" :value="old('name')" required autofocus
+                        autocomplete="name" placeholder="{{ __('messages.full_name_placeholder') }}" />
+                    <x-input-error :messages="$errors->get('name')" class="mt-1" />
                 </div>
 
-                <!-- Password and Confirm Password -->
+                <!-- Email -->
                 <div>
-                    <label for="password" class="block text-sm font-medium text-gray-700">{{ __('messages.password') }}</label>
-                    <input id="password" name="password" type="password" autocomplete="new-password" placeholder="{{ __('messages.password') }}"
-                        class="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:ring-indigo-500 @error('password') border-red-500 @enderror" />
+                    <x-input-label for="email" :value="__('messages.email')" />
+                    <x-text-input id="email" name="email" type="email" :value="old('email')" required
+                        autocomplete="email" placeholder="{{ __('messages.email_placeholder') }}" />
+                    <x-input-error :messages="$errors->get('email')" class="mt-1" />
+                </div>
+
+                <!-- Password Field -->
+                <div class="relative">
+                    <x-input-label for="password" :value="__('messages.password')" />
+                    <x-text-input id="password" name="password" type="password" required autocomplete="new-password"
+                        placeholder="{{ __('messages.password_placeholder') }}" value="{{ old('password') }}" class="pr-10" />
+                    <x-password-toggle-button fieldId="password" />
                     <x-input-error :messages="$errors->get('password')" class="mt-1" />
                 </div>
 
-                <div>
-                    <label for="password_confirmation" class="block text-sm font-medium text-gray-700">{{ __('messages.confirm_password') }}</label>
-                    <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" placeholder="{{ __('messages.confirm_password') }}"
-                        class="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:ring-indigo-500 @error('password_confirmation') border-red-500 @enderror" />
+                <div class="relative mt-6">
+                    <x-input-label for="password_confirmation" :value="__('messages.confirm_password')" />
+                    <x-text-input id="password_confirmation" name="password_confirmation" type="password" required
+                        autocomplete="new-password" placeholder="{{ __('messages.confirm_password_placeholder') }}"
+                        value="{{ old('password_confirmation') }}" class="pr-10" />
+                    <x-password-toggle-button fieldId="password_confirmation" />
                     <x-input-error :messages="$errors->get('password_confirmation')" class="mt-1" />
                 </div>
 
-                <!-- Terms and Conditions -->
-                <div class="flex items-center">
-                    <input id="terms" name="terms" type="checkbox" class="mr-2" />
-                    <label for="terms" class="text-sm text-gray-600">
-                        {{ __('messages.agree') }} <a href="#" class="underline hover:text-teal-600">{{ __('messages.terms') }}</a>
-                    </label>
+                <div>
+                    <x-terms-checkbox name="terms" id="terms_and_conditions" termsUrl="#" />
+                    <p id="termsError" class="ml-2 text-sm text-red-600 hidden"></p>
+                    <x-input-error :messages="$errors->get('terms')" class="mt-1" />
                 </div>
-                @error('terms')
-                    <p class="ml-2 text-sm text-red-600">{{ $message }}</p>
-                @enderror
 
-                <!-- Submit Button -->
-                <button type="submit" class="w-full py-3 rounded-lg font-semibold bg-indigo-600 text-white hover:bg-gray-900 transition">
-                    {{ __('messages.register') }}
-                </button>
+
+                <x-primary-button>
+                    <span class="mx-auto">{{ __('messages.register') }}</span>
+                </x-primary-button>
             </form>
 
-            <!-- Login Link -->
             <p class="mt-6 text-center text-sm text-gray-500">
                 {{ __('messages.already_account') }}
-                <a href="{{ route('login') }}" class="font-semibold text-teal-600 hover:underline">{{ __('messages.login') }}</a>
+                <a href="{{ route('login') }}" class="font-semibold text-blue-500 hover:underline">
+                    {{ __('messages.login') }}
+                </a>
             </p>
         </section>
     </div>
