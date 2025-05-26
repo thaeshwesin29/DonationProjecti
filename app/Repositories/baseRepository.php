@@ -90,57 +90,49 @@ class baseRepository implements baseInterface
 
 
 
+
     // public function update(int $id, array $data)
     // {
     //     $model = $this->currentModel->find($id);
     //     $model->update($data);
     //     return $model;
     // }
-public function update(int $id, array $data)
-{
-    $model = $this->currentModel->find($id);
 
-    // Handle new media uploads
-    $images = $data['image'] ?? null;
-    $video = $data['video'] ?? null;
-    $document = $data['document'] ?? null;
+    public function update(int $id, array $data)
+    {
+        $images = $data['image'] ?? null;
+        $video = $data['video'] ?? null;
+        $document = $data['document'] ?? null;   // single document file
+        $charityId = $data['charity_id'] ?? null;
 
-    unset($data['image'], $data['video'], $data['document']);
-
-    $model->update($data);
-
-    // Images (multiple)
-    if (is_array($images)) {
-        foreach ($images as $image) {
-            if ($image instanceof \Illuminate\Http\UploadedFile) {
-                $this->attachMedia($model, $image, 'image');
+        unset($data['image'], $data['video'], $data['document'], $data['charity_id']);
+        // dd($data);
+        $model = $this->currentModel->find($id);
+        $model->update($data);
+        if (is_array($images)) {
+            foreach ($images as $image) {
+                if ($image instanceof \Illuminate\Http\UploadedFile) {
+                    $this->updateMedia($model, $image, 'image');
+                }
             }
+        } elseif ($images instanceof \Illuminate\Http\UploadedFile) {
+            $this->updateMedia($model, $images, 'image');
         }
-    } elseif ($images instanceof \Illuminate\Http\UploadedFile) {
-        $this->attachMedia($model, $images, 'image');
-    }
 
-    // Video (replace old one if new uploaded)
-    if ($video instanceof \Illuminate\Http\UploadedFile) {
-        // Remove old video
-        $oldVideo = $model->medias()->where('type_id', \App\Models\Type::VIDEO)->first();
-        if ($oldVideo) {
-            if (Storage::disk('public')->exists($oldVideo->url)) {
-                Storage::disk('public')->delete($oldVideo->url);
-            }
-            $oldVideo->delete();
+        if ($video instanceof \Illuminate\Http\UploadedFile) {
+            $this->updateMedia($model, $video, 'video');
         }
-        $this->attachMedia($model, $video, 'video');
+
+        if ($document instanceof \Illuminate\Http\UploadedFile) {
+            $this->updateMedia($model, $document, 'document');
+        }
+
+        if ($charityId && method_exists($model, 'charities')) {
+            $model->charities()->syncWithoutDetaching([$charityId]);
+        }
+
+        return $model;
     }
-
-    // Document (optional)
-    if ($document instanceof \Illuminate\Http\UploadedFile) {
-        $this->attachMedia($model, $document, 'document');
-    }
-
-    return $model;
-}
-
 
 
 

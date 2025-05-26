@@ -21,7 +21,6 @@
             </span>
         </a>
 
-
         <div
             class="hidden md:flex flex-wrap items-center gap-x-6 gap-y-2 {{ app()->getLocale() === 'mm' ? 'text-base' : '' }}">
             <a href="{{ route('personal_campaigns.index') }}"
@@ -54,24 +53,55 @@
         <!-- Auth & Hamburger -->
         <div class="flex items-center space-x-4">
             @guest
-
                 <a href="{{ route('login') }}"
                     class="text-gray-600 hover:text-teal-600 no-underline">{{ __('messages.login') }}</a>
                 <a href="{{ route('register') }}"
                     class="text-gray-600 hover:text-teal-600 no-underline">{{ __('messages.register') }}</a>
             @endguest
+
             @auth
-                <span class="text-teal-600 font-semibold">{{ Auth::user()->name }}</span>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="text-gray-600 hover:text-teal-600">{{ __('Logout') }}</button>
-                </form>
+                @php
+                    $image = Auth::user()->medias()
+                        ->whereHas('type', function ($q) {
+                            $q->where('name', 'image');
+                        })
+                        ->latest()
+                        ->first();
+
+                    $imageUrl = $image
+                        ? asset('storage/' . $image->url)
+                        : asset('images/avatar.avif');  // fallback image path
+                @endphp
+
+                <div x-data="{ open: false }" class="relative">
+                    <button @click="open = !open" class="focus:outline-none flex items-center space-x-2">
+                        <img src="{{ $imageUrl }}" alt="User image"
+                            class="h-10 w-10 rounded-full border-2 border-teal-500 object-cover shadow" />
+                        <span class="text-gray-700 font-medium hidden md:inline">{{ Auth::user()->name }}</span>
+                        <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+
+                    <div x-show="open" @click.away="open = false" x-cloak
+                        class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 z-50">
+                        <a href="{{ route('profiles.index') }}"
+                            class="block px-4 py-2 text-gray-700 hover:bg-teal-100">{{ __('Profile') }}</a>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit"
+                                class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-teal-100">{{ __('Logout') }}</button>
+                        </form>
+                    </div>
+                </div>
             @endauth
+
 
             <!-- Mobile Toggle -->
             <button @click="isOpen = !isOpen" class="md:hidden">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path x-show="!isOpen" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    <path x-show="!isOpen" stroke-linecap="round" stroke-linejoin="round"
+                        d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
             </button>
         </div>

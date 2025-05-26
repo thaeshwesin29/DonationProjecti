@@ -6,6 +6,7 @@ namespace App\Models;
 use Laravel\Passport\HasApiTokens;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -146,5 +147,9 @@ class User extends Authenticatable
     public function addresses(): BelongsToMany
     {
         return $this->belongsToMany(Address::class,'user_address');
+    }
+    public function medias(): MorphMany
+    {
+        return $this->morphMany(Media::class, 'mediable');
     }
 }
