@@ -21,6 +21,7 @@ class CampaignsRequest extends FormRequest
     //  */
     public function rules(): array
     {
+        // dd($this->all());
         return [
             'user_id'         => 'required|exists:users,id',
             'charity_id'      => 'nullable|exists:charities,id',

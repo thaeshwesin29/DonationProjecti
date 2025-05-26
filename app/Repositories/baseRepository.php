@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use App\Traits\Media;
+use Illuminate\Support\Facades\Storage;
 
 /** The repository is responsible for managing data operations
  * and interactions with the database. */
@@ -89,12 +90,60 @@ class baseRepository implements baseInterface
 
 
 
-    public function update(int $id, array $data)
-    {
-        $model = $this->currentModel->find($id);
-        $model->update($data);
-        return $model;
+    // public function update(int $id, array $data)
+    // {
+    //     $model = $this->currentModel->find($id);
+    //     $model->update($data);
+    //     return $model;
+    // }
+public function update(int $id, array $data)
+{
+    $model = $this->currentModel->find($id);
+
+    // Handle new media uploads
+    $images = $data['image'] ?? null;
+    $video = $data['video'] ?? null;
+    $document = $data['document'] ?? null;
+
+    unset($data['image'], $data['video'], $data['document']);
+
+    $model->update($data);
+
+    // Images (multiple)
+    if (is_array($images)) {
+        foreach ($images as $image) {
+            if ($image instanceof \Illuminate\Http\UploadedFile) {
+                $this->attachMedia($model, $image, 'image');
+            }
+        }
+    } elseif ($images instanceof \Illuminate\Http\UploadedFile) {
+        $this->attachMedia($model, $images, 'image');
     }
+
+    // Video (replace old one if new uploaded)
+    if ($video instanceof \Illuminate\Http\UploadedFile) {
+        // Remove old video
+        $oldVideo = $model->medias()->where('type_id', \App\Models\Type::VIDEO)->first();
+        if ($oldVideo) {
+            if (Storage::disk('public')->exists($oldVideo->url)) {
+                Storage::disk('public')->delete($oldVideo->url);
+            }
+            $oldVideo->delete();
+        }
+        $this->attachMedia($model, $video, 'video');
+    }
+
+    // Document (optional)
+    if ($document instanceof \Illuminate\Http\UploadedFile) {
+        $this->attachMedia($model, $document, 'document');
+    }
+
+    return $model;
+}
+
+
+
+
 
     public function delete(int $id)
     {
