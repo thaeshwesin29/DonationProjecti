@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web\Admin;
 
 
+use App\Models\Charity;
 use App\Services\charities;
 use App\Http\Controllers\Controller;
 
@@ -21,6 +22,18 @@ class CharityController extends Controller
         $this->dropdownData = ['status'];
         parent::__construct($charityService, false, $this->dropdownData,$this->relModels);
         $this->charityService = $charityService;
+    }
+
+    public function handleApproval(Charity $charity)
+    {
+        $validatedData = request()->validate([
+            'status_id' => 'required|exists:statuses,id',
+            'remark' => 'required|string|max:1000',
+        ]);
+
+        $this->charityService->approveCharity($charity, $validatedData);
+
+        return redirect()->route('charities.index');
     }
 
 }

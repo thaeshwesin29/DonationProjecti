@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use App\Traits\Media;
+use Illuminate\Support\Facades\Storage;
 
 /** The repository is responsible for managing data operations
  * and interactions with the database. */
@@ -89,6 +90,14 @@ class baseRepository implements baseInterface
 
 
 
+
+    // public function update(int $id, array $data)
+    // {
+    //     $model = $this->currentModel->find($id);
+    //     $model->update($data);
+    //     return $model;
+    // }
+
     public function update(int $id, array $data)
     {
         $images = $data['image'] ?? null;
@@ -124,6 +133,9 @@ class baseRepository implements baseInterface
 
         return $model;
     }
+
+
+
 
     public function delete(int $id)
     {

@@ -1,8 +1,10 @@
 @php
     $authUser = Auth::user();
 @endphp
-{{-- @dd($roleDropdown) --}}
+{{-- @dd($rolesDropdown); --}}
 {{-- @dd($data->roles->name) --}}
+{{-- @dd($data->roles) --}}
+
 @extends('layouts.admin')
 
 @section('content')
@@ -49,26 +51,26 @@
                         <p class="text-sm text-red-500 mt-1">{{ $message }}</p>
                     @enderror
                 </div>
+                {{-- Roles Dropdown --}}
+                <div>
+                    <label for="roles" class="block text-sm font-medium text-slate-700">Roles</label>
+                    <select name="roles[]" id="roles" multiple
+                            class="mt-1 block w-full px-4 py-2 border border-slate-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 focus:outline-none">
+                    @foreach($roleDropdown as $roleId => $roleName)
+                    <option value="{{ $roleId }}"
+                        {{ $data->roles->pluck('id')->contains($roleId) ? 'selected' : '' }}>
+                        {{ $roleName }}
+                    </option>
+                @endforeach
 
-                {{-- Role Selection (only for Admin/Editor) --}}
-                {{-- @if ($admin || $editor)
-                    <div>
-                        <label for="roles" class="block text-sm font-medium text-slate-700">Roles</label>
-                        <select name="roles[]" id="roles" multiple
-                                class="mt-1 block w-full px-4 py-2 border border-slate-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 focus:outline-none">
-                            @foreach ($data->roles as $role)
-                                <option value="{{ $role->id }}"
-                                    {{ in_array($role->id, old('roles', $data->roles->pluck('id')->toArray())) ? 'selected' : '' }}>
-                                    {{ $role->name }}
-                                </option>
-                            @endforeach
-                        </select>
 
-                        @error('roles')
-                            <p class="text-sm text-red-500 mt-1"></p>
-                        @enderror
-                    </div>
-                @endif --}}
+                    </select>
+                    <p class="text-sm text-gray-500 mt-1">Hold Ctrl (Windows) or Command (Mac) to select multiple roles</p>
+                    @error('roles')
+                        <p class="text-sm text-red-500 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
 
                 {{-- Submit Button --}}
                 <div class="flex justify-end">
@@ -81,4 +83,3 @@
         </div>
     </section>
 @endsection
-
