@@ -30,4 +30,8 @@ class Media extends Model
     {
         return $this->belongsTo(Charity::class, 'mediable_id', 'id');
     }
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'mediable_id', 'id');
+    }
 }
