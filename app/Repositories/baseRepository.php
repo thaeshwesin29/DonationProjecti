@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use App\Traits\Media;
+use Illuminate\Support\Facades\Storage;
 
 /** The repository is responsible for managing data operations
  * and interactions with the database. */
@@ -89,12 +90,52 @@ class baseRepository implements baseInterface
 
 
 
+
+    // public function update(int $id, array $data)
+    // {
+    //     $model = $this->currentModel->find($id);
+    //     $model->update($data);
+    //     return $model;
+    // }
+
     public function update(int $id, array $data)
     {
+        $images = $data['image'] ?? null;
+        $video = $data['video'] ?? null;
+        $document = $data['document'] ?? null;   // single document file
+        $charityId = $data['charity_id'] ?? null;
+
+        unset($data['image'], $data['video'], $data['document'], $data['charity_id']);
+        // dd($data);
         $model = $this->currentModel->find($id);
         $model->update($data);
+        if (is_array($images)) {
+            foreach ($images as $image) {
+                if ($image instanceof \Illuminate\Http\UploadedFile) {
+                    $this->updateMedia($model, $image, 'image');
+                }
+            }
+        } elseif ($images instanceof \Illuminate\Http\UploadedFile) {
+            $this->updateMedia($model, $images, 'image');
+        }
+
+        if ($video instanceof \Illuminate\Http\UploadedFile) {
+            $this->updateMedia($model, $video, 'video');
+        }
+
+        if ($document instanceof \Illuminate\Http\UploadedFile) {
+            $this->updateMedia($model, $document, 'document');
+        }
+
+        if ($charityId && method_exists($model, 'charities')) {
+            $model->charities()->syncWithoutDetaching([$charityId]);
+        }
+
         return $model;
     }
+
+
+
 
     public function delete(int $id)
     {

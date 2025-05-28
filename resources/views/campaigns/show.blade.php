@@ -40,20 +40,24 @@
         </div>
 
         {{-- Media Section --}}
-        @if ($data->medias->isNotEmpty())
-        {{-- @dd($data->medias); --}}
+        {{-- @if ($data->medias->isNotEmpty())
+            @php
+                $IMAGE = \App\Models\Type::IMAGE;
+                $VIDEO = \App\Models\Type::VIDEO;
+            @endphp
+
             <div class="mt-6">
                 <h3 class="text-lg font-semibold text-gray mb-4">Media</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
                     @foreach ($data->medias as $media)
-                        @if ($media->type_id == \App\Models\Type::IMAGE)
-                            {{-- Image Preview --}}
+                        @if ($media->type_id == $IMAGE)
+
                             <div class="rounded overflow-hidden shadow">
                                 <img src="{{ $media->url }}" alt="Campaign Image" class="w-full h-auto rounded">
                             </div>
-                        @elseif ($media->type_id == \App\Models\Type::VIDEO)
-                            {{-- Video Preview --}}
+                        @elseif ($media->type_id == $VIDEO)
+
                             <div class="rounded overflow-hidden shadow">
                                 <video controls class="w-full rounded">
                                     <source src="{{ $media->url }}" type="video/mp4">
@@ -65,8 +69,42 @@
 
                 </div>
             </div>
-        @endif
+        @endif --}}
 
+       {{-- Media Section --}}
+            {{-- Media Section --}}
+            @if ($data->medias->isNotEmpty())
+                @php
+                    $IMAGE = \App\Models\Type::IMAGE;
+                    $VIDEO = \App\Models\Type::VIDEO;
+                @endphp
+
+                <div class="mt-6">
+                    <h3 class="text-lg font-semibold text-gray mb-4">Media</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        @foreach ($data->medias as $media)
+                            @php
+                                $mediaUrl = $media->url
+                                    ? (Str::startsWith($media->url, 'http') ? $media->url : Storage::url($media->url))
+                                    : null;
+                            @endphp
+
+                            <div class="mb-4 p-4 border rounded bg-gray-800 text-white">
+                                @if ($media->type_id == $IMAGE && $mediaUrl)
+                                    <img src="{{ $mediaUrl }}" alt="Image" class="w-full h-auto rounded mt-2" />
+                                @elseif ($media->type_id == $VIDEO && $mediaUrl)
+                                    <video controls class="w-full rounded mt-2">
+                                        <source src="{{ $mediaUrl }}" type="video/mp4" />
+                                        Your browser does not support the video tag.
+                                    </video>
+                                @else
+                                    <p class="text-red-500 mt-2">No valid media to display.</p>
+                                @endif
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
         {{-- Remark Box and Action Buttons for Admin --}}
         @can('approve', $data)
             <form action="{{ route('campaigns.handleApproval', $data->id) }}" method="POST" class="space-y-4">

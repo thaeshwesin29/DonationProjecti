@@ -58,9 +58,12 @@ Route::post('/change-language', [LocaleController::class, 'changePost'])->name('
 
 
 Route::middleware(['auth', 'log-request'])->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/profile', [ProfileController::class, 'index'])->name('profiles.index');
+    // Route::put('/profile/{userId}', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::match(['get', 'put'], '/profile/{userId}', [ProfileController::class, 'edit'])->name('profiles.edit');
+
+    Route::put('/profile/{userId}', [ProfileController::class, 'update'])->name('profiles.update');
+    // Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
 Route::middleware(['auth', 'log-request', 'xss-protection'])->group(function () {
@@ -199,5 +202,8 @@ Route::middleware(['auth', 'admin-editor'])->group(function () {
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::put('/campaigns/{campaign}/approval', [adminCampaignController::class, 'handleApproval'])
     ->name('campaigns.handleApproval');
+
+    Route::put('/charities/{charity}/approval', [adminCharityController::class, 'handleApproval'])
+        ->name('charities.handleApproval');
 });
 require __DIR__ . '/auth.php';

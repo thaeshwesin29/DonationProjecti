@@ -19,8 +19,9 @@ class UserController extends Controller
         // $this->initCustomVariables();
         // $this->initCustomMessages();
         $this->relModels = ['roles', 'permissions'];
-        $this->dropdownData = ['roles'];
-        parent::__construct($userService,true,$this->dropdownData, $this->relModels);
+        $this->dropdownData = ['role'];
+        parent::__construct($userService,false,$this->dropdownData, $this->relModels);
         $this->userService = $userService;
     }
+
 }

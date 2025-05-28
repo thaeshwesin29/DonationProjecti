@@ -52,25 +52,23 @@
                 <div>
                     <x-input-label for="email" :value="__('messages.email')" />
                     <x-text-input id="email" name="email" type="email" :value="old('email')" autocomplete="username"
-                        autofocus placeholder="{{ __('messages.email_placeholder') }}"
-                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 text-gray-900 placeholder-gray-400 @error('email')  @enderror" />
+                        autofocus placeholder="{{ __('messages.email_placeholder') }}" />
                     <x-input-error :messages="$errors->get('email')" class="mt-1" />
                 </div>
 
                 <!-- Password -->
-                <div>
+                <div class="relative">
                     <x-input-label for="password" :value="__('messages.password')" />
 
                     <x-text-input id="password" name="password" type="password" autocomplete="current-password"
-                        placeholder="{{ __('messages.password_placeholder') }}"
-                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 text-gray-900 placeholder-gray-400 @error('password')  @enderror" />
+                        placeholder="{{ __('messages.password_placeholder') }}"/>
+                    <x-password-toggle-button fieldId="password" />
                     <x-input-error :messages="$errors->get('password')" class="mt-1" />
                 </div>
 
                 <div class="flex items-center justify-between">
                     <label for="remember_me" class="inline-flex items-center">
-                        <input id="remember_me" name="remember" type="checkbox"
-                            class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" />
+                    <x-text-input id="remember_me" name="remember" type="checkbox" />
                         <span class="ml-2 text-sm text-gray-600">{{ __('messages.remember_me') }}</span>
                     </label>
                     @if (Route::has('password.request'))
