@@ -14,13 +14,15 @@ class UserController extends Controller
     protected $userService;
     protected $requestType;
     protected $dropdownData;
+    protected array $searchFields;
     public function __construct(users $userService)
     {
         // $this->initCustomVariables();
         // $this->initCustomMessages();
         $this->relModels = ['roles', 'permissions'];
         $this->dropdownData = ['role'];
-        parent::__construct($userService,false,$this->dropdownData, $this->relModels);
+        $this->searchFields = ['name', 'email'];
+        parent::__construct($userService,false,$this->dropdownData, $this->relModels, $this->searchFields);
         $this->userService = $userService;
     }
 

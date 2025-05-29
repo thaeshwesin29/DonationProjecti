@@ -17,6 +17,7 @@ class CampaignController extends Controller
     protected $relModels;
     protected $requestType;
     protected $dropdownData;
+    protected  array $searchFields;
 
     public function __construct(campaigns $campaignService)
     {
@@ -25,7 +26,8 @@ class CampaignController extends Controller
 
         $this->relModels = ['user', 'category', 'approvedBy','type','status'];
         $this->dropdownData = ['category','type'];
-        parent::__construct($campaignService, false, $this->dropdownData ,$this->relModels);
+        $this->searchFields = ['title', 'description'];
+        parent::__construct($campaignService, false, $this->dropdownData ,$this->relModels, $this->searchFields);
 
         $this->campaignService = $campaignService;
 
