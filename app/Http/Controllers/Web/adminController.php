@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Route;
 
+
 class adminController extends Controller
 {
     // use HasCustomVariables;
@@ -39,10 +40,10 @@ class adminController extends Controller
     public function assignPermissions(Request $request)
     {
         $user = $this->user->findById($request->user_id);
-        $this->syncOrDetach($user, $this->ROLES, $request->roles);
+        $this->syncOrDetach($user, $this->customVariables->ROLES, $request->roles);
         // Handle sync/detach for permissions
         foreach ($user->roles as $role) {
-            $this->syncOrDetach($role, $this->PERMISSIONS, $request->permissions);
+            $this->syncOrDetach($role, $this->customVariables->PERMISSIONS, $request->permissions);
         }
 
         $this->invalidateCache();
@@ -95,4 +96,11 @@ class adminController extends Controller
             return response()->json(['error' => $this->customMessages->getMessage($this->customVariables->ACT_FAIL)], 500);
         }
     }
+    public function totalCount()
+    {
+        $stats = $this->user->getDashboardStats();
+        return view('dashboard', compact('stats'));
+    }
+
+
 }
