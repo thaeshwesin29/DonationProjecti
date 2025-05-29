@@ -10,9 +10,10 @@ class CategoryController extends Controller
 {
     protected $categoryService;
     protected $requestType;
+    protected array $searchFields = ['name'];
     public function __construct(categories $categoryService)
     {
-        parent::__construct($categoryService);
+        parent::__construct($categoryService,false,[],[],$this->searchFields);
         $this->categoryService = $categoryService;
     }
 }

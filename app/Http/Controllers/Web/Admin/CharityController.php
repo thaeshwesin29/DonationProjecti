@@ -14,13 +14,15 @@ class CharityController extends Controller
     protected $charityService;
     protected $requestType;
     protected $dropdownData;
+    protected array $searchFields;
     public function __construct(charities $charityService)
     {
         // $this->initCustomVariables();
         // $this->initCustomMessages();
         $this->relModels = ['users', 'campaigns', 'approvedBy','status'];
         $this->dropdownData = ['status'];
-        parent::__construct($charityService, false, $this->dropdownData,$this->relModels);
+        $this->searchFields = ['name', 'description'];
+        parent::__construct($charityService, false, $this->dropdownData,$this->relModels, $this->searchFields);
         $this->charityService = $charityService;
     }
 

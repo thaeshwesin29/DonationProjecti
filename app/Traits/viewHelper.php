@@ -64,4 +64,35 @@ trait viewHelper
 
         return $dropdowns;
     }
+
+    protected function filterCollection($collection, $searchTerm)
+    {
+        if (empty($this->searchFields)) {
+            return $collection;
+        }
+
+        $searchTerm = trim($searchTerm);
+        if ($searchTerm === '') {
+            return $collection;
+        }
+
+        $keywords = preg_split('/\s+/', $searchTerm);
+
+        return $collection->filter(function ($item) use ($keywords) {
+            foreach ($keywords as $keyword) {
+                $keywordFound = false;
+                foreach ($this->searchFields as $field) {
+                    $value = $item->$field ?? null;
+                    if ($value && stripos($value, $keyword) !== false) {
+                        $keywordFound = true;
+                        break;
+                    }
+                }
+                if (! $keywordFound) {
+                    return false;
+                }
+            }
+            return true;
+        })->values();
+    }
 }
