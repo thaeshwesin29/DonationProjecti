@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Models\Campaign;
+use App\Models\Charity;
 use App\Models\Role;
 use App\Contracts\roleInterface;
 use App\Models\User;
@@ -42,4 +44,14 @@ class users extends common
     {
         return \App\Models\User::query();
     }
+    public function getDashboardStats(): array
+    {
+        return [
+            'totalCampaigns' => Campaign::count(),
+            // 'totalDonations' => Donation::sum('amount'),
+            'totalUsers' => User::count(),
+            'totalCharities' => Charity::count(),
+        ];
+    }
+
 }

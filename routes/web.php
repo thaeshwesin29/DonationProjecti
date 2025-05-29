@@ -42,9 +42,13 @@ use App\Http\Controllers\Web\Admin\CharityController as AdminCharityController;
 Route::get('/', [HomeController::class, 'index'])->middleware([LocaleMiddleware::class])->name('welcome');
 
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified', LocaleMiddleware::class])->name('dashboard');
+// Route::get('/dashboard', function () {
+//     return view('dashboard');
+// })->middleware(['auth', 'verified', LocaleMiddleware::class])->name('dashboard');
+
+Route::get('/dashboard', [adminController::class, 'totalCount'])
+    ->middleware(['auth', 'verified', LocaleMiddleware::class])
+    ->name('dashboard');
 // Verification routes
 Route::get('/verify-email-form', [RegisteredUserController::class, 'showVerificationForm'])->name('verify.email.form');
 Route::post('/verify-email', [RegisteredUserController::class, 'verifyCode'])->name('verify.email.submit');
@@ -204,6 +208,10 @@ Route::middleware(['auth', 'admin'])->group(function () {
     ->name('campaigns.handleApproval');
 
     Route::put('/charities/{charity}/approval', [adminCharityController::class, 'handleApproval'])
-        ->name('charities.handleApproval');
+    ->name('charities.handleApproval');
+    Route::patch('/admin/users/update-role', [UserController::class, 'assignRole'])->name('admin.users.update-role');
+
+
 });
 require __DIR__ . '/auth.php';
+

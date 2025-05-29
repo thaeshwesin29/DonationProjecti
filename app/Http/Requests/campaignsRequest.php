@@ -23,7 +23,7 @@ class CampaignsRequest extends FormRequest
     {
         // dd($this->all());
         return [
-            'user_id'         => 'required|exists:users,id',
+            'user_id'         => 'nullable|exists:users,id',
             'charity_id'      => 'nullable|exists:charities,id',
             'category_id'     => 'required|exists:categories,id',
             'type_id'         => 'required|exists:types,id',
@@ -31,11 +31,11 @@ class CampaignsRequest extends FormRequest
             'goal_amount'     => 'required|numeric|min:1',
             'description'     => 'required|string',
             // 'approved_by'     => 'nullable|exists:users,id',
-            'start_date'      => 'required|date|after:today',
-            'end_date'        => 'required|date|after:start_date',
-            'image'           => 'required|array|min:1',
-            'image.*'         => 'image|mimes:jpeg,png,jpg|max:2048',
-            'video' => 'required|mimetypes:video/mp4,video/quicktime|max:51200',
+            // 'start_date'      => 'required|date|after:today',
+            // 'end_date'        => 'required|date|after:start_date',
+            'image'           => 'nullable|array|min:1',
+            // 'image.*'         => 'image|mimes:jpeg,png,jpg|max:2048',
+            'video' => 'nullable|mimetypes:video/mp4,video/quicktime|max:51200',
 
         ];
     }

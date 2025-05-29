@@ -13,6 +13,7 @@ class CharitiesRequest extends FormRequest
 
     public function rules(): array
     {
+        // dd($this->all());
         return [
             'name'             => 'required|string|max:100',
             // 'status'           => 'required|in:pending,approved,rejected,active,unactive',
@@ -20,12 +21,16 @@ class CharitiesRequest extends FormRequest
             'board_member'     => 'nullable|integer',
             'established_date' => 'nullable|date',
             'website_link'     => 'nullable|string|max:100',
-            'company_email'    => 'required|email|max:50|unique:charities,company_email',
+            'company_email'     =>'required|email|max:50',
+            // 'company_email'    => 'required|email|max:50|unique:charities,company_email',
             'company_phone'    => 'required|string|max:50',
             'company_address'  => 'required|string|max:100',
             // 'image'            => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
-            // 'video'            => 'nullable|mimetypes:video/mp4,video/quicktime|max:51200',
-            // 'document'         => 'nullable|mimes:pdf,doc,docx|max:2048',
+            'video'            => 'nullable|mimetypes:video/mp4,video/quicktime|max:51200',
+            'document'         => 'nullable|mimes:pdf,doc,docx|max:2048',
+            'image'           => 'nullable|array|min:1',
+            // 'image.*'         => 'image|mimes:jpeg,png,jpg|max:2048',
+
         ];
     }
 }

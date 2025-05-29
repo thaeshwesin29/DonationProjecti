@@ -46,32 +46,41 @@
             </div>
         </div>
 
+
         {{-- Media Section --}}
         @if ($data->medias->isNotEmpty())
+            @php
+                $IMAGE = \App\Models\Type::IMAGE;
+                $DOCUMENT = \App\Models\Type::DOCUMENT;
+            @endphp
+
             <div class="mt-6">
                 <h3 class="text-lg font-semibold text-gray mb-4">Media</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
                     @foreach ($data->medias as $media)
-                        @if ($media->type_id == \App\Models\Type::IMAGE)
-                            {{-- Image Preview --}}
-                            <div class="rounded overflow-hidden shadow">
-                                <img src="{{ $media->url }}" alt="Charity Image" class="w-full h-auto rounded">
-                            </div>
-                        @elseif ($media->type_id == \App\Models\Type::DOCUMENT)
-                            {{-- Document Preview --}}
-                            <div class="p-4 bg-slate-800 rounded shadow text-white">
-                                <p class="font-semibold mb-2">Document:</p>
-                                <a href="{{ $media->url }}" target="_blank" class="text-blue-400 hover:underline">
+                        @php
+                            $mediaUrl = $media->url
+                                ? (Str::startsWith($media->url, 'http') ? $media->url : Storage::url($media->url))
+                                : null;
+                        @endphp
+
+                        <div class="mb-4 p-4 border rounded bg-gray-800 text-white">
+                            @if ($media->type_id == $IMAGE && $mediaUrl)
+                                <img src="{{ $mediaUrl }}" alt="Charity Image" class="w-full h-auto rounded mt-2" />
+                            @elseif ($media->type_id == $DOCUMENT && $mediaUrl)
+                                <p class="font-semibold">Document:</p>
+                                <a href="{{ $mediaUrl }}" target="_blank" class="text-blue-400 hover:underline mt-2 inline-block">
                                     View Document
                                 </a>
-                            </div>
-                        @endif
+                            @else
+                                <p class="text-red-500 mt-2">No valid media to display.</p>
+                            @endif
+                        </div>
                     @endforeach
-
                 </div>
             </div>
         @endif
+
 
 
         @can('approve', $data)

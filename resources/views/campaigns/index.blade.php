@@ -3,7 +3,7 @@
 @section('content')
     @include('partials.admin.topBar')
 
-    <section class="p-6 space-y-4">
+    <section class="p-0 space-y-4">
         {{-- Search Form --}}
         <div class="flex justify-end mb-4">
             @include('partials.admin.filter')

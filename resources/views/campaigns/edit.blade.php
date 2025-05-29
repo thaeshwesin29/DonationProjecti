@@ -4,7 +4,7 @@
     @include('partials.admin.topBar')
 
     <section class="p-6 space-y-6">
-        <h2 class="text-xl font-bold text-white">Edit Campaign</h2>
+        <h2 class="text-xl font-bold">Edit Campaign</h2>
 
         <form action="{{ route('campaigns.update', $data->id) }}" method="POST" enctype="multipart/form-data" class="space-y-6">
             @csrf
@@ -37,7 +37,7 @@
             <div>
                 <x-input-label for="goal_amount" :value="__('Goal Amount')" />
                 <x-text-input name="goal_amount" id="goal_amount" type="number" min="1" step="0.01"
-                    value="{{ old('goal_amount', $data->goal_amount) }}" required class="w-full" />
+                              value="{{ old('goal_amount', $data->goal_amount) }}" required class="w-full" />
                 <x-input-error :messages="$errors->get('goal_amount')" class="mt-1" />
             </div>
 
@@ -46,67 +46,42 @@
                 <div>
                     <x-input-label for="start_date" :value="__('Start Date')" />
                     <x-text-input name="start_date" id="start_date" type="date"
-                        value="{{ old('start_date', \Carbon\Carbon::parse($data->start_date)->format('Y-m-d')) }}"
-                        required class="w-full" />
+                                  value="{{ old('start_date', \Carbon\Carbon::parse($data->start_date)->format('Y-m-d')) }}"
+                                   class="w-full" />
                     <x-input-error :messages="$errors->get('start_date')" class="mt-1" />
                 </div>
 
                 <div>
                     <x-input-label for="end_date" :value="__('End Date')" />
                     <x-text-input name="end_date" id="end_date" type="date"
-                        value="{{ old('end_date', \Carbon\Carbon::parse($data->end_date)->format('Y-m-d')) }}"
-                        required class="w-full" />
+                                  value="{{ old('end_date', \Carbon\Carbon::parse($data->end_date)->format('Y-m-d')) }}"
+                                   class="w-full" />
                     <x-input-error :messages="$errors->get('end_date')" class="mt-1" />
                 </div>
             </div>
 
-            {{-- Images --}}
-<div>
-    <x-input-label for="image" :value="__('Upload Images')" />
-    <x-file-upload label="Upload Images" id="image" name="image[]" accept="image/*" multiple />
-    <x-input-error :messages="$errors->get('image')" class="mt-1" />
+            {{-- Media: Image --}}
+            <div>
+                <x-input-label for="image" :value="__('Campaign Image')" />
+                @if ($image = $data->medias->where('type_id', \App\Models\Type::IMAGE)->first())
+                    <img src="{{ Storage::url($image->url) }}" alt="Image" class="w-32 h-auto mb-2 rounded">
+                @endif
+               <input type="file" name="image[]" accept="image/*" multiple>
 
-    @php
-        $images = $data->medias->where('type_id', \App\Models\Type::IMAGE);
-    @endphp
+                <x-input-error :messages="$errors->get('image')" class="mt-1" />
+            </div>
 
-    @if ($images->count())
-        <div class="mt-2 flex gap-2 flex-wrap">
-            @foreach ($images as $media)
-                <div class="relative group">
-                    <img src="{{ asset('storage/' . $media->url) }}" class="w-20 h-20 object-cover rounded" alt="Image">
-                    <form action="#" method="POST" class="absolute top-1 right-1 hidden group-hover:block">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="bg-red-600 text-white rounded-full px-2 py-1 text-xs">✕</button>
-                    </form>
-                </div>
-            @endforeach
-        </div>
-    @endif
-</div>
-
-{{-- Video --}}
-<div>
-    <x-input-label for="video" :value="__('Upload Video')" />
-    <x-file-upload label="Upload Video" id="video" name="video" accept="video/*" />
-    <x-input-error :messages="$errors->get('video')" class="mt-1" />
-
-    @php
-        $video = $data->medias->firstWhere('type_id', \App\Models\Type::VIDEO);
-    @endphp
-
-    @if ($video)
-        <div class="mt-2 relative group">
-            <video src="{{ asset('storage/' . $video->url) }}" controls class="w-full max-w-md rounded"></video>
-            <form action="#" method="POST" class="absolute top-1 right-1 hidden group-hover:block">
-                @csrf
-                @method('DELETE')
-                <button type="submit" class="bg-red-600 text-white rounded-full px-2 py-1 text-xs">✕</button>
-            </form>
-        </div>
-    @endif
-</div>
+            {{-- Media: Video --}}
+            <div>
+                <x-input-label for="video" :value="__('Campaign Video')" />
+                @if ($video = $data->medias->where('type_id', \App\Models\Type::VIDEO)->first())
+                    <video controls class="w-64 h-auto mb-2 rounded">
+                        <source src="{{ Storage::url($video->url) }}" type="video/mp4">
+                    </video>
+                @endif
+                <input type="file" name="video" accept="video/*" class="w-full">
+                <x-input-error :messages="$errors->get('video')" class="mt-1" />
+            </div>
 
 
             {{-- Description --}}
