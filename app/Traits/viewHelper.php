@@ -95,4 +95,10 @@ trait viewHelper
             return true;
         })->values();
     }
+
+    protected function afterStore($resource)
+    {
+        // no-op
+        //danger not to be deleted
+    }
 }
