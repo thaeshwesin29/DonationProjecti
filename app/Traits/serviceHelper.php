@@ -22,7 +22,7 @@ trait serviceHelper
     protected function createResource(array $data)
     {
         // dd($data);
-        $this->service->create($data);
+        return $this->service->create($data);
     }
 
     protected function updateResource($id, array $data)

@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    @vite('resources/js/app.js')
     <meta charset="UTF-8">
     <title>Admin Dashboard</title>
     @vite('resources/css/app.css') <!-- Tailwind CSS -->

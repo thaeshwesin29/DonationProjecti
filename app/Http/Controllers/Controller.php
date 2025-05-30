@@ -135,26 +135,28 @@ abstract class Controller
      */
     public function store(Request $request)
     {
-        // dd([
-        // 'all_inputs' => $request->all(),
-        // 'image' => $request->file('image'),
-        // 'video' => $request->file('video'),
-        //  ]);
-        // dd($request->all());
-
         $data = $this->getValidatedData($request);
-        // dd($data);
-        $this->createResource($data);
+
+        $resource = $this->createResource($data);
+
+        if (!$resource) {
+            return response()->json(['error' => 'Resource creation failed.'], 500);
+        }
 
         if ($this->shouldHandleConfigFile()) {
             $this->handleConfigFile($data);
         }
 
-        // Invalidate cache after creating a resource
+        // Call afterStore only if it exists
+        if (method_exists($this, 'afterStore')) {
+            $this->afterStore($resource);
+        }
+
         $this->invalidateCache();
 
-        return $this->generateResponse($data);
+        return $this->generateResponse($resource->toArray());
     }
+
 
     // public function edit($id)
     // {
