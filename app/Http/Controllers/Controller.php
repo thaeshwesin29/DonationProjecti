@@ -147,7 +147,6 @@ abstract class Controller
             $this->handleConfigFile($data);
         }
 
-        // Call afterStore only if it exists
         if (method_exists($this, 'afterStore')) {
             $this->afterStore($resource);
         }
