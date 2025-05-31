@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web;
 
 use App\Models\User;
+use App\Services\campaigns;
 use App\Services\users;
 use App\Traits\HasMessage;
 use Illuminate\Http\Request;
@@ -19,14 +20,16 @@ class adminController extends Controller
     // use HasCustomVariables;
     // use HasMessage;
     protected $user;
+    protected $campaign;
     protected $relModels;
-    public function __construct(users $user)
+    public function __construct(users $user, campaigns $campaign)
     {
         // $this->initCustomVariables();
         // $this->initCustomMessages();
         // dd($this->PERMISSIONS);
 
         $this->user = $user;
+        $this->campaign = $campaign;
         $this->relModels = ['roles', 'permissions'];
         parent::__construct($user, true, $this->relModels);
         // dd($this->customVariables->ADMIN,
@@ -99,7 +102,9 @@ class adminController extends Controller
     public function totalCount()
     {
         $stats = $this->user->getDashboardStats();
-        return view('dashboard', compact('stats'));
+        $recentUsers = $this->user->getRecentUsers();
+        $campaignChart = $this->campaign->getMonthlyCampaignCounts();
+        return view('dashboard', compact('stats','recentUsers', 'campaignChart'));
     }
 
 

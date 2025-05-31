@@ -9,6 +9,7 @@ use App\Contracts\roleInterface;
 use App\Models\User;
 use App\Repositories\userRepository;
 
+
 use Illuminate\Support\Collection;
 
 class users extends common
@@ -53,5 +54,14 @@ class users extends common
             'totalCharities' => Charity::count(),
         ];
     }
+    public function getRecentUsers($limit = 5)
+    {
+        return User::latest()->take($limit)->get();
+    }
+
+
+
+
+
 
 }
