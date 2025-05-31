@@ -1,19 +1,22 @@
 <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 mt-6">
     {{-- Campaign Chart --}}
     <div class="bg-white p-4 shadow rounded">
-        <h2 class="text-lg font-semibold mb-4">Campaigns Created</h2>
-        <canvas id="campaignChart" height="200"></canvas>
-    </div>
+    <h2 class="text-lg font-semibold mb-4">Campaigns Created</h2>
+    <canvas id="campaignChart" height="200"></canvas>
+</div>
 
-    {{-- Recent Users (Dummy) --}}
+
+    {{-- Recent Users --}}
     <div class="bg-white p-4 shadow rounded">
         <h2 class="text-lg font-semibold mb-4">Recent Registered Users</h2>
         <ul class="space-y-2">
-            <li class="text-sm text-gray-700 border-b pb-1">Alice Johnson <span class="text-gray-500">(alice@example.com)</span></li>
-            <li class="text-sm text-gray-700 border-b pb-1">Bob Smith <span class="text-gray-500">(bob@example.com)</span></li>
-            <li class="text-sm text-gray-700 border-b pb-1">Charlie Rose <span class="text-gray-500">(charlie@example.com)</span></li>
-            <li class="text-sm text-gray-700 border-b pb-1">Diana Prince <span class="text-gray-500">(diana@example.com)</span></li>
-            <li class="text-sm text-gray-700">Ethan Hunt <span class="text-gray-500">(ethan@example.com)</span></li>
+            @forelse ($recentUsers as $user)
+                <li class="text-sm text-gray-700 border-b pb-1">
+                    {{ $user->name }} <span class="text-gray-500">({{ $user->email }})</span>
+                </li>
+            @empty
+                <li class="text-sm text-gray-500">No recent users found.</li>
+            @endforelse
         </ul>
     </div>
 
@@ -43,14 +46,17 @@
 {{-- Chart.js Script --}}
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
+    const campaignLabels = @json($campaignChart['labels']);
+    const campaignData = @json($campaignChart['data']);
+
     const ctx = document.getElementById('campaignChart').getContext('2d');
     new Chart(ctx, {
         type: 'line',
         data: {
-            labels: ['January', 'February', 'March', 'April', 'May', 'June'],
+            labels: campaignLabels,
             datasets: [{
                 label: 'Campaigns Created',
-                data: [5, 8, 3, 10, 7, 12],
+                data: campaignData,
                 borderColor: '#10B981',
                 backgroundColor: 'rgba(16, 185, 129, 0.2)',
                 fill: true,

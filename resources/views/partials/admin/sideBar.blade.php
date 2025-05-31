@@ -2,7 +2,7 @@
 <aside class="w-64 bg-slate-800 text-white p-6 flex flex-col space-y-6">
     <h1 class="text-2xl font-bold mb-4">Give<span class="text-teal-400">MM</span></h1>
 
-    <nav class="flex flex-col space-y-2 text-sm">
+    <nav class="flex flex-col space-y-2 text-sm text-white [&>a]:no-underline [&>a]:text-white">
         <!-- Dashboard -->
         <a href="{{ route('dashboard') }}"
            class="flex items-center space-x-2 py-2 px-4 rounded {{ request()->routeIs('dashboard') ? 'bg-slate-700' : 'hover:bg-slate-700' }}">
