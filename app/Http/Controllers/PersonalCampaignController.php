@@ -61,9 +61,4 @@ class PersonalCampaignController extends Controller
         return view($this->getBladePath(), $viewData);
     }
 
-     protected function afterStore($campaign)
-    {
-        event(new CampaignCreated($campaign));
-    }
-
 }

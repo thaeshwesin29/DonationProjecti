@@ -5,6 +5,7 @@ namespace App\Traits;
 use App\Models\Role;
 use App\Models\Permission;
 use App\Services\commonDropdown;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 
@@ -98,7 +99,14 @@ trait viewHelper
 
     protected function afterStore($resource)
     {
-        // no-op
-        //danger not to be deleted
+        $resourceClass = class_basename($resource);
+
+        $eventClass = "App\\Events\\{$resourceClass}Created";
+
+        if (class_exists($eventClass)) {
+            // Log::info('afterStore called for resource ID: ' . $resource->id);
+            event(new $eventClass($resource));
+        }
     }
+
 }
