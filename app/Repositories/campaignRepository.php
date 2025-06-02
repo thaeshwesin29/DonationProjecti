@@ -17,6 +17,12 @@ class campaignRepository extends baseRepository implements campaignInterface
         return $this->currentModel->find($campaignId);
     }
 
+    public function findByIdWithRelations(int $id, array $relations = [])
+    {
+        return $this->currentModel->with($relations)->findOrFail($id);
+    }
+
+
     public function filter(array $filters)
     {
         return $this->currentModel->where('status', 'active')->get();

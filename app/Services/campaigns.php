@@ -28,6 +28,16 @@ class campaigns extends common
         return $this->campaignRepository->filter($filters);
     }
 
+    public function findByIdWithRelations(int $id, array $relations = [])
+{
+    // Assuming your repository has a method to get a query builder or model
+    // You can add this method in your repository if it doesn't exist yet
+
+    return $this->campaignRepository->findByIdWithRelations($id, $relations);
+}
+
+
+
 
     public function getFeaturedCampaignsByType(string $type, int $limit = 10): Collection
     {

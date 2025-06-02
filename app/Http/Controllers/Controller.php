@@ -82,6 +82,7 @@ abstract class Controller
             $data = [];
             $serviceName = strtolower(class_basename($this->service));
             $data[$serviceName] = $this->service->all($this->relModels);
+            // dd($data[$serviceName]);
 
             // Dynamically resolve dropdowns from string keys
             if (!empty($this->dropDownData)) {
@@ -99,8 +100,10 @@ abstract class Controller
 
             }
 
+
             return $data;
         });
+        //  dd($viewData);
 
         // Handle search from the already-loaded collection
         if (request()->filled('search')) {
@@ -115,11 +118,13 @@ abstract class Controller
             return $this->apiResponse($viewData);
         }
         // dd($viewData);
+        // dd($this->getBladePath());
         return view($this->getBladePath(), $viewData);
     }
 
     public function create()
     {
+        // dd('Create method called');
         $data = [];
         // Gate::authorize('create', $this->model);
         if (!empty($this->dropDownData)) {
@@ -176,9 +181,21 @@ abstract class Controller
         return view($this->getBladePath(),$viewData);
     }
 
+    // public function show($id)
+    // {
+    //     $data = $this->service->findById($id);
+    //     // dd($data);
+    //     return view($this->getBladePath(), compact('data'));
+    // }
+
     public function show($id)
     {
-        $data = $this->service->findById($id);
+        // dd($id);
+        // dd($this->relModels);
+        // Pass the relations dynamically
+        $data = $this->service->findById($id, $this->relModels);
+        // dd($data);
+
         return view($this->getBladePath(), compact('data'));
     }
 

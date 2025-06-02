@@ -1,16 +1,17 @@
 @extends('layouts.app')
 
 @section('content')
-    @include('components.campaigns.campaigns-category')
+    @include('components.personal_campaigns.campaigns-category')
 
-    @include('components.campaigns.campaigns-filter', [
+    @include('components.personal_campaigns.campaigns-filter', [
         'categories' => $categoryDropdown,
         'sortOptions' => $sortOptions,
-        'formAction' => route('personal_campaigns.index'), // dynamically set
+        'formAction' => route('personal_campaigns.index'),
     ])
 
 
-    @include('components.campaigns.campaigns-lists', ['campaigns' => $allPersonalCampaigns])
+    @include('components.personal_campaigns.campaigns-lists', ['campaigns' => $allPersonalCampaigns])
 
-    @include('components.campaigns.campaigns-pagination')
+    @include('components.personal_campaigns.campaigns-pagination')
 @endsection
+

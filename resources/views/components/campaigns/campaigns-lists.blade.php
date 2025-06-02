@@ -4,7 +4,7 @@
     @else
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             @foreach ($campaigns as $campaign)
-                <a href="{{ route('campaignStory') }}">
+                <a href="#">
                     <div
                         class="bg-white rounded-xl shadow-lg overflow-hidden transform transition duration-500 hover:scale-105">
                         <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=600&auto=format&fit=crop&q=60"

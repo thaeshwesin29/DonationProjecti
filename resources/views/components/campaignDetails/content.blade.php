@@ -1,9 +1,68 @@
- <h1 class="text-3xl font-bold text-gray-800 mb-4">Help baby for his cancer</h1>
-<div class="relative w-full mb-4">
-            <div class="grid grid-cols-3 gap-2 overflow-hidden rounded-lg">
-                <img src="https://res.cloudinary.com/dmajhtvmd/image/upload/w_1200,c_scale/f_auto/dpr_auto/l_assets:giveasia-watermark.png,c_scale,w_0.1,fl_relative,g_north_east,x_24,y_18,e_anti_removal/wfgnunrqm3wghg7lzzy8" class="h-64 w-full object-cover rounded" alt="Baby 1">
-                <img src="https://res.cloudinary.com/dmajhtvmd/image/upload/w_1200,c_scale/f_auto/dpr_auto/l_assets:giveasia-watermark.png,c_scale,w_0.1,fl_relative,g_north_east,x_24,y_18,e_anti_removal/jw22npddloev9g7flbyw" class="h-64 w-full object-cover rounded" alt="Baby 2">
-                <img src="https://res.cloudinary.com/dmajhtvmd/image/upload/w_1200,c_scale/f_auto/dpr_auto/l_assets:giveasia-watermark.png,c_scale,w_0.1,fl_relative,g_north_east,x_24,y_18,e_anti_removal/qnao4bpwvkbh9whoqj8o" class="h-64 w-full object-cover rounded" alt="Baby 3">
-            </div>
+
+@include('components.campaignDetails.style')
+<body class="bg-gray-50 text-gray-800">
+    <div class="max-w-6xl mx-auto px-4 py-8">
+        <!-- Campaign Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">{{ $data->title }}</h1>
+            <div class="w-24 h-1 bg-accent mx-auto mb-6"></div>
+
         </div>
 
+        <!-- Main Gallery Section -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden mb-10">
+            <!-- Featured Image -->
+            <div class="relative group">
+                <img id="featuredImage"
+                    src="{{ asset('storage/' . $data->medias->where('type.name', 'image')->first()->url) }}"
+                    class="w-full h-96 object-cover cursor-pointer transition-all duration-300 group-hover:opacity-90"
+                    onclick="openLightbox(0)">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+                    <div class="text-white">
+                        <p class="flex items-center mt-2">
+                            <i class="fas fa-images mr-2"></i>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Thumbnail Gallery -->
+            <div class="p-4">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-semibold text-gray-900">Campaign Gallery</h3>
+                    <button class="text-primary hover:text-secondary flex items-center transition-colors"
+                        onclick="openLightbox(0)">
+                        <span>View All</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+
+                <div class="gallery-grid">
+                    <!-- Thumbnails will be generated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <span class="close-btn" onclick="closeLightbox()">
+            <i class="fas fa-times"></i>
+        </span>
+
+        <button class="lightbox-nav prev" onclick="changeImage(-1)">
+            <i class="fas fa-chevron-left text-xl"></i>
+        </button>
+
+        <img id="lightboxImage" class="lightbox-content fade-in" src="" alt="">
+
+        <button class="lightbox-nav next" onclick="changeImage(1)">
+            <i class="fas fa-chevron-right text-xl"></i>
+        </button>
+
+        <div id="imageCounter" class="image-counter"></div>
+    </div>
+
+
+@include('components.campaignDetails.script')

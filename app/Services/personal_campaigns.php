@@ -25,6 +25,14 @@ class personal_campaigns extends common
     {
         return $this->campaignRepository->filter($filters);
     }
+    // In your service class (e.g. personal_campaigns service)
+    public function findById($id, array $relations = [])
+    {
+        // Assuming $this->model is set to Campaign or relevant model
+        return $this->campaignRepository->findById($id, $relations);
+    }
+
+
 
 
     public function getFeaturedCampaignsByType(string $type, int $limit = 10): Collection

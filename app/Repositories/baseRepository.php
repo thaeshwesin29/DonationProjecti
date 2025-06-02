@@ -160,6 +160,10 @@ class baseRepository implements baseInterface
     // Additional common methods like find, create, etc.
     public function findById($id, array $with = []): ?Model
     {
+        // dd($id);
+        // dd($with);
+        // dd($this->currentModel->getTable());
+        // dd($this->currentModel->with($with)->find($id));
         return $this->currentModel->with($with)->find($id);
     }
 

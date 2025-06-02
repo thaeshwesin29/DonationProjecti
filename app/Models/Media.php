@@ -34,4 +34,8 @@ class Media extends Model
     {
         return $this->belongsTo(User::class, 'mediable_id', 'id');
     }
+    public function campaignUpdate(): BelongsTo
+    {
+        return $this->belongsTo(CampaignUpdate::class, 'mediable_id', 'id');
+    }
 }

@@ -1,5 +1,6 @@
 import defaultTheme from 'tailwindcss/defaultTheme';
 import forms from '@tailwindcss/forms';
+import scrollbar from 'tailwind-scrollbar';
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -14,8 +15,15 @@ export default {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },
+            colors: {
+                primary: '#3b82f6',
+                secondary: '#1e40af',
+                accent: '#f97316',
+                dark: '#1f2937',
+                light: '#f9fafb'
+            }
         },
     },
 
-    plugins: [forms],
+    plugins: [forms, scrollbar],
 };
