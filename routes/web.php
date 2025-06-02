@@ -34,6 +34,7 @@ use App\Http\Controllers\CharityController as UserCharityController;
 use App\Http\Controllers\CampaignController as userCampaignsController;
 use App\Http\Controllers\Web\Admin\CharityController as AdminCharityController;
 use App\Http\Controllers\Web\Admin\CampaignController as adminCampaignController;
+use App\Http\Controllers\Web\Admin\DonationController as AdminDonationController;
 
 // use App\Http\Controllers\Web\Admin\CategoryController as AdminCategoryController;
 
@@ -212,6 +213,7 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
 
     Route::resource('campaigns', adminCampaignController::class);
     Route::resource('charities', AdminCharityController::class);
+    Route::resource('donations', AdminDonationController::class);
 
 
 
