@@ -110,4 +110,10 @@ class charity_campaigns extends common
             ->pluck('value', 'key');
     }
 
+
+    public function getCharityCampaigns()
+{
+    return $this->filterCampaigns(['type_id' => 9]);
+}
+
 }
