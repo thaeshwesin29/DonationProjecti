@@ -26,7 +26,7 @@ class CharityCreated implements ShouldBroadcastNow
     {
         return [
             'message' => "New charity '{$this->charity->name}' created.",
-            'url' => url('/charities'),
+            'url' => url('/charities'. '/' . $this->charity->id),
         ];
     }
 }

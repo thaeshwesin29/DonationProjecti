@@ -67,13 +67,18 @@
     <div
         x-ref="scroll"
         x-init="scroll = $refs.scroll"
-        class="overflow-hidden no-scrollbar scroll-smooth pointer-events-none"
-    >
+        class="overflow-hidden no-scrollbar scroll-smooth pointer-events-none">
         <div class="flex space-x-6 px-10 py-4 pointer-events-auto">
-            @foreach ($campaigns->take(10) as $campaign)
+            @foreach ($featuredPersonalCampaigns->take(10) as $campaign)
                 <div class="min-w-[300px] max-w-sm bg-white rounded-xl shadow-lg overflow-hidden transform transition duration-500 hover:scale-105">
-                    <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=600&auto=format&fit=crop&q=60"
-                         alt="Myanmar Student" class="w-full h-48 object-cover object-center">
+                     @php
+                            $campaignImage = $campaign->medias
+                                ->where('type.name', 'image')
+                                ->first();
+                        @endphp
+                        <img src="{{ $campaignImage ? asset('storage/' . $campaignImage->url) : asset('images/default-campaign.jpg') }}"
+                             alt="{{ $campaign->title }}"
+                             class="w-full h-48 object-cover object-center">
                     <div class="p-6">
                         <div class="flex justify-between items-start mb-3">
                             <div class="flex items-center text-green-600 font-semibold text-sm mb-2">
