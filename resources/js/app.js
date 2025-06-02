@@ -18,7 +18,13 @@ function storeNotification(notification) {
     // Prevent duplicates by message text and URL
     const exists = notifications.some(n => n.message === notification.message && n.url === notification.url);
     if (!exists) {
-        notifications.unshift(notification); // Add new notification at the beginning
+        notifications.unshift(notification);
+
+        // Limit stored notifications to 100 items
+        if (notifications.length > 100) {
+            notifications.pop();
+        }
+
         localStorage.setItem('notifications', JSON.stringify(notifications));
     }
 }
@@ -30,9 +36,23 @@ function removeNotification(index) {
     updateNotificationDot();
 }
 
+function isSafeUrl(url) {
+    try {
+        const parsed = new URL(url, window.location.origin);
+        return ['http:', 'https:'].includes(parsed.protocol);
+    } catch {
+        return false;
+    }
+}
+
+function isValidNotification(e) {
+    return typeof e.message === 'string' && e.message.length <= 200 &&
+           typeof e.url === 'string' && e.url.length <= 500;
+}
+
 function renderNotifications() {
     const notificationList = document.getElementById('notificationList');
-    if (!notificationList) return; // Safety check if element missing
+    if (!notificationList) return;
 
     notificationList.innerHTML = ''; // Clear existing notifications
 
@@ -50,13 +70,12 @@ function renderNotifications() {
         const li = document.createElement('li');
         li.classList.add('border-b', 'pb-2', 'flex', 'justify-between', 'items-center');
 
-        // Create clickable link for notification
+        // Create safe, clickable link
         const link = document.createElement('a');
-        link.href = notif.url || '#';
+        link.href = isSafeUrl(notif.url) ? notif.url : '#';
         link.textContent = notif.message;
         link.classList.add('text-blue-600', 'hover:underline', 'flex-grow');
         link.onclick = () => {
-            // Optional: dismiss notification on click
             removeNotification(idx);
             renderNotifications();
             updateNotificationDot();
@@ -85,11 +104,7 @@ function updateNotificationDot() {
     if (!notificationDot) return;
 
     const notifications = getStoredNotifications();
-    if (notifications.length > 0) {
-        notificationDot.style.display = 'inline-block'; // Show red dot
-    } else {
-        notificationDot.style.display = 'none'; // Hide red dot
-    }
+    notificationDot.style.display = notifications.length > 0 ? 'inline-block' : 'none';
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -99,12 +114,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const events = ['CampaignCreated', 'CharityCreated'];
 
     const handleNotification = (e) => {
-        console.log(`${e.constructor.name} event received:`, e);
+        if (isValidNotification(e)) {
+            storeNotification({
+                message: e.message,
+                url: e.url,
+                timestamp: Date.now()
+            });
+            renderNotifications();
+            updateNotificationDot();
+        }
 
-        // Store message and url from event payload
-        storeNotification({ message: e.message, url: e.url, timestamp: Date.now() });
-        renderNotifications();
-        updateNotificationDot();
+        // Optional: log events only in development
+        if (process.env.NODE_ENV !== 'production') {
+            console.log(`${e.constructor.name} event received:`, e);
+        }
     };
 
     const channel = echo.channel('admin-notifications');
@@ -114,7 +137,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-echo.channel('test-channel')
-    .listen('TestEvent', (e) => {
-        console.log('TestEvent received:', e);
-    });
+
+// echo.channel('test-channel')
+//     .listen('TestEvent', (e) => {
+//         console.log('TestEvent received:', e);
+//     });
