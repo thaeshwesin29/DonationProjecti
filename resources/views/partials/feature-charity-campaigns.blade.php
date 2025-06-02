@@ -75,13 +75,19 @@
             class="flex space-x-6 px-10 py-4 pointer-events-auto"
             style="scroll-snap-type: x mandatory;"
         >
-            @foreach ($campaigns->take(10) as $campaign)
+            @foreach ($featuredCharityCampaigns->take(10) as $campaign)
                 <div
                     class="min-w-[320px] max-w-[320px] bg-white rounded-xl shadow-lg overflow-hidden transform transition duration-500 hover:scale-105"
                     style="scroll-snap-align: start;"
                 >
-                    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&auto=format&fit=crop&q=60"
-                        alt="Myanmar Student" class="w-full h-48 object-cover object-center">
+                    @php
+                            $campaignImage = $campaign->medias
+                                ->where('type.name', 'image')
+                                ->first();
+                        @endphp
+                        <img src="{{ $campaignImage ? asset('storage/' . $campaignImage->url) : asset('images/default-campaign.jpg') }}"
+                             alt="{{ $campaign->title }}"
+                             class="w-full h-48 object-cover object-center">
                     <div class="p-6">
                         <div class="flex justify-between items-start mb-3">
                             <div class="flex items-center text-green-600 font-semibold text-sm mb-2">
