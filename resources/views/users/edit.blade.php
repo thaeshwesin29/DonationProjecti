@@ -1,8 +1,10 @@
 @php
     $authUser = Auth::user();
 @endphp
-{{-- @dd($roleDropdown) --}}
+{{-- @dd($rolesDropdown); --}}
 {{-- @dd($data->roles->name) --}}
+{{-- @dd($data->roles) --}}
+
 @extends('layouts.admin')
 
 @section('content')
@@ -12,9 +14,10 @@
         <div class="max-w-xl mx-auto bg-white shadow-lg rounded-xl p-8">
             <h2 class="text-2xl font-semibold text-slate-700 mb-6 text-center">Edit User</h2>
 
-            <form action="{{ route('users.update', $data->id) }}" method="POST" class="space-y-4">
+            {{-- <form action="{{ route('users.update', $data->id) }}" method="POST" class="space-y-4"> --}}
+                <form method="POST" action="{{ route('admin.users.update-role') }}">
                 @csrf
-                @method('PUT')
+                @method('PATCH')
 
                 {{-- Name Field --}}
                 <div>
@@ -49,26 +52,37 @@
                         <p class="text-sm text-red-500 mt-1">{{ $message }}</p>
                     @enderror
                 </div>
+                {{-- Roles Dropdown --}}
+                {{-- <div>
+                    <label for="roles" class="block text-sm font-medium text-slate-700">Roles</label>
+                    <select name="roles[]" id="roles" multiple
+                            class="mt-1 block w-full px-4 py-2 border border-slate-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 focus:outline-none">
+                    @foreach($roleDropdown as $roleId => $roleName)
+                    <option value="{{ $roleId }}"
+                        {{ $data->roles->pluck('id')->contains($roleId) ? 'selected' : '' }}>
+                        {{ $roleName }}
+                    </option>
+                @endforeach
 
-                {{-- Role Selection (only for Admin/Editor) --}}
-                {{-- @if ($admin || $editor)
-                    <div>
-                        <label for="roles" class="block text-sm font-medium text-slate-700">Roles</label>
-                        <select name="roles[]" id="roles" multiple
-                                class="mt-1 block w-full px-4 py-2 border border-slate-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 focus:outline-none">
-                            @foreach ($data->roles as $role)
-                                <option value="{{ $role->id }}"
-                                    {{ in_array($role->id, old('roles', $data->roles->pluck('id')->toArray())) ? 'selected' : '' }}>
-                                    {{ $role->name }}
-                                </option>
-                            @endforeach
-                        </select>
+                    </select>
+                    <p class="text-sm text-gray-500 mt-1">Hold Ctrl (Windows) or Command (Mac) to select multiple roles</p>
+                    @error('roles')
+                        <p class="text-sm text-red-500 mt-1">{{ $message }}</p>
+                    @enderror
+                </div> --}}
+                <input type="hidden" name="user_id" value="{{ $data->id }}">
 
-                        @error('roles')
-                            <p class="text-sm text-red-500 mt-1"></p>
-                        @enderror
-                    </div>
-                @endif --}}
+                <div class="form-group">
+                    <label for="role">Role</label>
+                    <select name="role" id="role" class="form-control">
+                        @foreach($roleDropdown as $id => $role)
+                            <option value="{{ $id }}" {{ $data->roles->pluck('id')->contains($id) ? 'selected' : '' }}>
+                                {{ $role }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
 
                 {{-- Submit Button --}}
                 <div class="flex justify-end">
@@ -81,4 +95,3 @@
         </div>
     </section>
 @endsection
-

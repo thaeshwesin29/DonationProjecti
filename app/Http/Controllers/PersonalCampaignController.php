@@ -6,10 +6,11 @@ use App\Services\users;
 use App\Models\Campaign;
 use App\Traits\HasMessage;
 use App\Models\CommonTable;
-use App\Services\personal_campaigns;
 use App\Services\categories;
 use Illuminate\Http\Request;
+use App\Events\CampaignCreated;
 use App\Traits\HasCustomVariables;
+use App\Services\personal_campaigns;
 
 class PersonalCampaignController extends Controller
 {
@@ -63,4 +64,5 @@ class PersonalCampaignController extends Controller
 
         return view($this->getBladePath(), $viewData);
     }
+
 }

@@ -10,6 +10,8 @@ use App\Models\Status;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\CampaignStatusChanged;
 use Illuminate\Support\Facades\Auth;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class campaigns extends common
 {
@@ -91,28 +93,6 @@ class campaigns extends common
         ];
     }
 
-    // public function approveCampaign(Campaign $campaign,  $validatedData)
-    // {
-    //      $statusData = Status::whereIn('name', ['approved', 'rejected', 'suspended'])->get();
-    //         $statusName = match ($validatedData['action']) {
-    //             'approve' => 'approved',
-    //             'reject' => 'rejected',
-    //             'suspend' => 'suspended',
-    //         };
-    //         $statusId = $statusData->firstWhere('name', $statusName)?->id;
-
-    //     // Save changes to campaign
-    //         $campaign->status_id  = $statusId;
-    //         $campaign->remark = $validatedData['remark'];
-    //         $campaign->approved_by =  Auth::user()->id;
-    //         $campaign->save();
-    //         // dd($campaign->user->email);
-    //         Mail::to($campaign->user->email)->send(new CampaignStatusChanged($campaign));
-    //         return $campaign;
-
-    // }
-
-
         public function approveCampaign(Campaign $campaign, $validatedData)
         {
             $campaign->status_id = $validatedData['status_id'];
@@ -132,4 +112,41 @@ class campaigns extends common
             ->pluck('value', 'key');
     }
 
+
+    public function getMonthlyCampaignCounts(int $months = 12, int $startYear = null, int $startMonth = 1): array
+    {
+        $startYear = $startYear ?? now()->year;
+        $startMonth = $startMonth ?? now()->month;
+
+        $startDate = Carbon::create($startYear, $startMonth, 1)->startOfMonth();
+
+        // Get all campaigns from start date
+        $campaigns = Campaign::select(
+            DB::raw('DATE_FORMAT(created_at, "%Y-%m") as `year_month`'),
+            DB::raw('COUNT(*) as count')
+        )
+        ->where('created_at', '>=', $startDate)
+        ->groupBy(DB::raw('DATE_FORMAT(created_at, "%Y-%m")'))
+        ->orderBy(DB::raw('DATE_FORMAT(created_at, "%Y-%m")'))
+        ->get()
+        ->keyBy('year_month');
+
+        $labels = [];
+        $data = [];
+
+        // Build 12 months from the start date
+        for ($i = 0; $i < $months; $i++) {
+            $date = $startDate->copy()->addMonths($i);
+            $key = $date->format('Y-m');
+            $monthName = $date->format('M'); // "Jan", "Feb", etc.
+
+            $labels[] = $monthName;
+            $data[] = $campaigns[$key]->count ?? 0;
+        }
+
+        return [
+            'labels' => $labels,
+            'data' => $data
+        ];
+    }
 }

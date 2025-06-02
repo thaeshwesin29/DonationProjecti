@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web;
 
 use App\Models\User;
+use App\Services\campaigns;
 use App\Services\users;
 use App\Traits\HasMessage;
 use Illuminate\Http\Request;
@@ -13,19 +14,22 @@ use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Route;
 
+
 class adminController extends Controller
 {
     // use HasCustomVariables;
     // use HasMessage;
     protected $user;
+    protected $campaign;
     protected $relModels;
-    public function __construct(users $user)
+    public function __construct(users $user, campaigns $campaign)
     {
         // $this->initCustomVariables();
         // $this->initCustomMessages();
         // dd($this->PERMISSIONS);
 
         $this->user = $user;
+        $this->campaign = $campaign;
         $this->relModels = ['roles', 'permissions'];
         parent::__construct($user, true, $this->relModels);
         // dd($this->customVariables->ADMIN,
@@ -39,10 +43,10 @@ class adminController extends Controller
     public function assignPermissions(Request $request)
     {
         $user = $this->user->findById($request->user_id);
-        $this->syncOrDetach($user, $this->ROLES, $request->roles);
+        $this->syncOrDetach($user, $this->customVariables->ROLES, $request->roles);
         // Handle sync/detach for permissions
         foreach ($user->roles as $role) {
-            $this->syncOrDetach($role, $this->PERMISSIONS, $request->permissions);
+            $this->syncOrDetach($role, $this->customVariables->PERMISSIONS, $request->permissions);
         }
 
         $this->invalidateCache();
@@ -95,4 +99,13 @@ class adminController extends Controller
             return response()->json(['error' => $this->customMessages->getMessage($this->customVariables->ACT_FAIL)], 500);
         }
     }
+    public function totalCount()
+    {
+        $stats = $this->user->getDashboardStats();
+        $recentUsers = $this->user->getRecentUsers();
+        $campaignChart = $this->campaign->getMonthlyCampaignCounts();
+        return view('dashboard', compact('stats','recentUsers', 'campaignChart'));
+    }
+
+
 }

@@ -5,6 +5,7 @@ namespace App\Traits;
 use App\Models\Role;
 use App\Models\Permission;
 use App\Services\commonDropdown;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 
@@ -64,4 +65,48 @@ trait viewHelper
 
         return $dropdowns;
     }
+
+    protected function filterCollection($collection, $searchTerm)
+    {
+        if (empty($this->searchFields)) {
+            return $collection;
+        }
+
+        $searchTerm = trim($searchTerm);
+        if ($searchTerm === '') {
+            return $collection;
+        }
+
+        $keywords = preg_split('/\s+/', $searchTerm);
+
+        return $collection->filter(function ($item) use ($keywords) {
+            foreach ($keywords as $keyword) {
+                $keywordFound = false;
+                foreach ($this->searchFields as $field) {
+                    $value = $item->$field ?? null;
+                    if ($value && stripos($value, $keyword) !== false) {
+                        $keywordFound = true;
+                        break;
+                    }
+                }
+                if (! $keywordFound) {
+                    return false;
+                }
+            }
+            return true;
+        })->values();
+    }
+
+    protected function afterStore($resource)
+    {
+        $resourceClass = class_basename($resource);
+
+        $eventClass = "App\\Events\\{$resourceClass}Created";
+
+        if (class_exists($eventClass)) {
+            // Log::info('afterStore called for resource ID: ' . $resource->id);
+            event(new $eventClass($resource));
+        }
+    }
+
 }

@@ -9,7 +9,9 @@ use App\Models\CommonTable;
 use App\Services\campaigns;
 use App\Services\categories;
 use Illuminate\Http\Request;
+use App\Events\CampaignCreated;
 use App\Traits\HasCustomVariables;
+use Illuminate\Support\Facades\Log;
 
 class CampaignController extends Controller
 {
@@ -57,4 +59,6 @@ class CampaignController extends Controller
 
         return view($this->getBladePath(), $viewData);
     }
+
+   
 }

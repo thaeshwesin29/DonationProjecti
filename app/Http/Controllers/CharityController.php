@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 
 use App\Services\charity;
+use App\Events\CharityCreated;
 
 class CharityController extends Controller
 {
@@ -22,4 +23,5 @@ class CharityController extends Controller
         $this->bladeFolder = 'Charities';
         parent::__construct($this->charities, false, $this->dropDownData, $this->relModels);
     }
+
 }

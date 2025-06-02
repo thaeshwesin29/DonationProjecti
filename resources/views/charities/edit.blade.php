@@ -7,7 +7,7 @@
         <div class="max-w-3xl mx-auto bg-white shadow-lg rounded-xl p-8">
             <h2 class="text-2xl font-semibold text-slate-700 mb-6 text-center">Update Charity</h2>
 
-            <form action="{{ route('charities.update', $data->id) }}" method="POST" class="space-y-6">
+            <form action="{{ route('charities.update', $data->id) }}" method="POST" enctype="multipart/form-data" class="space-y-6">
                 @csrf
                 @method('PUT')
 
@@ -98,17 +98,31 @@
                     @enderror
                 </div>
 
-                {{-- Status --}}
-                {{-- <select name="status_id" id="status_id"
-                    class="mt-1 block w-full px-4 py-2 border border-slate-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
-                    <option value="">-- Select Status --</option>
-                    @foreach ($status ?? [] as $statusItem)
-                        <option value="{{ $statusItem->id }}" @selected(old('status_id', $charity->status_id) == $statusItem->id)>
-                            {{ ucfirst($statusItem->name) }}
-                        </option>
-                    @endforeach
+                {{-- Image --}}
+                <div>
+                    <label for="image" class="block text-sm font-medium text-slate-700">Charity Image</label>
+                    @if ($image = $data->medias->where('type_id', \App\Models\Type::IMAGE)->first())
+                        <img src="{{ Storage::url($image->url) }}" alt="Charity Image" class="w-32 h-auto mb-2 rounded">
+                    @endif
+                    <input type="file" name="image[]" multiple accept="image/*" class="w-full">
+                    @error('image')
+                        <p class="text-sm text-red-500 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
 
-                </select> --}}
+                {{-- Document --}}
+                <div>
+                    <label for="document" class="block text-sm font-medium text-slate-700">Supporting Documents</label>
+                    @if ($document = $data->medias->where('type_id', \App\Models\Type::DOCUMENT)->first())
+                        <a href="{{ Storage::url($document->url) }}" class="text-blue-600 underline" target="_blank">View current document</a>
+                    @endif
+                    <input type="file" name="document" multiple accept=".pdf,.doc,.docx" class="w-full">
+                    @error('document')
+                        <p class="text-sm text-red-500 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+
                 {{-- Submit --}}
                 <div class="flex justify-end">
                     <button type="submit"

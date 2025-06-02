@@ -8,6 +8,7 @@ use App\Models\Permission;
 use App\Traits\HasMessage;
 use App\Traits\viewHelper;
 use App\Traits\apiResponse;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Traits\serviceHelper;
 use App\Helper\CustomMessages;
@@ -43,6 +44,7 @@ abstract class Controller
     protected $confService;
     protected $relModels;
     protected $dropDownData;
+    protected array $searchFields = [];
 
     protected string $model;
 
@@ -51,6 +53,7 @@ abstract class Controller
         bool $isAdminPage = false,
         array $dropDownData = [],
         array $getRelModels = [],
+        array $searchFields = [],
     ) {
         // Assigning the custom variables
         // $this->initCustomVariables();
@@ -63,6 +66,7 @@ abstract class Controller
         $this->dropDownData = $dropDownData ?? [];
         $this->bladeFolder = $isAdminPage ? $this->customVariables->ADMIN : class_basename($this->service);
         $this->relModels = $getRelModels;
+        $this->searchFields = $searchFields ?? [];
     }
 
     /**
@@ -70,7 +74,6 @@ abstract class Controller
      */
     public function index()
     {
-        // dd($this->service);
         // Gate::authorize('view', $this->model);
         $cacheKey = $this->getClassBaseName($this->service) . '_index_data';
 
@@ -102,6 +105,15 @@ abstract class Controller
         });
         //  dd($viewData);
 
+        // Handle search from the already-loaded collection
+        if (request()->filled('search')) {
+            $searchTerm = request('search');
+            $serviceName = strtolower(class_basename($this->service));
+            $collection = $viewData[$serviceName];
+            // Call a dynamic filter method
+            $viewData[$serviceName] = $this->filterCollection($collection, $searchTerm);
+        }
+
         if ($this->isApiRequest()) {
             return $this->apiResponse($viewData);
         }
@@ -109,7 +121,6 @@ abstract class Controller
         // dd($this->getBladePath());
         return view($this->getBladePath(), $viewData);
     }
-
 
     public function create()
     {
@@ -129,26 +140,27 @@ abstract class Controller
      */
     public function store(Request $request)
     {
-        // dd([
-        // 'all_inputs' => $request->all(),
-        // 'image' => $request->file('image'),
-        // 'video' => $request->file('video'),
-        //  ]);
-        // dd($request->all());
-
         $data = $this->getValidatedData($request);
-        // dd($data);
-        $this->createResource($data);
+
+        $resource = $this->createResource($data);
+
+        if (!$resource) {
+            return response()->json(['error' => 'Resource creation failed.'], 500);
+        }
 
         if ($this->shouldHandleConfigFile()) {
             $this->handleConfigFile($data);
         }
 
-        // Invalidate cache after creating a resource
+        if (method_exists($this, 'afterStore')) {
+            $this->afterStore($resource);
+        }
+
         $this->invalidateCache();
 
-        return $this->generateResponse($data);
+        return $this->generateResponse($resource->toArray());
     }
+
 
     // public function edit($id)
     // {
@@ -192,8 +204,9 @@ abstract class Controller
      */
     public function update(Request $request, $id)
     {
+        // dd($request->all());
         // Gate::authorize('update', $this->model);
-        $request['user_id'] = Auth::user()->id;
+        // $request['user_id'] = Auth::user()->id;
         $data = $this->getValidatedData($request);
         // dd($data);
         $updatedData = $this->updateResource($id, $data);
