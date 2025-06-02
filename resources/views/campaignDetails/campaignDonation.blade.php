@@ -6,19 +6,19 @@
     <!-- Main Content -->
     <div class="lg:col-span-2 mt-14">
         <!-- Image Carousel -->
-        @include('components.campaignDetails.content')
-        @include('components.campaignDetails.campaignDetailTab')
-        @include('components.campaignDetails.campaignDonation')
+        @include('components.campaignDetails.content', ['campaign' => $data])
+        @include('components.campaignDetails.campaignDetailTab', ['campaign' => $data])
+        @include('components.campaignDetails.campaignDonation', ['donations' => $donations, 'donationsCount' => $donationsCount ?? 0])
     </div>
 
     <!-- Sidebar -->
     <div class="space-y-6 ">
         <!-- Donation Box -->
-        @include('components.campaignDetails.donateBox')
+        @include('components.campaignDetails.donateBox', ['campaign' => $data])
         <!-- Trust & Safety -->
-        @include('components.campaignDetails.trustAndSafety')
+        @include('components.campaignDetails.trustAndSafety', ['campaign' => $data])
         <!-- Recent Donors -->
-       @include('components.campaignDetails.recentDonor')
+       @include('components.campaignDetails.recentDonor', ['campaign' => $data])
 
 
     </div>

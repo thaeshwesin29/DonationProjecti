@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\profiles;
+use Illuminate\Support\Facades\Auth;
 
 class ProfileController extends Controller
 {
@@ -14,17 +15,10 @@ class ProfileController extends Controller
     public function __construct(profiles $user)
     {
         $this->user = $user;
-        $this->relModels = [];
+        $this->relModels = ['campaigns','donations'];
 
         $this->dropDownData = [];
         parent::__construct($this->user, false, $this->dropDownData, $this->relModels);
 
-
-        parent::__construct(
-            $this->user,
-            false,
-            $this->dropDownData,
-            $this->relModels,
-        );
     }
 }

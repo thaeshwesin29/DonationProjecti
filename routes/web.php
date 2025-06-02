@@ -1,11 +1,10 @@
 <?php
 
 
-use App\Http\Controllers\Web\Admin\CharityController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\XSSProtection;
-
 use App\Http\Controllers\HomeController;
+
 use App\Http\Middleware\AdminMiddleware;
 use Laravel\Socialite\Facades\Socialite;
 use App\Http\Middleware\LocaleMiddleware;
@@ -18,21 +17,23 @@ use App\Http\Controllers\FundraiserController;
 use App\Http\Controllers\Web\MessageController;
 use App\Http\Controllers\Web\PaymentController;
 use App\Http\Controllers\CampaignDetailController;
+use App\Http\Controllers\CampaignUpdateController;
 use App\Http\Controllers\Web\Admin\UserController;
 use App\Http\Controllers\Web\PermissionController;
 
 use App\Http\Controllers\Auth\SocialAuthController;
-use App\Http\Controllers\Web\Admin\CampaignController as adminCampaignController;
+use App\Http\Controllers\CharityCampaignController;
 
+
+use App\Http\Controllers\PersonalCampaignController;
+use App\Http\Controllers\Web\Admin\CharityController;
 
 use App\Http\Controllers\Web\Admin\CategoryController;
 use App\Http\Controllers\Auth\RegisteredUserController;
-
 use App\Http\Controllers\CharityController as UserCharityController;
 use App\Http\Controllers\CampaignController as userCampaignsController;
-use App\Http\Controllers\CharityCampaignController;
-use App\Http\Controllers\PersonalCampaignController;
 use App\Http\Controllers\Web\Admin\CharityController as AdminCharityController;
+use App\Http\Controllers\Web\Admin\CampaignController as adminCampaignController;
 
 // use App\Http\Controllers\Web\Admin\CategoryController as AdminCategoryController;
 
@@ -59,8 +60,11 @@ Route::post('/change-language', [LocaleController::class, 'changePost'])->name('
 
 Route::middleware(['auth', 'log-request'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'index'])->name('profiles.index');
-    // Route::put('/profile/{userId}', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::get('/campaign', [ProfileController::class, 'index'])->name('profiles.campaign');
+    Route::get('/campaign_update/info/{id}', [ProfileController::class, 'show'])->name('profiles.campaign_update');
     Route::match(['get', 'put'], '/profile/{userId}', [ProfileController::class, 'edit'])->name('profiles.edit');
+    Route::get('/campaigns', [ProfileController::class, 'index'])->name('profiles.campaigns');
+    Route::get('/donations', [ProfileController::class, 'index'])->name('profiles.donations');
 
     Route::put('/profile/{userId}', [ProfileController::class, 'update'])->name('profiles.update');
     // Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
@@ -161,10 +165,12 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
     // Route::get('/charity-campaigns', [userCampaignsController::class, 'viewCharity'])->name('charityCampagins');
     // Route::get('/charityCauses-campaigns', [userCampaignsController::class, 'charityCauses'])->name('charityCauses');
 
-    Route::get('/campaignStory', [CampaignDetailController::class, 'campaignStory'])->name('campaignStory');
-    Route::get('/campaignUpdate', [CampaignDetailController::class, 'campaignUpdate'])->name('campaignUpdate');
-    Route::get('/campaignDonation', [CampaignDetailController::class, 'campaignDonation'])->name('campaignDonation');
-    Route::get('/donateForm', [CampaignDetailController::class, 'donateForm'])->name('donateForm');
+    // Route::get('/campaignStory', [CampaignDetailController::class, 'index'])->name('campaignStory');
+    Route::get('/campaignStory', [CampaignDetailController::class, 'show'])->name('campaignDetails.campaignStory');
+
+    Route::get('/campaignUpdate', [CampaignDetailController::class, 'show'])->name('campaignDetails.campaignUpdate');
+    Route::get('/campaignDonation', [CampaignDetailController::class, 'show'])->name('campaignDetails.campaignDonation');
+    Route::get('/donateForm', [CampaignDetailController::class, 'index'])->name('campaignDetails.donateForm');
 
     Route::get('/fundraiser', [userCampaignsController::class, 'index'])->name('user.herosection');
     Route::get('/startFundraiser', [userCampaignsController::class, 'index'])->name('user.start');
@@ -177,18 +183,26 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
 
 
 
-Route::group(['middleware' => ['auth']],function(){
+
     // Route::resource('personal_campaigns', userCampaignsController::class);
     Route::resource('personal_campaigns', PersonalCampaignController::class);
+    // Route::get('personal_campaigns', [PersonalCampaignController::class,'show'])->name('personal_campaigns.campaignUpdate');
+    // Route::get('personal_campaigns', [PersonalCampaignController::class,'show'])->name('personal_campaigns.campaignDonation');
     Route::resource('charity_campaigns', CharityCampaignController::class);
     Route::resource('charity', UserCharityController::class);
 
 
-});
+    // Route::post('/campaigns/{campaign}/updates', [CampaignUpdateController::class, 'store'])->name('campaign-updates.store');
+    Route::resource('/campaign_update', CampaignUpdateController::class);
+    Route::get('campaigns/{campaign}/updates', [CampaignUpdateController::class, 'showByCampaign'])
+     ->name('campaignDetails.campaignUpdate');
+     Route::get('/campaigns/{campaign}/donations', [DonationController::class, 'donationsByCampaign'])
+    ->name('campaignDetails.campaignDonation');
+
 
 
 //feat: category module
-Route::middleware(['auth', 'admin-editor'])->group(function () {
+    Route::middleware(['auth', 'admin-editor'])->group(function () {
     Route::resource('categories', CategoryController::class);
     Route::resource('users', UserController::class);
 

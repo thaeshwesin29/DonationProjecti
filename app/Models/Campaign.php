@@ -94,4 +94,9 @@ class Campaign extends Model
         return $this->hasMany(CampaignCharity::class, 'campaign_id', 'id');
     }
 
+    public function updates(): HasMany
+    {
+        return $this->hasMany(CampaignUpdate::class);
+    }
+
 }

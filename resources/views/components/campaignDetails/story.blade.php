@@ -1,39 +1,64 @@
+    @php
+    use Illuminate\Support\Str;
 
+    $sentences = preg_split('/(?<=[.?!])\s+/', trim($campaign->description));
 
-        <!-- Story Content -->
-        <div class="prose max-w-none mb-6 text-gray-700">
-            <img src="https://media.istockphoto.com/id/956193228/photo/sweet-premature-baby-in-an-incubator-and-unrecognizable-mom-caressing-baby-trying-to-calm-him.webp?a=1&b=1&s=612x612&w=0&k=20&c=Nr7u8Uf2yAIW0HLCfe-XIUiAc3_XWFMRzsyyloFs3Fw=" class="h-64 w-full object-cover rounded" alt="Baby 3" class="rounded mb-4 shadow" alt="Sleeping Baby">
-            <p>
-                —there were no visible deformities or disabilities. But during a routine check-up, doctors heard a murmur in his heart.
-                We were advised to do a 2D echo, and that’s when we received the heartbreaking diagnosis:
-                <strong>Congenital Heart Disease (CHD)</strong>, specifically <strong>Tetralogy of Fallot</strong>.
-            </p>
-            <p>
-                He now needs open-heart surgery to correct the defect and save his life.
-            </p>
-            <p>
-                When I first heard the diagnosis, I couldn’t believe it. I was in shock. It felt like my world had completely shattered.
-                As a mother, nothing prepares you for news like that. On top of the emotional weight of his heart condition,
-                we also faced trauma related to his hands that only deepened the pain. ❤️‍🩹❤️‍🩹
-            </p>
-            <p>
-                All I want is for my baby to have the chance to live a full, healthy life.
-            </p>
-            <img src="https://media.istockphoto.com/id/1169000364/photo/soft-blur-of-the-doctor-hands-use-stethoscope-to-check-newborn-baby-health-and-take-care-him.webp?a=1&b=1&s=612x612&w=0&k=20&c=3XwbepILPfjfD4_g27FoXfPTjzYUYrHKnyjnIIgYyl8=" class="h-64 w-full object-cover rounded" alt="Baby 3" class="rounded mt-4 shadow" alt="Baby with Ice Pack">
-            <p>
-                —there were no visible deformities or disabilities. But during a routine check-up, doctors heard a murmur in his heart.
-                We were advised to do a 2D echo, and that’s when we received the heartbreaking diagnosis:
-                <strong>Congenital Heart Disease (CHD)</strong>, specifically <strong>Tetralogy of Fallot</strong>.
-            </p>
-            <p>
-                He now needs open-heart surgery to correct the defect and save his life.
-            </p>
-            <p>
-                When I first heard the diagnosis, I couldn’t believe it. I was in shock. It felt like my world had completely shattered.
-                As a mother, nothing prepares you for news like that. On top of the emotional weight of his heart condition,
-                we also faced trauma related to his hands that only deepened the pain. ❤️‍🩹❤️‍🩹
-            </p>
-            <p>
-                All I want is for my baby to have the chance to live a full, healthy life.
-            </p>
+    $chunks = array_chunk($sentences, ceil(count($sentences) / 4));
+
+    $paragraphs = array_map(function ($chunk) {
+        return implode(' ', $chunk);
+    }, $chunks);
+
+    $images = $campaign->medias->where('type.name', 'image')->take(4)->values();
+@endphp
+
+<div class="prose max-w-none mb-8 text-gray-700">
+
+    {{-- Campaign Videos --}}
+    @if($campaign->medias->where('type.name', 'video')->isNotEmpty())
+        <div class="mb-10">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-900">Campaign Video</h2>
+            <div class="space-y-6">
+                @foreach ($campaign->medias->where('type.name', 'video') as $media)
+                    <video controls class="w-full rounded-lg shadow-lg">
+                        <source src="{{ asset('storage/' . $media->url) }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    @if($media->alt_text)
+                        <p class="text-sm text-gray-500 mt-1 italic">{{ $media->alt_text }}</p>
+                    @endif
+                @endforeach
+            </div>
         </div>
+    @endif
+
+    <div class="mb-6">
+        <h2 class="text-2xl font-semibold mb-4 text-gray-900">Campaign Story</h2>
+
+        @for($i = 0; $i < count($paragraphs); $i++)
+            <p class="leading-relaxed mb-4">{{ $paragraphs[$i] }}</p>
+
+            @if(isset($images[$i]))
+                <figure class="overflow-hidden rounded-lg shadow-md mb-6">
+                    <img src="{{ asset('storage/' . $images[$i]->url) }}"
+                         alt="{{ $images[$i]->alt_text ?? 'Campaign image' }}"
+                         class="w-full max-h-96 object-cover mx-auto" />
+                    @if($images[$i]->alt_text)
+                        <figcaption class="text-sm text-center text-gray-500 mt-2 px-2">
+                            {{ $images[$i]->alt_text }}
+                        </figcaption>
+                    @endif
+                </figure>
+            @endif
+        @endfor
+    </div>
+
+    @if($campaign->remark)
+        <div class="bg-gray-50 border-l-4 border-teal-500 p-4 mb-8 rounded shadow-sm">
+            <h3 class="font-semibold text-teal-700 mb-2">Remark</h3>
+            <p class="text-gray-700">{{ $campaign->remark }}</p>
+        </div>
+    @endif
+
+</div>
+

@@ -109,12 +109,12 @@ class User extends Authenticatable
         return $directPermission || $rolePermission;
     }
 
-    public function campaings(): HasMany
+    public function campaigns(): HasMany
     {
         return $this->hasMany(Campaign::class);
     }
 
-    public function approvedCampaings(): HasMany
+    public function approvedCampaigns(): HasMany
     {
         return $this->hasMany(Campaign::class, 'approved_by', 'id');
     }

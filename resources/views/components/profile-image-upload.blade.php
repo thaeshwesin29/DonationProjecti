@@ -16,12 +16,12 @@
     <div class="relative w-28 h-28">
         <img id="preview-image"
             src="{{ $previewImage }}"
-            class="w-28 h-28 object-cover rounded-full border-4 border-white shadow-md ring-2 ring-indigo-300"
+            class="w-28 h-28 object-cover rounded-full border-4 border-white shadow-md ring-2 ring-teal-300"
             alt="Profile Image Preview" />
 
         <!-- Camera Icon Button -->
         <label for="image"
-            class="absolute bottom-0 right-0 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full p-2 cursor-pointer shadow-lg">
+            class="absolute bottom-0 right-0 bg-teal-600 hover:bg-teal-700 text-white rounded-full p-2 cursor-pointer shadow-lg">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
                 stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"

@@ -24,13 +24,25 @@
         <div
             class="hidden md:flex flex-wrap items-center gap-x-6 gap-y-2 {{ app()->getLocale() === 'mm' ? 'text-base' : '' }}">
             <a href="{{ route('personal_campaigns.index') }}"
-                class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.campaigns') }}</a>
+            class="no-underline {{ request()->routeIs('personal_campaigns.index') ? 'text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600' }}">
+            {{ __('messages.campaigns') }}
+            </a>
+
             <a href="{{ route('user.herosection') }}"
-                class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.fundraiser') ?? 'Fundraiser' }}</a>
+            class="no-underline {{ request()->routeIs('user.herosection') ? 'text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600' }}">
+            {{ __('messages.fundraiser') ?? 'Fundraiser' }}
+            </a>
+
             <a href="#about"
-                class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.about') ?? 'About Us' }}</a>
+            class="no-underline {{ request()->is('about') || request()->is('about/*') ? 'text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600' }}">
+            {{ __('messages.about') ?? 'About Us' }}
+            </a>
+
             <a href="#contact"
-                class="text-gray-700 hover:text-teal-600 no-underline">{{ __('messages.contact') ?? 'Contact' }}</a>
+            class="no-underline {{ request()->is('contact') || request()->is('contact/*') ? 'text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600' }}">
+            {{ __('messages.contact') ?? 'Contact' }}
+            </a>
+
 
             <!-- Language Switch -->
             <form action="{{ route('language.change.post') }}" method="POST" style="display: inline;">
@@ -70,7 +82,7 @@
 
                     $imageUrl = $image
                         ? asset('storage/' . $image->url)
-                        : asset('images/avatar.avif');  // fallback image path
+                        : asset('images/avatar.avif');
                 @endphp
 
                 <div x-data="{ open: false }" class="relative">

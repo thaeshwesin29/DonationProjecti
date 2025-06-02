@@ -22,8 +22,11 @@ class PersonalCampaignController extends Controller
 
     public function __construct(personal_campaigns $campaigns)
     {
+        // $campaign = Campaign::with('medias')->find(35);
+        // dd($campaign->medias);
+
         $this->campaigns = $campaigns;
-        $this->relModels = ['category', 'user', 'approvedBy'];
+        $this->relModels = ['category', 'user', 'approvedBy','medias','donations'];
 
         $this->dropDownData = ['category'];
         parent::__construct($this->campaigns, false, $this->dropDownData, $this->relModels);
@@ -53,6 +56,7 @@ class PersonalCampaignController extends Controller
 
         $groupedCampaigns = $this->campaigns->getAllWithGroupedTypes($viewData, $filters);
         $viewData['allPersonalCampaigns'] = $groupedCampaigns['personal'];
+        // dd($viewData['allPersonalCampaigns']);
         $viewData['allCharityCampaigns'] = $groupedCampaigns['charity'];
         $viewData['sortOptions'] = $sortOptions;
         // dd($viewData);
