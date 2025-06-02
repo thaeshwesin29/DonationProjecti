@@ -1,5 +1,5 @@
 @php
-    $typeId = Str::contains(Route::currentRouteName(), 'personal-campaigns') ? 8 : 9;
+    $typeId = Str::contains(Route::currentRouteName(), 'personal_campaigns') ? 8 : 9;
 @endphp
 
 <x-campaign-form-layout title="Launch Your Mission<br />Change the World"

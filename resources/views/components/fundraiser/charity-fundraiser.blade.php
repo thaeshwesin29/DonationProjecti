@@ -1,5 +1,5 @@
 @php
-    $typeId = Str::contains(Route::currentRouteName(), 'charity-campaigns') ? 9 : 8;
+    $typeId = Str::contains(Route::currentRouteName(), 'charity_campaigns') ? 9 : 8;
     $today = now()->format('Y-m-d\TH:i'); // Use 'Y-m-d\TH:i' for datetime-local
 @endphp
 
