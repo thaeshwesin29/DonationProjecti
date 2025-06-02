@@ -103,7 +103,7 @@ class campaigns extends common
     }
 
 
-    public function getMonthlyCampaignCounts(int $months = 12, int $startYear = null, int $startMonth = null): array
+    public function getMonthlyCampaignCounts(int $months = 12, int $startYear = null, int $startMonth = 1): array
     {
         $startYear = $startYear ?? now()->year;
         $startMonth = $startMonth ?? now()->month;
@@ -139,5 +139,4 @@ class campaigns extends common
             'data' => $data
         ];
     }
-
 }
