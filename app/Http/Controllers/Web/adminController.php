@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Web;
 
 use App\Models\User;
 use App\Services\campaigns;
+use App\Services\donations;
 use App\Services\users;
 use App\Traits\HasMessage;
 use Illuminate\Http\Request;
@@ -21,8 +22,9 @@ class adminController extends Controller
     // use HasMessage;
     protected $user;
     protected $campaign;
+    protected $donation;
     protected $relModels;
-    public function __construct(users $user, campaigns $campaign)
+    public function __construct(users $user, campaigns $campaign, donations $donation)
     {
         // $this->initCustomVariables();
         // $this->initCustomMessages();
@@ -30,6 +32,7 @@ class adminController extends Controller
 
         $this->user = $user;
         $this->campaign = $campaign;
+        $this->donation = $donation;
         $this->relModels = ['roles', 'permissions'];
         parent::__construct($user, true, $this->relModels);
         // dd($this->customVariables->ADMIN,
@@ -103,8 +106,10 @@ class adminController extends Controller
     {
         $stats = $this->user->getDashboardStats();
         $recentUsers = $this->user->getRecentUsers();
+        $recentDonations = $this->donation->getRecentDonations();
         $campaignChart = $this->campaign->getMonthlyCampaignCounts();
-        return view('dashboard', compact('stats','recentUsers', 'campaignChart'));
+        $donationChart = $this->donation->getMonthlyDonationCounts();
+        return view('dashboard', compact('stats','recentUsers', 'campaignChart', 'donationChart','recentDonations'));
     }
 
 
