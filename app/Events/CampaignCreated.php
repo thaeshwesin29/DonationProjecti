@@ -26,7 +26,7 @@ class CampaignCreated implements ShouldBroadcastNow
     {
         return [
             'message' => "New campaign '{$this->campaign->title}' created.",
-            'url' => url('/campaigns'),
+            'url' => url('/campaigns/'. $this->campaign->id),
         ];
     }
 }
