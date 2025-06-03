@@ -8,7 +8,7 @@ class DonationController extends Controller
 {
     protected $donationService;
     protected $requestType;
-    protected array $searchFields = ['type'];
+    protected array $searchFields = ['type','campaign','user'];
     public function __construct(donations $donationService)
     {
         parent::__construct($donationService,false,[],[],$this->searchFields);

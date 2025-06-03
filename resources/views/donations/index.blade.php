@@ -1,4 +1,4 @@
-<h1>Hello</h1>
+
 @extends('layouts.admin')
 
 @section('content')

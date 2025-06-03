@@ -39,72 +39,88 @@
             @endif
         </div>
 
-        {{-- Media Section --}}
-        {{-- @if ($data->medias->isNotEmpty())
-            @php
+           @php
                 $IMAGE = \App\Models\Type::IMAGE;
                 $VIDEO = \App\Models\Type::VIDEO;
+
+                $images = $data->medias->where('type_id', $IMAGE)->values();
+                $videos = $data->medias->where('type_id', $VIDEO)->values();
             @endphp
 
-            <div class="mt-6">
-                <h3 class="text-lg font-semibold text-gray mb-4">Media</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            @if ($images->isNotEmpty() || $videos->isNotEmpty())
+                <div class="mt-6 space-y-6 md:space-y-0 md:grid md:grid-cols-2 md:gap-6">
+                    {{-- Image Slider --}}
+                    @if ($images->isNotEmpty())
+                        <div x-data="mediaSlider({{ json_encode($images->map(fn($m) => [
+                            'url' => Str::startsWith($m->url, 'http') ? $m->url : Storage::url($m->url),
+                            'type' => 'image'
+                        ])) }})" class="bg-gray-800 p-4 rounded shadow text-white">
+                            <h3 class="text-lg font-semibold mb-4">Images</h3>
 
-                    @foreach ($data->medias as $media)
-                        @if ($media->type_id == $IMAGE)
+                            <div class="relative min-h-[300px] flex items-center justify-center">
+                                <template x-if="mediaItems.length">
+                                    <img :src="mediaItems[currentIndex].url" alt="Image" class="w-full h-auto rounded" />
+                                </template>
 
-                            <div class="rounded overflow-hidden shadow">
-                                <img src="{{ $media->url }}" alt="Campaign Image" class="w-full h-auto rounded">
+                                <button @click="prev" class="absolute left-0 top-1/2 -translate-y-1/2 p-2 bg-gray-700 hover:bg-gray-600 rounded-full">
+                                    &#8592;
+                                </button>
+                                <button @click="next" class="absolute right-0 top-1/2 -translate-y-1/2 p-2 bg-gray-700 hover:bg-gray-600 rounded-full">
+                                    &#8594;
+                                </button>
                             </div>
-                        @elseif ($media->type_id == $VIDEO)
 
-                            <div class="rounded overflow-hidden shadow">
-                                <video controls class="w-full rounded">
-                                    <source src="{{ $media->url }}" type="video/mp4">
-                                    Your browser does not support the video tag.
-                                </video>
+                            <div class="flex justify-center space-x-2 mt-3">
+                                <template x-for="(item, index) in mediaItems" :key="index">
+                                    <div
+                                        @click="goTo(index)"
+                                        :class="{'bg-blue-500': index === currentIndex, 'bg-gray-500': index !== currentIndex}"
+                                        class="w-3 h-3 rounded-full cursor-pointer"
+                                    ></div>
+                                </template>
                             </div>
-                        @endif
-                    @endforeach
+                        </div>
+                    @endif
 
-                </div>
-            </div>
-        @endif --}}
+                    {{-- Video Slider --}}
+                    @if ($videos->isNotEmpty())
+                        <div x-data="mediaSlider({{ json_encode($videos->map(fn($m) => [
+                            'url' => Str::startsWith($m->url, 'http') ? $m->url : Storage::url($m->url),
+                            'type' => 'video'
+                        ])) }})" class="bg-gray-800 p-4 rounded shadow text-white">
+                            <h3 class="text-lg font-semibold mb-4">Videos</h3>
 
-       {{-- Media Section --}}
-            {{-- Media Section --}}
-            @if ($data->medias->isNotEmpty())
-                @php
-                    $IMAGE = \App\Models\Type::IMAGE;
-                    $VIDEO = \App\Models\Type::VIDEO;
-                @endphp
-
-                <div class="mt-6">
-                    <h3 class="text-lg font-semibold text-gray mb-4">Media</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        @foreach ($data->medias as $media)
-                            @php
-                                $mediaUrl = $media->url
-                                    ? (Str::startsWith($media->url, 'http') ? $media->url : Storage::url($media->url))
-                                    : null;
-                            @endphp
-
-                            <div class="mb-4 p-4 border rounded bg-gray-800 text-white">
-                                @if ($media->type_id == $IMAGE && $mediaUrl)
-                                    <img src="{{ $mediaUrl }}" alt="Image" class="w-full h-auto rounded mt-2" />
-                                @elseif ($media->type_id == $VIDEO && $mediaUrl)
-                                    <video controls class="w-full rounded mt-2">
-                                        <source src="{{ $mediaUrl }}" type="video/mp4" />
+                            <div class="relative min-h-[300px] flex items-center justify-center">
+                                <template x-if="mediaItems.length">
+                                    <video controls class="w-full rounded">
+                                        <source :src="mediaItems[currentIndex].url" type="video/mp4" />
                                         Your browser does not support the video tag.
                                     </video>
-                                @else
-                                    <p class="text-red-500 mt-2">No valid media to display.</p>
-                                @endif
+                                </template>
+
+                                <button @click="prev" class="absolute left-0 top-1/2 -translate-y-1/2 p-2 bg-gray-700 hover:bg-gray-600 rounded-full">
+                                    &#8592;
+                                </button>
+                                <button @click="next" class="absolute right-0 top-1/2 -translate-y-1/2 p-2 bg-gray-700 hover:bg-gray-600 rounded-full">
+                                    &#8594;
+                                </button>
                             </div>
-                        @endforeach
-                    </div>
+
+                            <div class="flex justify-center space-x-2 mt-3">
+                                <template x-for="(item, index) in mediaItems" :key="index">
+                                    <div
+                                        @click="goTo(index)"
+                                        :class="{'bg-blue-500': index === currentIndex, 'bg-gray-500': index !== currentIndex}"
+                                        class="w-3 h-3 rounded-full cursor-pointer"
+                                    ></div>
+                                </template>
+                            </div>
+                        </div>
+                    @endif
                 </div>
             @endif
+
+
         {{-- Remark Box and Action Buttons for Admin --}}
         @can('approve', $data)
             <form action="{{ route('campaigns.handleApproval', $data->id) }}" method="POST" class="space-y-4">
@@ -151,3 +167,20 @@
         @endcan
     </section>
 @endsection
+<script>
+        function mediaSlider(items) {
+            return {
+                currentIndex: 0,
+                mediaItems: items,
+                next() {
+                    this.currentIndex = (this.currentIndex + 1) % this.mediaItems.length;
+                },
+                prev() {
+                    this.currentIndex = (this.currentIndex - 1 + this.mediaItems.length) % this.mediaItems.length;
+                },
+                goTo(index) {
+                    this.currentIndex = index;
+                }
+            }
+        }
+    </script>
