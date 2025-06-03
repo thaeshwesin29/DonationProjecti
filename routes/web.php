@@ -69,7 +69,7 @@ Route::middleware(['auth', 'log-request'])->group(function () {
     Route::get('/campaign_update/info/{id}', [ProfileController::class, 'show'])->name('profiles.campaign_update');
     Route::match(['get', 'put'], '/profile/{userId}', [ProfileController::class, 'edit'])->name('profiles.edit');
     Route::get('/campaigns', [ProfileController::class, 'index'])->name('profiles.campaigns');
-    Route::get('/donations', [ProfileController::class, 'index'])->name('profiles.donations');
+    Route::get('profile/donations', [ProfileController::class, 'index'])->name('profiles.donations');
 
     Route::put('/profile/{userId}', [ProfileController::class, 'update'])->name('profiles.update');
     // Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
