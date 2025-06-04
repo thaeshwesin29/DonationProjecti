@@ -11,6 +11,7 @@ use App\Notifications\CharityCreatedNotification;
 class CharityController extends Controller
 {
 
+    protected ?string $notificationClass = CharityCreatedNotification::class;
     protected $user;
     protected $relModels;
     protected $dropDownData;

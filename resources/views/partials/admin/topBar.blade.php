@@ -5,9 +5,9 @@
 <div class="flex justify-between items-center mb-6">
     <h2 class="text-2xl font-bold">
         @if($authUser->hasRole('Admin'))
-            Admin Dashboard
+            {{__('messages.admin_dashboard')}}
         @else
-            Editor Dashboard
+            {{__('messages.editor_dashboard')}}
         @endif
     </h2>
 
@@ -26,7 +26,7 @@
 
             <!-- Notification Dropdown -->
             <div id="notificationMenu" class="absolute right-0 mt-2 w-72 bg-white rounded shadow-lg p-4 text-sm text-gray-700 hidden z-50">
-                <p class="font-semibold mb-2">Notifications</p>
+                <p class="font-semibold mb-2">{{__('messages.notifications')}}</p>
                 <ul id="notificationList" class="space-y-2">
                     @if(isset($unreadNotifications) && $unreadNotifications->count() > 0)
                         @foreach ($unreadNotifications as $notification)
@@ -65,7 +65,7 @@
         <div class="relative group" id="dropdownToggle">
             <div class="flex items-center space-x-2 bg-white px-3 py-2 rounded shadow cursor-pointer">
 
-                <div class="w-8 h-8 bg-gray-300 rounded-full"></div>
+                {{-- <div class="w-8 h-8 bg-gray-300 rounded-full"></div> --}}
 
                 <img src="{{ $userImageUrl }}" alt="User Avatar"
                     class="w-8 h-8 rounded-full object-cover border-2 border-teal-500 shadow-sm">
