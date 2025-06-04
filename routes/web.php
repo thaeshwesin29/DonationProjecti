@@ -1,10 +1,12 @@
 <?php
 
 
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
+
 use App\Http\Middleware\XSSProtection;
 use App\Http\Controllers\HomeController;
-
 use App\Http\Middleware\AdminMiddleware;
 use Laravel\Socialite\Facades\Socialite;
 use App\Http\Middleware\LocaleMiddleware;
@@ -18,16 +20,16 @@ use App\Http\Controllers\Web\MessageController;
 use App\Http\Controllers\Web\PaymentController;
 use App\Http\Controllers\CampaignDetailController;
 use App\Http\Controllers\CampaignUpdateController;
+
 use App\Http\Controllers\Web\Admin\UserController;
 use App\Http\Controllers\Web\PermissionController;
+
 
 use App\Http\Controllers\Auth\SocialAuthController;
 use App\Http\Controllers\CharityCampaignController;
 
-
 use App\Http\Controllers\PersonalCampaignController;
 use App\Http\Controllers\Web\Admin\CharityController;
-
 use App\Http\Controllers\Web\Admin\CategoryController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\CharityController as UserCharityController;
@@ -214,8 +216,24 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
     Route::resource('charities', AdminCharityController::class);
     Route::resource('donations', AdminDonationController::class);
 
+Route::middleware('auth')->group(function () {
+    Route::get('/notifications', function (Request $request) {
+        return $request->user()->unreadNotifications()->take(100)->get();
+    });
+
+    // Mark notification as read
+    Route::post('/notifications/{id}/read', function (Request $request, $id) {
+        $notification = $request->user()->unreadNotifications()->where('id', $id)->first();
 
 
+        if ($notification) {
+            $notification->markAsRead();
+            return response()->json(['status' => 'ok']);
+        }
+
+        return response()->json(['status' => 'not_found'], 404);
+    });
+});
 
 });
 Route::middleware(['auth', 'admin'])->group(function () {
