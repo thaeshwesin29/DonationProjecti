@@ -76,7 +76,7 @@
         {{-- Terms --}}
         <div>
             <x-checkbox name="terms"
-                label='I agree to the <a href="#" class="text-teal-600 underline hover:text-teal-800 transition">terms and conditions</a>'
+                label='I agree to the <a href="#" class="text-teal-600 underline hover:text-teal-800 transition" required >terms and conditions</a>'
                  />
         </div>
 

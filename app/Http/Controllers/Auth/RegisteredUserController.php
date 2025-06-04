@@ -168,7 +168,7 @@ class RegisteredUserController
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
-            'image' => ['nullable', 'image', 'max:2048'], // max 2MB
+            'image' => ['nullable', 'image', 'max:2048'], 
             'terms' => 'required',
         ]);
 
