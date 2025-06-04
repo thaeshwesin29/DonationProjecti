@@ -22,6 +22,7 @@ class MessageSeeder extends Seeder
             ['name' => 'session_expired', 'message' => 'Your registration session has expired. Please register again.'],
             ['name' => 'invalid_code', 'message' => 'Invalid verification code.'],
             ['name' => 'update', 'message' => 'Update successful'],
+            ['name' => 'try_again', 'message' => 'Something went wrong while saving. Please try again later.'],
         ]);
     }
 }

@@ -1,7 +1,7 @@
 @php
     $authUser = Auth::user();
 @endphp
-<!-- Topbar -->
+
 <div class="flex justify-between items-center mb-6">
     <h2 class="text-2xl font-bold">
         @if($authUser->hasRole('Admin'))
@@ -21,14 +21,28 @@
                     <path stroke-linecap="round" stroke-linejoin="round"
                           d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 00-5-5.917V4a1 1 0 10-2 0v1.083A6 6 0 006 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                 </svg>
-                <span id="notificationDot" class="absolute top-0 right-0 inline-block w-2 h-2 bg-red-500 rounded-full"></span>
+                <span id="notificationDot" class="absolute top-0 right-0 inline-block w-2 h-2 bg-red-500 rounded-full {{ isset($unreadNotifications) && $unreadNotifications->count() > 0 ? '' : 'hidden' }}"></span>
             </button>
 
             <!-- Notification Dropdown -->
-            <div id="notificationMenu" class="absolute right-0 mt-2 w-64 bg-white rounded shadow-lg p-4 text-sm text-gray-700 hidden z-50">
+            <div id="notificationMenu" class="absolute right-0 mt-2 w-72 bg-white rounded shadow-lg p-4 text-sm text-gray-700 hidden z-50">
                 <p class="font-semibold mb-2">Notifications</p>
                 <ul id="notificationList" class="space-y-2">
-                    <li class="border-b pb-2" id="noAlerts">No new alerts</li>
+                    @if(isset($unreadNotifications) && $unreadNotifications->count() > 0)
+                        @foreach ($unreadNotifications as $notification)
+                            <li class="border-b pb-2 flex justify-between items-center cursor-pointer" data-id="{{ $notification->id }}">
+                                <div>
+                                    <span class="font-semibold">{{ $notification->data['message'] ?? 'Notification' }}</span>
+                                    @if(isset($notification->data['url']))
+                                        <a href="{{ $notification->data['url'] }}" class="text-blue-600 hover:underline text-xs block mt-1 notification-link">View Details</a>
+                                    @endif
+                                </div>
+                                <button class="dismiss-btn text-red-600 text-xs ml-2 hover:underline cursor-pointer">Dismiss</button>
+                            </li>
+                        @endforeach
+                    @else
+                        <li class="border-b pb-2" id="noAlerts">No new alerts</li>
+                    @endif
                 </ul>
             </div>
         </div>
@@ -39,13 +53,12 @@
         <!-- Admin Profile with Dropdown -->
         <div class="relative group" id="dropdownToggle">
             <div class="flex items-center space-x-2 bg-white px-3 py-2 rounded shadow cursor-pointer">
-                <div class="w-8 h-8 bg-gray-300 rounded-full"></div> <!-- Placeholder avatar -->
+                <div class="w-8 h-8 bg-gray-300 rounded-full"></div>
                 <span class="text-sm font-medium text-gray-700">
-                    {{ Auth::user()->name ?? 'Admin' }}
+                    {{ $authUser->name ?? 'Admin' }}
                 </span>
             </div>
 
-            <!-- Dropdown Menu -->
             <div id="dropdownMenu" class="absolute right-0 mt-2 w-40 bg-white rounded shadow-lg text-sm text-gray-700 hidden z-50">
                 <a href="{{ url('/profile') }}" class="block px-4 py-2 hover:bg-gray-100">Profile</a>
                 <a href="{{ url('/settings') }}" class="block px-4 py-2 hover:bg-gray-100">Settings</a>
@@ -58,17 +71,20 @@
     </div>
 </div>
 
+<script>
+    window.Laravel = {
+        userId: {{ auth()->check() ? auth()->id() : 'null' }},
+        csrfToken: '{{ csrf_token() }}'
+    };
+</script>
+
 <script src="{{ mix('js/app.js') }}"></script>
 
 <script>
-    // Admin profile dropdown toggle
+    // Profile dropdown toggle
     const toggle = document.getElementById('dropdownToggle');
     const menu = document.getElementById('dropdownMenu');
-
-    toggle.addEventListener('click', () => {
-        menu.classList.toggle('hidden');
-    });
-
+    toggle.addEventListener('click', () => menu.classList.toggle('hidden'));
     document.addEventListener('click', (event) => {
         if (!menu.contains(event.target) && !toggle.contains(event.target)) {
             menu.classList.add('hidden');
@@ -78,14 +94,11 @@
     // Notification dropdown toggle
     const notificationToggle = document.getElementById('notificationToggle');
     const notificationMenu = document.getElementById('notificationMenu');
-
     notificationToggle.addEventListener('click', (e) => {
-        e.stopPropagation(); // Prevent event bubbling
+        e.stopPropagation();
         const isHidden = notificationMenu.classList.toggle('hidden');
         notificationToggle.setAttribute('aria-expanded', !isHidden);
     });
-
-    // Close notification dropdown if clicking outside
     document.addEventListener('click', (event) => {
         if (!notificationMenu.contains(event.target) && !notificationToggle.contains(event.target)) {
             notificationMenu.classList.add('hidden');

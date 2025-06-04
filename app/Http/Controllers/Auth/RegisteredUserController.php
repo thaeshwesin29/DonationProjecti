@@ -162,7 +162,7 @@ class RegisteredUserController
     //     $this->attachMedia($user, $uploadedFile, 'avatar');
     // }
 
-        public function store(Request $request): RedirectResponse
+    public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -210,18 +210,16 @@ class RegisteredUserController
         $stored = Redis::get("register:{$request->email}");
 
         if (!$stored) {
-            return redirect()->back()->withErrors([
-                'email' => 'Session expired. Please register again.',
-            ]);
+             return redirect()->back()->withErrors([
+            'email' => $this->customMessages->getMessage($this->customVariables->SESSION_EXPIRED)
+        ]);
         }
 
         $data = json_decode($stored, true);
         // dd($data);
 
         if ($data['code'] !== $request->verification_code) {
-            return back()->withErrors([
-                'verification_code' => 'Invalid verification code.',
-            ]);
+             return back()->withErrors(['verification_code' => $this->customMessages->getMessage($this->customVariables->INVALID_CODE)]);
         }
 
         // Create the user

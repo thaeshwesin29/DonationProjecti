@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Role;
+use App\Models\User;
 use App\Models\Category;
 use App\Models\Permission;
 use App\Traits\HasMessage;
@@ -45,6 +46,8 @@ abstract class Controller
     protected $relModels;
     protected $dropDownData;
     protected array $searchFields = [];
+    protected ?string $notificationClass = null;
+
 
     protected string $model;
 
@@ -140,27 +143,34 @@ abstract class Controller
      */
     public function store(Request $request)
     {
-        $data = $this->getValidatedData($request);
+        try {
 
-        $resource = $this->createResource($data);
+            $data = $this->getValidatedData($request);
 
-        if (!$resource) {
-            return response()->json(['error' => 'Resource creation failed.'], 500);
+            $resource = $this->createResource($data);
+
+            if (!$resource) {
+                abort(500, $this->customMessages->getMessage($this->customVariables->ACT_FAIL));
+            }
+
+            if ($this->shouldHandleConfigFile()) {
+                $this->handleConfigFile($data);
+            }
+
+            if (method_exists($this, 'afterStore')) {
+                $this->afterStore($resource);
+            }
+
+            $this->invalidateCache();
+
+            return $this->generateResponse($resource->toArray());
+
+        } catch (\Exception $e) {
+            return response()->view('errors.500', [
+                'message' => $this->customMessages->getMessage($this->customVariables->TRY_AGAIN)
+            ], 500);
         }
-
-        if ($this->shouldHandleConfigFile()) {
-            $this->handleConfigFile($data);
-        }
-
-        if (method_exists($this, 'afterStore')) {
-            $this->afterStore($resource);
-        }
-
-        $this->invalidateCache();
-
-        return $this->generateResponse($resource->toArray());
     }
-
 
     // public function edit($id)
     // {
@@ -204,41 +214,50 @@ abstract class Controller
      */
     public function update(Request $request, $id)
     {
-        // dd($request->all());
-        // Gate::authorize('update', $this->model);
-        // $request['user_id'] = Auth::user()->id;
-        $data = $this->getValidatedData($request);
-        // dd($data);
-        $updatedData = $this->updateResource($id, $data);
+        try {
+            $data = $this->getValidatedData($request);
 
-        // dd($updatedData);
+            $updatedData = $this->updateResource($id, $data);
 
-        // Invalidate cache after updating the resource
-        $this->invalidateCache();
-        return $this->generateResponse($updatedData->toArray());
-        // return $this->generateResponse(
-        //     $updatedData->toArray(),
-        //     201,
-        //     $this->getMessage($this->UD_SUCC)
-        // );
+            if (!$updatedData) {
+                abort(500, $this->customMessages->getMessage($this->customVariables->ACT_FAIL));
+            }
+
+            $this->invalidateCache();
+
+            return $this->generateResponse($updatedData->toArray());
+
+        } catch (\Exception $e) {
+
+            return response()->view('errors.500', [
+                'message' => $this->customMessages->getMessage($this->customVariables->TRY_AGAIN)
+            ], 500);
+        }
     }
+
 
     /**
      * Destroy method with cache invalidation
      */
     public function destroy($id, $key = null)
     {
-        $this->destroyResource($id);
-        if ($key) {
-            $this->removeConfigFileKey($key);
+        try {
+            $this->destroyResource($id);
+
+            if ($key) {
+                $this->removeConfigFileKey($key);
+            }
+
+            $this->invalidateCache();
+
+            return $this->generateResponse([], 200);
+
+        } catch (\Exception $e) {
+
+            return response()->view('errors.500', [
+                'message' => $this->customMessages->getMessage($this->customVariables->TRY_AGAIN)
+            ], 500);
         }
-        // Invalidate cache after destroying the resource
-        $this->invalidateCache();
-        return $this->generateResponse(
-            [],
-            200,
-            // $this->getMessage($this->DE_SUCC)
-        );
     }
 
     /**

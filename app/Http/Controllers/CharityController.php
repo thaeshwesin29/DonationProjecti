@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 
+use App\Models\User;
 use App\Services\charity;
 use App\Events\CharityCreated;
+use App\Notifications\CharityCreatedNotification;
 
 class CharityController extends Controller
 {
