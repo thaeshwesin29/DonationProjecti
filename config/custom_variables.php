@@ -24,4 +24,5 @@ return array (
   'INVALID_CODE' => 'invalid_code',
   'UPDATE' => 'update',
   'TRY_AGAIN' => 'try_again',
+  'HEE HEE' => 'hee hee',
 );

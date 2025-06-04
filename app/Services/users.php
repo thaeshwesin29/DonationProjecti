@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Campaign;
+use App\Models\Donation;
 use App\Models\Charity;
 use App\Models\Role;
 use App\Contracts\roleInterface;
@@ -49,7 +50,7 @@ class users extends common
     {
         return [
             'totalCampaigns' => Campaign::count(),
-            // 'totalDonations' => Donation::sum('amount'),
+            'totalDonations' => Donation::sum('fundraise_amount'),
             'totalUsers' => User::count(),
             'totalCharities' => Charity::count(),
         ];

@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}" class="min-h-screen bg-gray-100 dark:bg-slate-900 text-gray-900 dark:text-gray-100">
+
 <head>
     <meta name="csrf-token" content="{{ csrf_token() }}">
 

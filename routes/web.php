@@ -208,7 +208,7 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
 
 
 //feat: category module
-    Route::middleware(['auth', 'admin-editor'])->group(function () {
+    Route::middleware(['auth', 'admin-editor', LocaleMiddleware::class])->group(function () {
     Route::resource('categories', CategoryController::class);
     Route::resource('users', UserController::class);
 
@@ -236,7 +236,7 @@ Route::middleware('auth')->group(function () {
 });
 
 });
-Route::middleware(['auth', 'admin'])->group(function () {
+Route::middleware(['auth', 'admin', LocaleMiddleware::class])->group(function () {
     Route::put('/campaigns/{campaign}/approval', [adminCampaignController::class, 'handleApproval'])
     ->name('campaigns.handleApproval');
 
@@ -246,5 +246,12 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
 
 });
+
+Route::post('/change-locale', [LocaleController::class, 'changePost'])->name('locale.change');
+Route::get('/settings', function () {
+    return view('settings.index');
+})->middleware([LocaleMiddleware::class])->name('admin.settings.index');
+
+
 require __DIR__ . '/auth.php';
 
