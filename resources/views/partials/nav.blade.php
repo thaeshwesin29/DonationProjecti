@@ -24,22 +24,22 @@
         <div
             class="hidden md:flex flex-wrap items-center gap-x-6 gap-y-2 {{ app()->getLocale() === 'mm' ? 'text-base' : '' }}">
             <a href="{{ route('personal_campaigns.index') }}"
-            class="no-underline {{ request()->routeIs('personal_campaigns.index') ? 'text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600' }}">
+            class="no-underline {{ request()->routeIs('personal_campaigns.index') ? 'border-b-2 border-teal-600 text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600' }}">
             {{ __('messages.campaigns') }}
             </a>
 
             <a href="{{ route('user.herosection') }}"
-            class="no-underline {{ request()->routeIs('user.herosection') ? 'text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600' }}">
+            class="no-underline {{ request()->routeIs('user.herosection') ? 'border-b-2 border-teal-600 text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600' }}">
             {{ __('messages.fundraiser') ?? 'Fundraiser' }}
             </a>
 
             <a href="#about"
-            class="no-underline {{ request()->is('about') || request()->is('about/*') ? 'text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600' }}">
+            class="no-underline {{ request()->is('about') || request()->is('about/*') ? 'border-b-2 border-teal-600 text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600' }}">
             {{ __('messages.about') ?? 'About Us' }}
             </a>
 
             <a href="#contact"
-            class="no-underline {{ request()->is('contact') || request()->is('contact/*') ? 'text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600' }}">
+            class="no-underline {{ request()->is('contact') || request()->is('contact/*') ? 'border-b-2 border-teal-600 text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600' }}">
             {{ __('messages.contact') ?? 'Contact' }}
             </a>
 
@@ -98,7 +98,7 @@
                     <div x-show="open" @click.away="open = false" x-cloak
                         class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 z-50">
                         <a href="{{ route('profiles.index') }}"
-                            class="block px-4 py-2 text-gray-700 hover:bg-teal-100">{{ __('Profile') }}</a>
+                            class="block px-4 py-2 text-gray-700 hover:bg-teal-100 no-underline">{{ __('Profile') }}</a>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <button type="submit"

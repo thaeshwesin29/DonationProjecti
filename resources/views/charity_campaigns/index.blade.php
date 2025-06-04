@@ -1,16 +1,17 @@
 @extends('layouts.app')
 
 @section('content')
-    @include('components.charity_campaigns.campaigns-category')
+    @include('components.campaigns.campaigns-category')
 
-    @include('components.charity_campaigns.campaigns-filter', [
+    @include('components.campaigns.campaigns-filter', [
         'categories' => $categoryDropdown,
         'sortOptions' => $sortOptions,
-        'formAction' => route('charity_campaigns.index'),
+        'formAction' => request()->routeIs('personal_campaigns.*') ? route('personal_campaigns.index') : route('charity_campaigns.index'),
     ])
 
+    @include('components.campaigns.campaigns-lists', ['campaigns' => $allCharityCampaigns])
 
-    @include('components.charity_campaigns.campaigns-lists', ['campaigns' => $allCharityCampaigns])
-
-    @include('components.charity_campaigns.campaigns-pagination')
+    @if($allCharityCampaigns->where('status_id', 3)->count() > 0)
+        @include('components.campaigns.campaigns-pagination')
+    @endif
 @endsection

@@ -68,10 +68,11 @@ Route::middleware(['auth', 'log-request'])->group(function () {
     Route::get('/campaign', [ProfileController::class, 'index'])->name('profiles.campaign');
     Route::get('/campaign_update/info/{id}', [ProfileController::class, 'show'])->name('profiles.campaign_update');
     Route::match(['get', 'put'], '/profile/{userId}', [ProfileController::class, 'edit'])->name('profiles.edit');
-    Route::get('/campaigns', [ProfileController::class, 'index'])->name('profiles.campaigns');
-    Route::get('profile/donations', [ProfileController::class, 'index'])->name('profiles.donations');
 
-    Route::put('/profile/{userId}', [ProfileController::class, 'update'])->name('profiles.update');
+    Route::get('profile/campaigns', [ProfileController::class, 'index'])->name('profiles.campaigns');
+    Route::get('donation', [ProfileController::class, 'index'])->name('profiles.donations');
+
+
     // Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
@@ -191,8 +192,6 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
 
     // Route::resource('personal_campaigns', userCampaignsController::class);
     Route::resource('personal_campaigns', PersonalCampaignController::class);
-    // Route::get('personal_campaigns', [PersonalCampaignController::class,'show'])->name('personal_campaigns.campaignUpdate');
-    // Route::get('personal_campaigns', [PersonalCampaignController::class,'show'])->name('personal_campaigns.campaignDonation');
     Route::resource('charity_campaigns', CharityCampaignController::class);
     Route::resource('charity', UserCharityController::class);
 

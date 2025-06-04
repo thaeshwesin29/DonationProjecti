@@ -47,7 +47,7 @@
 
                 <!-- Full Name -->
                 <div>
-                    <x-input-label for="name" :value="__('messages.full_name')" />
+                    <x-input-label for="name" :value="__('messages.full_name')" @required(true)/>
                     <x-text-input id="name" name="name" type="text" :value="old('name')" required autofocus
                         autocomplete="name" placeholder="{{ __('messages.full_name_placeholder') }}" />
                     <x-input-error :messages="$errors->get('name')" class="mt-1" />

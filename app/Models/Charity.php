@@ -12,6 +12,10 @@ class Charity extends Model
 {
     use HasFactory;
     protected $guarded = false;
+    protected $casts = [
+        'established_date' => 'date',
+    ];
+
 
     public function users(): BelongsToMany
     {

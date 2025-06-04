@@ -1,50 +1,84 @@
-<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 px-4">
-    @foreach ($charity as $charity)
-        <a href="{{ route('charity.show', $charity->id) }}"
-           class="group block bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden">
+@props(['charities'])
 
-            <div class="relative">
-                <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                    alt="{{ $charity->name }}"
-                    class="w-full h-48 object-cover object-center transition-transform duration-300 group-hover:scale-105">
-            </div>
+<div class="container mx-auto mt-8 px-4">
+    @php
+        $activeCharities = $charities->where('status_id', 3);
+    @endphp
 
-            <div class="p-5 space-y-2">
-                <h3 class="text-xl font-semibold text-gray-800 truncate">
-                    {{ $charity->name }}
-                </h3>
+    @if ($activeCharities->isEmpty())
+        <div class="flex flex-col items-center justify-center py-20 bg-gray-50 rounded-lg shadow-md">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-gray-400 mb-4" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9 13h6m2 4H7a2 2 0 01-2-2V7a2 2 0 012-2h3l2-2h4l2 2h3a2 2 0 012 2v8a2 2 0 01-2 2z" />
+            </svg>
+            <h2 class="text-xl font-semibold text-gray-700 mb-2">No charities found</h2>
+            <p class="text-gray-500 max-w-md text-center">
+                We couldn't find any registered charities at the moment. Please check again later.
+            </p>
+        </div>
+    @else
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 no-underline">
+            @foreach ($activeCharities as $charity)
+                @php
+                    $logo = $charity->image_url ?? ($charity->medias->where('type.name', 'image')->first()->url ?? null);
+                    $purpose = $charity->purpose ?? 'No description provided';
+                    $charityUrl = route('charity.show', $charity->id);
+                @endphp
 
-                <p class="text-sm text-gray-600">
-                    <span class="font-semibold text-sky-700">Purpose:</span>
-                    {{ \Illuminate\Support\Str::limit($charity->purpose, 80) }}
-                </p>
+                <a href="{{ $charityUrl }}"
+                   class="block bg-white rounded-2xl shadow hover:shadow-lg transition-shadow duration-300 flex flex-col overflow-hidden border border-gray-100 hover:-translate-y-1 hover:scale-[1.03] transition-transform duration-300 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2"
+                   aria-label="View details for {{ $charity->name }}">
+                    <div class="w-full flex justify-center pt-8 pb-4 px-4 bg-gray-50">
+                        <img src="{{ $logo ? asset('storage/' . $logo) : asset('images/default-campaign.jpg') }}"
+                             alt="{{ $charity->name }}"
+                             class="h-28 w-28 object-contain rounded-full border border-gray-200 shadow-sm bg-white p-1">
+                    </div>
 
-                <p class="text-sm text-gray-600">
-                    <span class="font-semibold text-indigo-600">Board Members:</span>
-                    {{ $charity->board_member }}
-                </p>
+                    <div class="flex-1 flex flex-col w-full px-6 pb-6 pt-2 text-gray-900">
+                        <div class="flex justify-between items-center mb-3">
+                            <div class="flex items-center space-x-2 text-green-600 font-semibold text-sm">
+                                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full border-2 border-green-600 text-green-600 select-none no-underline">
+                                    ✓
+                                </span>
+                                <span>VERIFIED</span>
+                            </div>
+                            @if ($charity->website_link)
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-3 py-1 rounded-full">
+                                    Website
+                                </span>
+                            @endif
+                        </div>
 
-                <p class="text-sm text-gray-600">
-                    <span class="font-semibold text-blue-700">Email:</span>
-                    {{ $charity->company_email }}
-                </p>
+                        <h3 class="text-lg font-semibold mb-2 truncate no-underline" title="{{ $charity->name }}">
+                            {{ $charity->name }}
+                        </h3>
 
-                <p class="text-sm text-gray-600">
-                    <span class="font-semibold text-green-700">Phone:</span>
-                    {{ $charity->company_phone }}
-                </p>
+                        <p class="text-gray-700 text-sm mb-1 line-clamp-no-ellipsis no-underline" style="white-space: pre-line;">
+                            {{ $purpose }}
+                        </p>
 
-                <p class="text-sm text-gray-600">
-                    <span class="font-semibold text-purple-700">Address:</span>
-                    {{ \Illuminate\Support\Str::limit($charity->company_address, 40) }}
-                </p>
+                        <span class="text-teal-600 font-semibold underline text-sm cursor-pointer mb-4">
+                            Read more
+                        </span>
 
-                <div class="pt-3">
-                    <span class="inline-block bg-teal-600 text-white px-4 py-2 text-sm rounded-lg hover:bg-teal-700 transition">
-                        View Details
-                    </span>
-                </div>
-            </div>
-        </a>
-    @endforeach
+                        <p class="text-sm text-gray-500 mt-auto mb-0 no-underline">
+                            <span class="font-semibold text-gray-800">Board Members:</span> {{ $charity->board_member ?? 'N/A' }}
+                        </p>
+                    </div>
+                </a>
+            @endforeach
+        </div>
+    @endif
 </div>
+
+{{-- Custom CSS to clamp text to 5 lines WITHOUT ellipsis --}}
+<style>
+    .line-clamp-no-ellipsis {
+        display: -webkit-box;
+        -webkit-line-clamp: 5;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: clip;
+    }
+</style>

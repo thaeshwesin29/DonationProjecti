@@ -19,8 +19,7 @@
 
     <!-- Charity Image Gallery -->
     <x-input-label for="image" :value="__('messages.upload_charity_images')" />
-    <input type="file" id="image" name="image[]" accept="image/*" multiple
-        class="w-full rounded-xl border-gray-300 focus:ring-teal-500 focus:border-teal-500" />
+    <x-file-upload id="imageInput" name="image" label="New Images" accept="image/*" multiple required />
     <x-input-error :messages="$errors->get('image')" class="text-sm text-red-500 mt-1" />
 
     <x-recaptcha />

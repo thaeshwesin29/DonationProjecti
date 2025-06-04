@@ -57,18 +57,11 @@
             </div>
         </div>
 
-        {{-- Upload Image and Upload Video in one row --}}
-        <div class="flex gap-6">
-            <div class="flex-1">
-                <x-input-label for="image" :value="__('Upload Image')" />
-                <x-file-upload label="Upload Image" id="image" name="image[]" accept="image/*" multiple  required />
-                <x-input-error :messages="$errors->get('image')" class="mt-1" />
-            </div>
-            <div class="flex-1">
-                <x-input-label for="video" :value="__('Upload Video')" />
-                <x-file-upload label="Upload Video" id="video" name="video" accept="video/*" />
-                <x-input-error :messages="$errors->get('video')" class="mt-1" />
-            </div>
+        <div class="grid md:grid-cols-2 gap-6">
+            <x-file-upload id="imageInput" name="image" label="New Images" accept="image/*" multiple required />
+
+            <x-file-upload id="videoInput" name="video" label="New Video" accept="video/*" />
+
         </div>
 
         <x-input-label for="description" :value="__('Campaign Story')" />

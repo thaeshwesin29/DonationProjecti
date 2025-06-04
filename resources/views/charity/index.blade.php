@@ -5,10 +5,9 @@
 
     @include('components.campaigns.campaigns-filter', [
         'categories' => ['Education', 'Medical', 'Emergency'],
-        // 'formAction' => route('user.charities-organization.index'),
     ])
 
-    @include('components.campaigns.charities-list', ['charity' => $charity])
+    @include('components.campaigns.charities-list', ['charities' => $charity])
 
     @include('components.campaigns.campaigns-pagination')
 @endsection
