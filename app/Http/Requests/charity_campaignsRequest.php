@@ -35,7 +35,7 @@ class charity_campaignsRequest extends FormRequest
             'image'           => 'required|array|min:1',
             // 'image.*'         => 'image|mimes:jpeg,png,jpg|max:2048',
             'video' => 'required|mimetypes:video/mp4,video/quicktime|max:51200',
-            'terms' => 'required',
+            // 'terms' => 'required',
         ];
     }
 
