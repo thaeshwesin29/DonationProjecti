@@ -2,7 +2,7 @@
     'name',
     'id' => $name,
     'label' => '',
-    'required' => false,
+    // 'required' => true,
     'checked' => false,
     'description' => '',
 ])
@@ -14,7 +14,7 @@
         id="{{ $id }}"
         class="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
         @checked(old($name, $checked))
-        @if($required) required @endif
+        {{-- @if($required) required @endif --}}
     >
     <label for="{{ $id }}" class="ml-2 text-sm text-gray-600">
         {!! $label !!}

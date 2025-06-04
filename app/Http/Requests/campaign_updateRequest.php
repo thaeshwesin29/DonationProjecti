@@ -23,11 +23,11 @@ class campaign_updateRequest extends FormRequest
     {
         // dd($this->all());
         return [
-            'campaign_id'    => 'required|exists:campaigns,id',
-            'description'     => 'required|string',
-            'image'           => 'required|array|min:1',
-            'image.*'         => 'image|mimes:jpeg,png,jpg,avif|max:2048',
-            'video' => 'required|mimetypes:video/mp4,video/quicktime|max:51200',
+            'campaign_id'    => 'nullable|exists:campaigns,id',
+            'description'     => 'nullable|string',
+            'image'           => 'nullable|array|min:1',
+            // 'image.*'         => 'image|mimes:jpeg,png,jpg,avif|max:2048',
+            'video' => 'nullable|mimetypes:video/mp4,video/quicktime|max:51200',
         ];
     }
 

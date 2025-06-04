@@ -6,7 +6,7 @@ return [
     'full_name' => 'Full Name',
     'full_name_placeholder' => 'Enter your full name',
     'email' => 'Email',
-    'phone' => 'Phone',
+    'phone' => 'Phone Number',
     'address' => 'Address',
     'password' => 'Password',
     'confirm_password' => 'Confirm Password',

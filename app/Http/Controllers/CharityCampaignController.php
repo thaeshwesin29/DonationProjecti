@@ -24,7 +24,7 @@ class CharityCampaignController extends Controller
     public function __construct(charity_campaigns $campaigns)
     {
         $this->campaigns = $campaigns;
-        $this->relModels = ['category', 'user', 'approvedBy'];
+        $this->relModels = ['category', 'user', 'approvedBy','charities','campaignCharity'];
 
         $this->dropDownData = ['category','charity'];
         parent::__construct($this->campaigns, false, $this->dropDownData, $this->relModels);
@@ -38,9 +38,11 @@ class CharityCampaignController extends Controller
         );
     }
 
+
     public function index()
     {
         $viewData = parent::index()->getData();
+        // dd($viewData);
 
         $sortOptions = $this->campaigns->getCommonTableData();
 

@@ -15,7 +15,7 @@ class CharityController extends Controller
     public function __construct(charity $charities)
     {
         $this->charities = $charities;
-        $this->relModels = ['campaigns'];
+        $this->relModels = ['medias'];
 
         $this->dropDownData = [];
         $this->bladeFolder = 'Charities';

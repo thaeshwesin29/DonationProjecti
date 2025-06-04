@@ -69,7 +69,7 @@
 
                         <p class="text-sm text-gray-600 mb-1">Total Donations</p>
                         <p class="text-2xl font-bold text-gray-900">
-                            ${{ number_format($donationSum ?? 0, 2) }}
+                        MMK  {{ number_format($donationSum ?? 0, 2) }}
                         </p>
                     </div>
                     <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">

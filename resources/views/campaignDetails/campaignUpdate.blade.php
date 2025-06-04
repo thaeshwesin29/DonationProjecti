@@ -6,8 +6,8 @@
     <!-- Main Content -->
     <div class="lg:col-span-2 mt-14">
         <!-- Image Carousel -->
-        {{-- @include('components.campaignDetails.content') --}}
-        {{-- @include('components.campaignDetails.campaignDetailTab') --}}
+        @include('components.campaignDetails.content')
+        @include('components.campaignDetails.campaignDetailTab')
         @include('components.campaignDetails.campaignUpdate')
     </div>
 
