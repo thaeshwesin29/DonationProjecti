@@ -34,6 +34,7 @@ use App\Http\Controllers\CharityController as UserCharityController;
 use App\Http\Controllers\CampaignController as userCampaignsController;
 use App\Http\Controllers\Web\Admin\CharityController as AdminCharityController;
 use App\Http\Controllers\Web\Admin\CampaignController as adminCampaignController;
+use App\Http\Controllers\Web\Admin\DonationController as AdminDonationController;
 
 // use App\Http\Controllers\Web\Admin\CategoryController as AdminCategoryController;
 
@@ -67,8 +68,10 @@ Route::middleware(['auth', 'log-request'])->group(function () {
     Route::get('/campaign', [ProfileController::class, 'index'])->name('profiles.campaign');
     Route::get('/campaign_update/info/{id}', [ProfileController::class, 'show'])->name('profiles.campaign_update');
     Route::match(['get', 'put'], '/profile/{userId}', [ProfileController::class, 'edit'])->name('profiles.edit');
+
     Route::get('profile/campaigns', [ProfileController::class, 'index'])->name('profiles.campaigns');
     Route::get('donation', [ProfileController::class, 'index'])->name('profiles.donations');
+
 
     // Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
@@ -209,6 +212,7 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
 
     Route::resource('campaigns', adminCampaignController::class);
     Route::resource('charities', AdminCharityController::class);
+    Route::resource('donations', AdminDonationController::class);
 
 
 

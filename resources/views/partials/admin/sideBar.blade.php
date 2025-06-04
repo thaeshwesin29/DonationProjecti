@@ -37,51 +37,70 @@
         </a>
 
         <!-- Campaigns -->
-        <a href="{{ url('/campaigns') }}"
-           class="flex items-center space-x-2 py-2 px-4 rounded {{ request()->is('campaigns*') ? 'bg-slate-700' : 'hover:bg-slate-700' }}">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5"
-                 viewBox="0 0 24 24">
+       <a href="{{ url('/campaigns') }}"
+        class="flex items-center space-x-2 py-2 px-4 rounded {{ request()->is('campaigns*') ? 'bg-slate-700' : 'hover:bg-slate-700' }}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M3 6.75L12 12l9-5.25M3 17.25l9-5.25 9 5.25" />
+                    d="M4 3v18M4 4h11l-2 4 2 4H4" />
             </svg>
             <span>Campaigns</span>
         </a>
 
+
         <!-- Charities -->
         <a href="{{ url('/charities') }}"
-           class="flex items-center space-x-2 py-2 px-4 rounded {{ request()->is('charities*') ? 'bg-slate-700' : 'hover:bg-slate-700' }}">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5"
-                 viewBox="0 0 24 24">
+        class="flex items-center space-x-2 py-2 px-4 rounded {{ request()->is('charities*') ? 'bg-slate-700' : 'hover:bg-slate-700' }}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M12 3v1.5M12 19.5V21M4.219 4.219l1.061 1.061M18.719 18.719l1.061 1.061M3 12h1.5M19.5 12H21M4.219 19.781l1.061-1.061M18.719 5.281l1.061-1.061M12 6a6 6 0 000 12 6 6 0 000-12z" />
+                    d="M3 15s1-2 4-2 3 2 5 2 3-2 5-2 4 2 4 2M12 7.5l-1.5-1.5a2.121 2.121 0 00-3 3l4.5 4.5 4.5-4.5a2.121 2.121 0 00-3-3L12 7.5z" />
             </svg>
             <span>Charities</span>
         </a>
 
+
         <!-- Donations -->
         <a href="{{ url('/donations') }}"
-           class="flex items-center space-x-2 py-2 px-4 rounded {{ request()->is('donations*') ? 'bg-slate-700' : 'hover:bg-slate-700' }}">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5"
-                 viewBox="0 0 24 24">
+        class="flex items-center space-x-2 py-2 px-4 rounded {{ request()->is('donations*') ? 'bg-slate-700' : 'hover:bg-slate-700' }}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M12 8c-1.657 0-3 1.567-3 3.5S10.343 15 12 15s3-1.567 3-3.5S13.657 8 12 8zM3 12a9 9 0 1118 0 9 9 0 01-18 0z" />
+                    d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.045l-7.682-7.363a4.5 4.5 0 010-6.364z" />
             </svg>
             <span>Donations</span>
         </a>
 
         <!-- Transactions -->
-        <a href="{{ url('/transactions') }}"
-           class="flex items-center space-x-2 py-2 px-4 rounded {{ request()->is('transactions*') ? 'bg-slate-700' : 'hover:bg-slate-700' }}">
+       <a href="{{ url('/transactions') }}"
+        class="flex items-center space-x-2 py-2 px-4 rounded {{ request()->is('transactions*') ? 'bg-slate-700' : 'hover:bg-slate-700' }}">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5"
-                 viewBox="0 0 24 24">
+                viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M17 9V7a4 4 0 00-8 0v2m-2 0h12l-1.5 9h-9L7 9zM9 21h6" />
+                    d="M12 8c-1.333-1.333-4-1-4 1 0 2 4 2 4 4s-2.667 2-4 1m4-5V6m0 12v-2m9-2a9 9 0 11-18 0" />
             </svg>
             <span>Transactions</span>
         </a>
 
+        <!-- Withdraw -->
+        {{-- <a href="{{ url('/withdraws') }}"
+        class="flex items-center space-x-2 py-2 px-4 rounded {{ request()->is('withdraws*') ? 'bg-slate-700' : 'hover:bg-slate-700' }}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M12 4v12m0 0l-4-4m4 4l4-4m-8 6h8" />
+            </svg>
+            <span>Withdraws</span>
+        </a> --}}
+        <a href="{{ url('/withdraws') }}"
+        class="flex items-center space-x-2 py-2 px-4 rounded {{ request()->is('withdraws*') ? 'bg-slate-700' : 'hover:bg-slate-700' }}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <rect x="2" y="7" width="20" height="10" rx="2" ry="2" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2 12h20" />
+            <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span>Withdraws</span>
+        </a>
+
         <!-- About -->
-        <a href="{{ url('/about') }}"
+        {{-- <a href="{{ url('/about') }}"
            class="flex items-center space-x-2 py-2 px-4 rounded {{ request()->is('about*') ? 'bg-slate-700' : 'hover:bg-slate-700' }}">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5"
                  viewBox="0 0 24 24">
@@ -89,15 +108,14 @@
                       d="M9 17v-2a2 2 0 012-2h2a2 2 0 012 2v2m1 4H8a1 1 0 01-1-1v-4a4 4 0 014-4h2a4 4 0 014 4v4a1 1 0 01-1 1z" />
             </svg>
             <span>About us</span>
-        </a>
+        </a> --}}
 
         <!-- Settings -->
-        <a href="{{ url('/settings') }}"
-           class="flex items-center space-x-2 py-2 px-4 rounded {{ request()->is('settings*') ? 'bg-slate-700' : 'hover:bg-slate-700' }}">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5"
-                 viewBox="0 0 24 24">
+       <a href="{{ url('/settings') }}"
+        class="flex items-center space-x-2 py-2 px-4 rounded {{ request()->is('settings*') ? 'bg-slate-700' : 'hover:bg-slate-700' }}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M12 6v6l3 3M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    d="M11.983 13.983a2 2 0 110-3.966 2 2 0 010 3.966zM19.4 15a1.65 1.65 0 01-.33 1.82l-.06.1a1.65 1.65 0 01-1.51.83h-1.26a6.05 6.05 0 01-1.1 1.9l.18 1.27a1.65 1.65 0 01-1.63 1.9h-2.44a1.65 1.65 0 01-1.63-1.9l.18-1.27a6.05 6.05 0 01-1.1-1.9H6.5a1.65 1.65 0 01-1.51-.83l-.06-.1a1.65 1.65 0 01.33-1.82l1.24-1a6.02 6.02 0 010-2l-1.24-1a1.65 1.65 0 01-.33-1.82l.06-.1a1.65 1.65 0 011.51-.83h1.26a6.05 6.05 0 011.1-1.9l-.18-1.27a1.65 1.65 0 011.63-1.9h2.44a1.65 1.65 0 011.63 1.9l-.18 1.27a6.05 6.05 0 011.1 1.9h1.26a1.65 1.65 0 011.51.83l.06.1a1.65 1.65 0 01-.33 1.82l-1.24 1a6.02 6.02 0 010 2l1.24 1z" />
             </svg>
             <span>Settings</span>
         </a>
