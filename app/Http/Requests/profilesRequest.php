@@ -27,7 +27,8 @@ class profilesRequest extends FormRequest
             'email' => 'required|string|email|max:255|unique:users,email,' . $this->user()->id,
             'password' => 'nullable|string|min:8|confirmed',
             //one image
-            'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            // 'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            'image' => 'nullable|image|max:2048',
         ];
     }
 }

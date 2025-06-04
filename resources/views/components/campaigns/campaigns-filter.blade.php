@@ -14,7 +14,7 @@
                 @if (!empty($categories))
                     <div class="relative">
                         <select name="category"
-                            class="appearance-none bg-white border border-gray-300 rounded-md pl-4 pr-10 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            class="appearance-none bg-white border border-gray-300 rounded-md pl-4 pr-10 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
                             <option value="">All Categories</option>
                             @foreach ($categories as $cat)
                                 <option value="{{ $cat }}" {{ request('category') == $cat ? 'selected' : '' }}>
@@ -37,7 +37,7 @@
                 @if (!empty($sortOptions))
                     <div class="relative">
                         <select name="sort"
-                            class="appearance-none bg-white border border-gray-300 rounded-md pl-4 pr-10 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            class="appearance-none bg-white border border-gray-300 rounded-md pl-4 pr-10 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
                             <option value="">Sort By</option>
                             @foreach ($sortOptions as $opt)
                                 <option value="{{ $opt }}" {{ request('sort') == $opt ? 'selected' : '' }}>
@@ -58,7 +58,7 @@
 
                 {{-- Filter Button --}}
                 <button type="submit"
-                    class="bg-gray-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">
+                    class="bg-gray-600 hover:bg-teal-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">
                     {{ $buttonText }}
                 </button>
 

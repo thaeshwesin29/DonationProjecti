@@ -26,7 +26,7 @@ class charityRequest extends FormRequest
             'website_link'     => 'nullable|string|max:100',
             'board_member'     => 'nullable|integer',
             'image'           => 'required|array|min:1',
-            'image.*'         => 'image|mimes:jpeg,png,jpg|max:2048',
+            // 'image.*'         => 'image|mimes:jpeg,png,webp,jpg|max:2048',
             'document'         => 'nullable|mimes:pdf,doc,docx|max:2048',
         ];
     }
