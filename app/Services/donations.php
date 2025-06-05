@@ -22,38 +22,6 @@ class donations extends common
         return $this->donationRepository->getDonationsByCampaignId($campaignId);
     }
 
-    // public function getMonthlyDonationCounts(int $months = 12, int $startYear = null, int $startMonth = 1): array
-    // {
-    //     $startYear = $startYear ?? now()->year;
-    //     $startMonth = $startMonth ?? now()->month;
-
-    //     $startDate = Carbon::create($startYear, $startMonth, 1)->startOfMonth();
-
-    //     $donations = Donation::select(
-    //         DB::raw('DATE_FORMAT(created_at, "%Y-%m") as `year_month`'),
-    //         DB::raw('COUNT(*) as count')
-    //     )
-    //     ->where('created_at', '>=', $startDate)
-    //     ->groupBy(DB::raw('DATE_FORMAT(created_at, "%Y-%m")'))
-    //     ->orderBy(DB::raw('DATE_FORMAT(created_at, "%Y-%m")'))
-    //     ->get()
-    //     ->keyBy('year_month');
-
-    //     $labels = [];
-    //     $data = [];
-
-    //     for ($i = 0; $i < $months; $i++) {
-    //         $date = $startDate->copy()->addMonths($i);
-    //         $key = $date->format('Y-m');
-    //         $labels[] = $date->format('M');
-    //         $data[] = $donations[$key]->count ?? 0;
-    //     }
-
-    //     return [
-    //         'labels' => $labels,
-    //         'data' => $data
-    //     ];
-    // }
 
     public function getMonthlyDonationAmounts(int $months = 12, int $startYear = null, int $startMonth = 1): array
 {

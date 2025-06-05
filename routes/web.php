@@ -1,6 +1,7 @@
 <?php
 
 
+use App\Http\Controllers\Web\Admin\AdminSettingController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
@@ -251,6 +252,10 @@ Route::post('/change-locale', [LocaleController::class, 'changePost'])->name('lo
 Route::get('/settings', function () {
     return view('settings.index');
 })->middleware([LocaleMiddleware::class])->name('admin.settings.index');
+// For clearing cache
+Route::get('/settings/clear-cache', [AdminSettingController::class, 'clearCache'])->name('settings.cache.clear');
+Route::get('/settings/logs', [AdminSettingController::class, 'logs'])->name('settings.logs');
+
 
 
 require __DIR__ . '/auth.php';
