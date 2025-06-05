@@ -216,7 +216,7 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
     Route::resource('charities', AdminCharityController::class);
     Route::resource('donations', AdminDonationController::class);
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/notifications', function (Request $request) {
         return $request->user()->unreadNotifications()->take(100)->get();
     });
