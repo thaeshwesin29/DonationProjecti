@@ -10,12 +10,12 @@
 <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 mt-6">
     {{-- Campaign Chart --}}
     <div class="bg-white p-4 shadow rounded">
-    <h2 class="text-lg font-semibold mb-4">{{__('messages.campaign_created')}}</h2>
+    <h2 class="text-lg text-gray-700 font-semibold mb-4">{{__('messages.campaign_created')}}</h2>
     <canvas id="campaignChart" height="200"></canvas>
 </div>
 {{-- Donation Chart --}}
     <div class="bg-white p-4 shadow rounded">
-        <h2 class="text-lg font-semibold mb-4">{{__('messages.donation_amount')}}</h2>
+        <h2 class="text-lg text-gray-700 font-semibold mb-4">{{__('messages.donation_amount')}}</h2>
         <canvas id="donationChart" height="200"></canvas>
     </div>
 
@@ -29,7 +29,7 @@
 
     {{-- Recent Users --}}
     <div class="bg-white p-4 shadow rounded">
-        <h2 class="text-lg font-semibold mb-4">{{__('messages.recent_user_registrations')}}</h2>
+        <h2 class="text-lg text-gray-700 font-semibold mb-4">{{__('messages.recent_user_registrations')}}</h2>
         <ul class="space-y-2">
             @forelse ($recentUsers as $user)
                 <li class="text-sm text-gray-700 border-b pb-1">
@@ -43,7 +43,7 @@
 
     {{-- Recent Donations --}}
     <div class="bg-white p-4 shadow rounded xl:col-span-2">
-    <h2 class="text-lg font-semibold mb-4">{{__('messages.recent_donations')}}</h2>
+    <h2 class="text-lg text-gray-700 font-semibold mb-4">{{__('messages.recent_donations')}}</h2>
     <ul class="space-y-2">
         @forelse ($recentDonations as $donation)
             <li class="text-sm text-gray-700 border-b pb-1">

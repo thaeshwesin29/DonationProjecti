@@ -100,4 +100,10 @@ return [
     'recent_donations' => 'Recent Donations',
     'recent_user_registrations' => 'Recent User Registrations',
     'add_category' => 'Add Category',
+    'timezone' => 'Timezone',
+    'system_management' => 'System Management',
+    'clear_cache' => 'Clear Cache',
+    'view_system_logs' => 'View System Logs',
+    'about_text' => 'GiveMM is a platform for managing donations and campaigns efficiently.',
+    'version' => 'Version: 1.0.0',
 ];
