@@ -1,25 +1,30 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Services\charity;
-use App\Events\CharityCreated;
+
+use Illuminate\Http\Request;
+use App\Services\Charity;
 
 class CharityController extends Controller
 {
-
-    protected $user;
-    protected $relModels;
-    protected $dropDownData;
     protected $charities;
+    protected $relModels;
 
-    public function __construct(charity $charities)
+    public function __construct(Charity $charities)
     {
         $this->charities = $charities;
         $this->relModels = ['medias'];
 
-        $this->dropDownData = [];
-        $this->bladeFolder = 'Charities';
-        parent::__construct($this->charities, false, $this->dropDownData, $this->relModels);
+        parent::__construct($this->charities, false, [], $this->relModels);
     }
 
+    public function filter(Request $request)
+    {
+        // dd($request);
+        $search = $request->input('search');
+
+        $charity = $this->charities->filterByName($search, $this->relModels);
+
+        return view('charity.index', compact('charity'));
+    }
 }

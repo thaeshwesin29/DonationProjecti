@@ -38,7 +38,7 @@
                 <div class="flex flex-col items-center justify-center py-20 text-center text-gray-400 space-y-6">
                     <img src="{{ asset('images/givemm.png') }}" alt="No Donations" class="w-48 opacity-60 mx-auto">
                     <p class="text-xl font-semibold">Make your first donation today and join our community of Givers!</p>
-                    <a href="{{ route('campaignDetails.campaignStory') }}"
+                    <a href="{{ route('personal_campaigns.index') }}"
                         class="inline-block bg-gradient-to-r from-teal-600 to-teal-600 hover:from-teal-700 hover:to-teal-700 text-white px-8 py-3 rounded-full font-semibold transition shadow-lg">
                         View Campaigns
                     </a>
@@ -61,7 +61,7 @@
                                 ${{ number_format($donation->operation_amount, 2) }}
                             </span>
                             @if ($donation->campaign)
-                                <a href="{{ route('campaignDetails.campaignStory', ['id' => $donation->campaign->id]) }}"
+                                <a href="{{ route('personal_campaigns.show', ['personal_campaign' => $donation->campaign->id]) }}"
                                 class="text-sm text-teal-600 hover:text-teal-800 font-medium transition">
                                     View Campaign
                                 </a>

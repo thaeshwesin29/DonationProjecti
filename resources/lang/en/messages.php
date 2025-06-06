@@ -75,4 +75,17 @@ return [
     'email_sent_to' => 'An email has been sent to',
     'verify_now' => 'Verify Now',
     'did_not_receive_code' => 'Did not receive the code?',
+    'quick_links' => 'Quick Links',
+    'legal' => 'Legal',
+    'privacy' => 'Privacy',
+    'all_rights_reserved' => 'All rights reserved.',
+    'featured_charity_campaigns' => 'Featured Charity Campaigns',
+    'featured_personal_campaigns' => 'Featured Personal Campaigns',
+    'categories' => 'Categories',
+    'raised_worldwide' => 'Raised Worldwide',
+    'campaigns_funded' => 'Campaigns Funded',
+    'success_rate' => 'Success Rate',
+
+
+
 ];
