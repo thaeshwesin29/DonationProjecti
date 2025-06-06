@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Http\Controllers;
-
 use App\Models\User;
 
 use App\Services\charity;
@@ -17,14 +16,21 @@ class CharityController extends Controller
     protected $dropDownData;
     protected $charities;
 
-    public function __construct(charity $charities)
+    public function __construct(Charity $charities)
     {
         $this->charities = $charities;
         $this->relModels = ['medias'];
 
-        $this->dropDownData = [];
-        $this->bladeFolder = 'Charities';
-        parent::__construct($this->charities, false, $this->dropDownData, $this->relModels);
+        parent::__construct($this->charities, false, [], $this->relModels);
     }
 
+    public function filter(Request $request)
+    {
+        // dd($request);
+        $search = $request->input('search');
+
+        $charity = $this->charities->filterByName($search, $this->relModels);
+
+        return view('charity.index', compact('charity'));
+    }
 }

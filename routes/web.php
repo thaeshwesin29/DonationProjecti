@@ -197,6 +197,7 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
     Route::resource('personal_campaigns', PersonalCampaignController::class);
     Route::resource('charity_campaigns', CharityCampaignController::class);
     Route::resource('charity', UserCharityController::class);
+    Route::get('/charities/filter', [UserCharityController::class, 'filter'])->name('charities.filter');
 
 
     // Route::post('/campaigns/{campaign}/updates', [CampaignUpdateController::class, 'store'])->name('campaign-updates.store');

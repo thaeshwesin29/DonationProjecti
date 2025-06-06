@@ -6,21 +6,20 @@ use App\Repositories\campaignUpdateRepository;
 
 class campaign_update extends common
 {
-    protected $campaign_updateRequestRepository;
+    protected $repository;
 
-    public function __construct(campaignUpdateRepository $campaign_updateRequestRepository)
+    public function __construct(campaignUpdateRepository $repository)
     {
-        parent::__construct($campaign_updateRequestRepository);
-        $this->campaign_updateRequestRepository = $campaign_updateRequestRepository;
+        $this->repository = $repository;
     }
 
-    //getUpdatesByCampaignId
-    public function getUpdatesByCampaignId(int $campaignId)
+    public function getUpdatesByCampaignId($campaignId, $perPage = 10)
     {
-        return $this->campaign_updateRequestRepository->getUpdatesByCampaignId($campaignId);
+        return $this->repository->getUpdatesByCampaignId($campaignId);
     }
 
-
-    // Add campaign update request-specific logic here
-
+    public function create(array $data)
+    {
+        return $this->repository->create($data);
+    }
 }

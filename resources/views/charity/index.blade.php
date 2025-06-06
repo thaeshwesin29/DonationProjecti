@@ -3,9 +3,8 @@
 @section('content')
     @include('components.campaigns.campaigns-category')
 
-    @include('components.campaigns.campaigns-filter', [
-        'categories' => ['Education', 'Medical', 'Emergency'],
-    ])
+  {{-- @include('components.filter-with-name') --}}
+  <x-filter-with-name />
 
     @include('components.campaigns.charities-list', ['charities' => $charity])
 

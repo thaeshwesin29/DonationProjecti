@@ -14,7 +14,8 @@
 @endphp
 <section class="py-16 bg-gray-100">
     <div class="max-w-7xl mx-auto px-4">
-        <h2 class="text-3xl font-bold text-gray-800 mb-10 text-center">Categories</h2>
+        <h2 class="text-3xl font-bold text-gray-800 mb-10 text-center">{{ __('messages.categories') }}
+</h2>
 
         <!-- Filter Tabs -->
         <div class="flex justify-center mb-10">
