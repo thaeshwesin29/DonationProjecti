@@ -33,12 +33,12 @@
             {{ __('messages.fundraiser') ?? 'Fundraiser' }}
             </a>
 
-            <a href="#about"
+            <a href="{{ route('about') }}"
             class="no-underline {{ request()->is('about') || request()->is('about/*') ? 'border-b-2 border-teal-600 text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600' }}">
             {{ __('messages.about') ?? 'About Us' }}
             </a>
 
-            <a href="#contact"
+            <a href="{{ route('contact') }}"
             class="no-underline {{ request()->is('contact') || request()->is('contact/*') ? 'border-b-2 border-teal-600 text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600' }}">
             {{ __('messages.contact') ?? 'Contact' }}
             </a>

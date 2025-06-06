@@ -38,6 +38,7 @@ use App\Http\Controllers\CampaignController as userCampaignsController;
 use App\Http\Controllers\Web\Admin\CharityController as AdminCharityController;
 use App\Http\Controllers\Web\Admin\CampaignController as adminCampaignController;
 use App\Http\Controllers\Web\Admin\DonationController as AdminDonationController;
+use App\Http\Controllers\DonationController as UserDonationController;
 
 // use App\Http\Controllers\Web\Admin\CategoryController as AdminCategoryController;
 
@@ -45,6 +46,8 @@ use App\Http\Controllers\Web\Admin\DonationController as AdminDonationController
 
 
 Route::get('/', [HomeController::class, 'index'])->middleware([LocaleMiddleware::class])->name('welcome');
+Route::get('about', [HomeController::class, 'about'])->middleware([LocaleMiddleware::class])->name('about');
+Route::get('contact', [HomeController::class, 'contact'])->middleware([LocaleMiddleware::class])->name('contact');
 
 
 // Route::get('/dashboard', function () {
@@ -74,6 +77,9 @@ Route::middleware(['auth', 'log-request'])->group(function () {
 
     Route::get('profile/campaigns', [ProfileController::class, 'index'])->name('profiles.campaigns');
     Route::get('donation', [ProfileController::class, 'index'])->name('profiles.donations');
+    // Use Route::put() if you're going RESTful
+    Route::put('profile/update/{userId}', [ProfileController::class, 'update'])->name('profiles.update');
+
 
 
     // Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
@@ -179,7 +185,7 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
 
     Route::get('/campaignUpdate', [CampaignDetailController::class, 'show'])->name('campaignDetails.campaignUpdate');
     Route::get('/campaignDonation', [CampaignDetailController::class, 'show'])->name('campaignDetails.campaignDonation');
-    Route::get('/donateForm', [CampaignDetailController::class, 'index'])->name('campaignDetails.donateForm');
+    Route::get('/donateForm/{id}', [CampaignDetailController::class, 'show'])->name('user_donations.donateForm');
 
     Route::get('/fundraiser', [userCampaignsController::class, 'index'])->name('user.herosection');
     Route::get('/startFundraiser', [userCampaignsController::class, 'index'])->name('user.start');
@@ -192,21 +198,22 @@ Route::middleware([LocaleMiddleware::class])->group(function () {
 
 
 
+// Route::middleware(['auth'])->group(function () {
 
-    // Route::resource('personal_campaigns', userCampaignsController::class);
     Route::resource('personal_campaigns', PersonalCampaignController::class);
     Route::resource('charity_campaigns', CharityCampaignController::class);
     Route::resource('charity', UserCharityController::class);
     Route::get('/charities/filter', [UserCharityController::class, 'filter'])->name('charities.filter');
 
 
-    // Route::post('/campaigns/{campaign}/updates', [CampaignUpdateController::class, 'store'])->name('campaign-updates.store');
     Route::resource('/campaign_update', CampaignUpdateController::class);
     Route::get('campaigns/{campaign}/updates', [CampaignUpdateController::class, 'showByCampaign'])
      ->name('campaignDetails.campaignUpdate');
      Route::get('/campaigns/{campaign}/donations', [DonationController::class, 'donationsByCampaign'])
     ->name('campaignDetails.campaignDonation');
+    Route::resource('user_donations', UserDonationController::class);
 
+// });
 
 
 //feat: category module
@@ -228,6 +235,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
         $notification = $request->user()->unreadNotifications()->where('id', $id)->first();
 
 
+
         if ($notification) {
             $notification->markAsRead();
             return response()->json(['status' => 'ok']);
@@ -235,6 +243,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
         return response()->json(['status' => 'not_found'], 404);
     });
+
 });
 
 });

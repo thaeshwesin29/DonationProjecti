@@ -1,7 +1,7 @@
 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 px-4">
     @foreach ($charity as $charity)
         <a href="{{ route('charity_campaigns.show', $charity->id) }}"
-           class="group block bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden">
+            class="group block bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden">
 
             <div class="relative">
                 <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
@@ -40,7 +40,8 @@
                 </p>
 
                 <div class="pt-3">
-                    <span class="inline-block bg-teal-600 text-white px-4 py-2 text-sm rounded-lg hover:bg-teal-700 transition">
+                    <span
+                        class="inline-block bg-teal-600 text-white px-4 py-2 text-sm rounded-lg hover:bg-teal-700 transition">
                         View Details
                     </span>
                 </div>

@@ -14,6 +14,7 @@ class ProfileController extends Controller
 
     public function __construct(profiles $user)
     {
+        // dd("ok");
         $this->user = $user;
         $this->relModels = ['campaigns','donations'];
 

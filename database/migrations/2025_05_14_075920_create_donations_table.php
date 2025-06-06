@@ -15,10 +15,10 @@ return new class extends Migration {
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('campaign_id')->constrained('campaigns')->onDelete('cascade');
             $table->foreignId('type_id')->constrained('types')->onDelete('cascade');
-            $table->foreignId('status_id')->constrained('statuses')->cascadeOnDelete();
+            $table->foreignId('status_id')->nullable()->constrained('statuses')->cascadeOnDelete();
             $table->decimal('fundraise_amount', 10, 2);
             $table->decimal('operation_amount', 10, 2)->default(0)->nullable();
-            $table->foreignId('checked_by')->constrained('users')->onDelete('cascade');
+            $table->foreignId('checked_by')->nullable()->constrained('users')->onDelete('cascade');
             $table->timestamps();
         });
     }

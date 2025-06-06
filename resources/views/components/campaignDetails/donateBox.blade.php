@@ -39,7 +39,7 @@
     </div>
 
     {{-- Donate button --}}
-    <a href="{{ route('campaignDetails.donateForm', ['id' => $data->id]) }}"
+    <a href="{{ route('user_donations.donateForm', ['id' => $data->id]) }}"
        class="block w-full bg-gray-900 hover:bg-gray-800 text-white text-center py-2 rounded font-semibold mb-2 no-underline">
         Please Donate
     </a>
