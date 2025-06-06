@@ -33,12 +33,12 @@
             {{ __('messages.fundraiser') ?? 'Fundraiser' }}
             </a>
 
-            <a href="#about"
+            <a href="{{ route('about') }}"
             class="no-underline {{ request()->is('about') || request()->is('about/*') ? 'border-b-2 border-teal-600 text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600' }}">
             {{ __('messages.about') ?? 'About Us' }}
             </a>
 
-            <a href="#contact"
+            <a href="{{ route('contact') }}"
             class="no-underline {{ request()->is('contact') || request()->is('contact/*') ? 'border-b-2 border-teal-600 text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600' }}">
             {{ __('messages.contact') ?? 'Contact' }}
             </a>
@@ -55,8 +55,8 @@
             </form>
 
             <!-- Search -->
-            <form action="/search" method="GET" class="relative">
-                <input type="search" name="q" placeholder="{{ __('messages.search') ?? 'Search...' }}"
+            <form action="{{ route("welcome") }}" method="GET" class="relative">
+                <input type="search" name="search" value="{{ request('search') }}" placeholder="{{ __('messages.search') ?? 'Search...' }}"
                     class="w-48 pl-9 pr-3 py-1.5 text-sm border border-gray-300 rounded-md focus:ring-teal-500 focus:border-teal-500" />
                 <button type="submit" class="absolute left-2 top-1/2 -translate-y-1/2 text-gray-500">🔍</button>
             </form>

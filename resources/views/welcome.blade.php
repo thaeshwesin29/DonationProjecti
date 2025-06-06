@@ -1,13 +1,25 @@
 @extends('layouts.app')
 
 @section('content')
-    @include('partials.hero')
-    @include('partials.status')
-    @include('partials.feature-campaigns', ['personal_campaigns' => $featuredPersonalCampaigns])
 
-    @include('partials.category', ['categories' => $categoryDropdown])
+    @if (!empty($showSearchResults) && $showSearchResults)
+        <h2 class="text-xl font-semibold mb-4">Search Results</h2>
+        @if ($searchResults->isEmpty())
+            <p>No campaigns found matching your search.</p>
+        @else
+            @include('partials.campaign-card', ['campaign' => $searchResults])
+        @endif
+    @else
+        @include('partials.hero')
+        @include('partials.status')
+        @include('partials.feature-campaigns', ['personal_campaigns' => $featuredPersonalCampaigns])
+        @include('partials.category', ['categories' => $categoryDropdown])
+        @include('partials.feature-charity-campaigns', ['charity_campaigns' => $featuredCharityCampaigns])
+    @endif
 
-    @include('partials.feature-charity-campaigns', ['charity_campaigns' => $featuredCharityCampaigns])
+
     @include('partials.chatbot')
 
+
 @endsection
+

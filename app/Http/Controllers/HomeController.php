@@ -36,12 +36,34 @@ class HomeController extends Controller
 
         $campaigns = $viewData['campaigns'];
 
-        $limit = 10;
+        $searchTerm = request('search');
 
-        $viewData['featuredPersonalCampaigns'] = $this->filterCampaignsByTypeWithFallback($campaigns, 8, $limit);
-        $viewData['featuredCharityCampaigns'] = $this->filterCampaignsByTypeWithFallback($campaigns, 9, $limit);
+        if ($searchTerm) {
+            $filteredCampaigns = $campaigns->filter(function ($campaign) use ($searchTerm) {
+                $matchesSearch = str_contains(strtolower($campaign->title), strtolower($searchTerm)) ||
+                                str_contains(strtolower($campaign->description), strtolower($searchTerm));
+                $validStatus = in_array($campaign->status_id, [3, 8]);
+
+                return $matchesSearch && $validStatus;
+            });
+
+            $viewData['searchResults'] = $filteredCampaigns;
+            $viewData['showSearchResults'] = true;
+        } else {
+            $limit = 10;
+
+            $filteredByStatus = $campaigns->filter(function ($campaign) {
+                return in_array($campaign->status_id, [3, 8]);
+            });
+
+            $viewData['featuredPersonalCampaigns'] = $this->filterCampaignsByTypeWithFallback($filteredByStatus, 8, $limit);
+            $viewData['featuredCharityCampaigns'] = $this->filterCampaignsByTypeWithFallback($filteredByStatus, 9, $limit);
+            $viewData['showSearchResults'] = false;
+        }
+
         return view('welcome', $viewData);
     }
+
 
 
     protected function filterCampaignsByTypeWithFallback(Collection $campaigns, int $typeId, int $limit): Collection
@@ -77,6 +99,14 @@ class HomeController extends Controller
         }
 
         return $featured->values();
+    }
+    public function about()
+    {
+        return view('about');
+    }
+    public function contact()
+    {
+        return view('contact');
     }
 }
 

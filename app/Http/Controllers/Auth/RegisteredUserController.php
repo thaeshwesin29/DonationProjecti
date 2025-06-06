@@ -27,18 +27,7 @@ use Illuminate\Http\UploadedFile;
 
 class RegisteredUserController
 {
-    /**
-     * Display the registration view.
-     */
-    // protected $userService;
-    // public function __construct(users $userService)
-    // {
-    //     parent::__construct($userService);
-    //     $this->userService = $userService;
-    // }
 
-    // use HasCustomVariables;
-    // use HasMessage;
     use Media;
 
     public function __construct()
@@ -52,49 +41,6 @@ class RegisteredUserController
         return view('auth.register');
     }
 
-    /**
-     * Handle an incoming registration request.
-     *
-     * @throws \Illuminate\Validation\ValidationException
-     */
-    // public function store(Request $request): RedirectResponse
-    // {
-    //     // dd($request->all());
-
-    //     $validated = $request->validate([
-    //         'name' => ['required', 'string', 'max:255'],
-    //         'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email'],
-    //         'password' => ['required', 'confirmed', Rules\Password::defaults()],
-    //         'image' => ['nullable', 'image', 'max:2048'], // 2MB max
-    //     ]);
-    //     $imagePath = null;
-    //     if ($request->hasFile('image')) {
-    //         // Store image temporarily in 'temp' folder in public disk
-    //         $imagePath = $request->file('image')->store('temp', 'public');
-    //     }
-    //     // dd($imagePath);
-    //     // $images = $data[$validated['image']] ?? null;
-    //     // unset($validated['image']);
-    //     // Generate a numeric 6-digit verification code
-    //     $verificationCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
-
-    //     // Store the user data + verification code in Redis for 1 minutes
-    //     $dataToStore = [
-    //         'name'     => $validated['name'],
-    //         'email'    => $validated['email'],
-    //         'password' => bcrypt($validated['password']),
-    //         'code'     => $verificationCode,
-    //         'image_path' => $imagePath, // store image path
-    //     ];
-
-    //     Redis::setex("register:{$validated['email']}", 60, json_encode($dataToStore));
-
-    //     // Send verification code via email
-    //     Mail::to($validated['email'])->send(new VerificationCodeMail($verificationCode));
-
-    //     // Redirect to verification page
-    //     return redirect()->route('verify.email.form', ['email' => $validated['email']]);
-    // }
 
 
     public function showVerificationForm(Request $request)
@@ -104,6 +50,9 @@ class RegisteredUserController
 
         return view('auth.verify-email', compact('email'));
     }
+
+
+      //public function store(Request $request): RedirectResponse
 
     /**
      * Handle the verification code submission.
@@ -163,12 +112,13 @@ class RegisteredUserController
     // }
 
     public function store(Request $request): RedirectResponse
+
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
-            'image' => ['nullable', 'image', 'max:2048'], 
+            'image' => ['nullable', 'image', 'max:2048'],
             'terms' => 'required',
         ]);
 

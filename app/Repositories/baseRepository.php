@@ -100,6 +100,7 @@ class baseRepository implements baseInterface
 
     public function update(int $id, array $data)
     {
+        // dd($data);
         $images = $data['image'] ?? null;
         $video = $data['video'] ?? null;
         $document = $data['document'] ?? null;   // single document file

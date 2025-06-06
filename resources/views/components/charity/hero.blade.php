@@ -30,8 +30,6 @@
             {{ $charity->purpose }}
         </p>
 
-        <button class="self-start bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-md shadow-md transition">
-            Donate Now
-        </button>
+
     </div>
 </section>

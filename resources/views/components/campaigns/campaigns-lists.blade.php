@@ -69,3 +69,13 @@
         </div>
     @endif
 </div>
+{{-- Remove underline styling globally from <a> tags if needed --}}
+
+<style>
+    a {
+        text-decoration: none !important;
+    }
+    a * {
+        text-decoration: none !important;
+    }
+</style>
