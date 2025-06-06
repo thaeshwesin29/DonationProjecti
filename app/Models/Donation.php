@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Donation extends Model
@@ -11,6 +12,10 @@ class Donation extends Model
     use HasFactory;
 
     protected $guarded = false;
+    public function medias(): MorphMany
+    {
+        return $this->morphMany(Media::class, 'mediable');
+    }
 
     public function user(): BelongsTo
     {
@@ -31,7 +36,7 @@ class Donation extends Model
     {
         return $this->belongsTo(User::class, 'checked_by', 'id');
     }
-    
+
     public function status(): BelongsTo
     {
         return $this->belongsTo(Status::class, 'status_id', 'id');

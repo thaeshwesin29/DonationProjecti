@@ -14,6 +14,7 @@ trait viewHelper
     protected function getBladePath()
     {
         // dd($this->bladeFolder);
+        // dd(Route::currentRouteName());
         return Route::currentRouteName();
     }
 

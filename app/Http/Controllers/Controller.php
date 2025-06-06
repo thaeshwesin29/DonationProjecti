@@ -204,6 +204,7 @@ abstract class Controller
      */
     public function update(Request $request, $id)
     {
+        // dd('ok');
         // dd($request->all());
         // Gate::authorize('update', $this->model);
         // $request['user_id'] = Auth::user()->id;

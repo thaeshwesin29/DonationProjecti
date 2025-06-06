@@ -18,7 +18,7 @@
         @include('components.campaignDetails.recentDonor', ['campaign' => $data])
 
         {{-- Pass related charities collection --}}
-        @include('components.campaigns.charities-list', ['charities' => $data->charities])
+        @include('components.campaignDetails.charityByCampaign', ['campaign' => $data])
     </div>
 </div>
 @endsection

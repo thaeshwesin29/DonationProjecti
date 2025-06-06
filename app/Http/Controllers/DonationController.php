@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\donations;
+use App\Services\user_donations;
 
 class DonationController extends Controller
 {
@@ -11,10 +11,10 @@ class DonationController extends Controller
     protected $dropDownData;
     protected $donations;
 
-    public function __construct(donations $donations)
+    public function __construct(user_donations $donations)
     {
         $this->donations = $donations;
-        $this->relModels = ['campaign', 'user', 'type', 'checkedBy', 'status'];
+        $this->relModels = ['campaign', 'user', 'type','medias'];
 
         $this->dropDownData = ['category'];
         parent::__construct($this->donations, false, $this->dropDownData, $this->relModels);
