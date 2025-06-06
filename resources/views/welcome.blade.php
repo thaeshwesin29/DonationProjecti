@@ -17,5 +17,9 @@
         @include('partials.feature-charity-campaigns', ['charity_campaigns' => $featuredCharityCampaigns])
     @endif
 
+
+    @include('partials.chatbot')
+
+
 @endsection
 
