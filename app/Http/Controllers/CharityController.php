@@ -1,14 +1,20 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\User;
 
-use Illuminate\Http\Request;
-use App\Services\Charity;
+use App\Services\charity;
+use App\Events\CharityCreated;
+use App\Notifications\CharityCreatedNotification;
 
 class CharityController extends Controller
 {
-    protected $charities;
+
+    protected ?string $notificationClass = CharityCreatedNotification::class;
+    protected $user;
     protected $relModels;
+    protected $dropDownData;
+    protected $charities;
 
     public function __construct(Charity $charities)
     {
