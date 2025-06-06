@@ -62,5 +62,10 @@ return [
     'secret_key' => env('RECAPTCHA_SECRET_KEY'),
 ],
 
+'deepseek' => [
+    'key' => env('DEEPSEEK_API_KEY'),
+],
+
+
 
 ];

@@ -40,7 +40,7 @@ use App\Http\Controllers\Web\Admin\CampaignController as adminCampaignController
 use App\Http\Controllers\Web\Admin\DonationController as AdminDonationController;
 
 // use App\Http\Controllers\Web\Admin\CategoryController as AdminCategoryController;
-
+use App\Http\Controllers\ChatBotController;
 
 
 
@@ -255,6 +255,19 @@ Route::get('/settings', function () {
 // For clearing cache
 Route::get('/settings/clear-cache', [AdminSettingController::class, 'clearCache'])->name('settings.cache.clear');
 Route::get('/settings/logs', [AdminSettingController::class, 'logs'])->name('settings.logs');
+// Route::post('/chatbot', [ChatbotController::class, 'handle'])->name('chatbot');
+
+
+// Route::post('/chatbot', [ChatbotController::class, 'handle']);
+// Route::post('/chatbot', function (Request $request) {
+//     $message = $request->input('message');
+
+//     // Example logic
+//     return response()->json([
+//         'reply' => 'Hello! You said: ' . $message
+//     ]);
+// });
+Route::post('/chatbot', [ChatbotController::class, 'aiReply']);
 
 
 

@@ -8,4 +8,6 @@
     @include('partials.category', ['categories' => $categoryDropdown])
 
     @include('partials.feature-charity-campaigns', ['charity_campaigns' => $featuredCharityCampaigns])
+    @include('partials.chatbot')
+
 @endsection
