@@ -5,6 +5,7 @@ use App\Models\User;
 
 use App\Services\charity;
 use App\Events\CharityCreated;
+use Illuminate\Http\Request;
 use App\Notifications\CharityCreatedNotification;
 
 class CharityController extends Controller
@@ -16,7 +17,7 @@ class CharityController extends Controller
     protected $dropDownData;
     protected $charities;
 
-    public function __construct(Charity $charities)
+    public function __construct(charity $charities)
     {
         $this->charities = $charities;
         $this->relModels = ['medias'];
