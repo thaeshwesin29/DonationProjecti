@@ -1,4 +1,3 @@
-
 <section class="relative w-full min-h-screen overflow-hidden bg-gray-900">
 
   <!-- Animated Split Background Images -->
@@ -30,10 +29,10 @@
       </p>
 
       <div class="flex flex-wrap justify-center gap-4">
-        <button @click="authModalOpen = true; activeForm = 'register'"
+        <a href="{{ route('personal_campaigns.index') }}"
           class="bg-gradient-to-r from-teal-400 to-green-500 text-white px-6 py-3 rounded-full text-lg font-semibold shadow-md hover:shadow-lg hover:scale-105 transition">
           {{ __('messages.donate_now') }}
-        </button>
+        </a>
         <a href="#campaigns"
           class="bg-white text-teal-700 px-6 py-3 rounded-full text-lg font-semibold shadow-md hover:bg-teal-50 hover:scale-105 transition">
           Watch Video

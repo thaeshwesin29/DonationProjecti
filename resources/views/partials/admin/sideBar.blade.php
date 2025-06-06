@@ -11,7 +11,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round"
                       d="M3 9.75L12 4l9 5.75M4.5 10.5V19a1.5 1.5 0 001.5 1.5h3A1.5 1.5 0 0010.5 19v-3.75A1.5 1.5 0 0112 13.5a1.5 1.5 0 011.5 1.5V19a1.5 1.5 0 001.5 1.5h3a1.5 1.5 0 001.5-1.5v-8.5" />
             </svg>
-            <span>Dashboard</span>
+            <span>{{__('messages.dashboard')}}</span>
         </a>
 
         <!-- Users -->
@@ -22,7 +22,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round"
                       d="M17.25 6.75A4.5 4.5 0 1112 2.25a4.5 4.5 0 015.25 4.5zM6 21v-2.25A4.5 4.5 0 0110.5 14.25h3A4.5 4.5 0 0118 18.75V21" />
             </svg>
-            <span>Users</span>
+            <span>{{__('messages.users')}}</span>
         </a>
 
         <!-- Categories -->
@@ -33,7 +33,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round"
                       d="M4 6h16M4 10h16M4 14h16M4 18h16" />
             </svg>
-            <span>Categories</span>
+            <span>{{__('messages.categories')}}</span>
         </a>
 
         <!-- Campaigns -->
@@ -43,7 +43,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round"
                     d="M4 3v18M4 4h11l-2 4 2 4H4" />
             </svg>
-            <span>Campaigns</span>
+            <span>{{__('messages.campaigns')}}</span>
         </a>
 
 
@@ -54,7 +54,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round"
                     d="M3 15s1-2 4-2 3 2 5 2 3-2 5-2 4 2 4 2M12 7.5l-1.5-1.5a2.121 2.121 0 00-3 3l4.5 4.5 4.5-4.5a2.121 2.121 0 00-3-3L12 7.5z" />
             </svg>
-            <span>Charities</span>
+            <span>{{__('messages.charities')}}</span>
         </a>
 
 
@@ -65,7 +65,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round"
                     d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.045l-7.682-7.363a4.5 4.5 0 010-6.364z" />
             </svg>
-            <span>Donations</span>
+            <span>{{__('messages.donations')}}</span>
         </a>
 
         <!-- Transactions -->
@@ -76,7 +76,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round"
                     d="M12 8c-1.333-1.333-4-1-4 1 0 2 4 2 4 4s-2.667 2-4 1m4-5V6m0 12v-2m9-2a9 9 0 11-18 0" />
             </svg>
-            <span>Transactions</span>
+            <span>{{__('messages.transactions')}}</span>
         </a>
 
         <!-- Withdraw -->
@@ -96,7 +96,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M2 12h20" />
             <circle cx="12" cy="12" r="3" />
             </svg>
-            <span>Withdraws</span>
+            <span>{{__('messages.withdrawals')}}</span>
         </a>
 
         <!-- About -->
@@ -111,13 +111,13 @@
         </a> --}}
 
         <!-- Settings -->
-       <a href="{{ url('/settings') }}"
+       <a href="{{ route('admin.settings.index') }}"
         class="flex items-center space-x-2 py-2 px-4 rounded {{ request()->is('settings*') ? 'bg-slate-700' : 'hover:bg-slate-700' }}">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round"
                     d="M11.983 13.983a2 2 0 110-3.966 2 2 0 010 3.966zM19.4 15a1.65 1.65 0 01-.33 1.82l-.06.1a1.65 1.65 0 01-1.51.83h-1.26a6.05 6.05 0 01-1.1 1.9l.18 1.27a1.65 1.65 0 01-1.63 1.9h-2.44a1.65 1.65 0 01-1.63-1.9l.18-1.27a6.05 6.05 0 01-1.1-1.9H6.5a1.65 1.65 0 01-1.51-.83l-.06-.1a1.65 1.65 0 01.33-1.82l1.24-1a6.02 6.02 0 010-2l-1.24-1a1.65 1.65 0 01-.33-1.82l.06-.1a1.65 1.65 0 011.51-.83h1.26a6.05 6.05 0 011.1-1.9l-.18-1.27a1.65 1.65 0 011.63-1.9h2.44a1.65 1.65 0 011.63 1.9l-.18 1.27a6.05 6.05 0 011.1 1.9h1.26a1.65 1.65 0 011.51.83l.06.1a1.65 1.65 0 01-.33 1.82l-1.24 1a6.02 6.02 0 010 2l1.24 1z" />
             </svg>
-            <span>Settings</span>
+            <span>{{__('messages.settings')}}</span>
         </a>
 
         <!-- Logout -->
@@ -131,7 +131,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round"
                           d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-3A2.25 2.25 0 008.25 5.25V9M4.5 12h15m-3.75 4.5V18a2.25 2.25 0 01-2.25 2.25h-3A2.25 2.25 0 016.75 18v-1.5" />
                 </svg>
-                Logout
+                {{__('messages.logout')}}
             </button>
         </form>
         @endauth

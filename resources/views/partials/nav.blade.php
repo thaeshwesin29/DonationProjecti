@@ -55,8 +55,8 @@
             </form>
 
             <!-- Search -->
-            <form action="/search" method="GET" class="relative">
-                <input type="search" name="q" placeholder="{{ __('messages.search') ?? 'Search...' }}"
+            <form action="{{ route("welcome") }}" method="GET" class="relative">
+                <input type="search" name="search" value="{{ request('search') }}" placeholder="{{ __('messages.search') ?? 'Search...' }}"
                     class="w-48 pl-9 pr-3 py-1.5 text-sm border border-gray-300 rounded-md focus:ring-teal-500 focus:border-teal-500" />
                 <button type="submit" class="absolute left-2 top-1/2 -translate-y-1/2 text-gray-500">🔍</button>
             </form>

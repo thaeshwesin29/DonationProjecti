@@ -108,7 +108,7 @@ class adminController extends Controller
         $recentUsers = $this->user->getRecentUsers();
         $recentDonations = $this->donation->getRecentDonations();
         $campaignChart = $this->campaign->getMonthlyCampaignCounts();
-        $donationChart = $this->donation->getMonthlyDonationCounts();
+        $donationChart = $this->donation->getMonthlyDonationAmounts();
         return view('dashboard', compact('stats','recentUsers', 'campaignChart', 'donationChart','recentDonations'));
     }
 

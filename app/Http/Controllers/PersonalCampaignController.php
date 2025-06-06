@@ -2,18 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use App\Services\users;
 use App\Models\Campaign;
 use App\Traits\HasMessage;
 use App\Models\CommonTable;
 use App\Services\categories;
 use Illuminate\Http\Request;
-use App\Events\CampaignCreated;
-use App\Traits\HasCustomVariables;
+
 use App\Services\personal_campaigns;
+use App\Notifications\CampaignCreatedNotification;
 
 class PersonalCampaignController extends Controller
 {
+    protected ?string $notificationClass = CampaignCreatedNotification::class;
     // protected string $MSG_SERVICE = 'Campaigns';
     protected $user;
     protected $relModels;

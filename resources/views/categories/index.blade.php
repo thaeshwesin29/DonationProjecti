@@ -14,7 +14,7 @@
             @can('create', \App\Models\Category::class)
                 <a href="{{ route('categories.create') }}"
                    class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
-                    + Add Category
+                    {{__('messages.add_category') }}
                 </a>
             @endcan
         </div>

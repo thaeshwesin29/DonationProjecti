@@ -13,4 +13,20 @@ class charity extends common
         $this->charity_userRepository = $charity_userRepository;
     }
 
+    public function filterByName(?string $search, array $relations = [], int $perPage = 10)
+    {
+        $query = $this->getModel()->newQuery(); // ✅ now using getModel()
+
+        if (!empty($relations)) {
+            $query->with($relations);
+        }
+
+        if (!empty($search)) {
+            $query->where('name', 'LIKE', $search . '%');
+        }
+
+        return $query->paginate($perPage)->withQueryString();
+}
+
+
 }

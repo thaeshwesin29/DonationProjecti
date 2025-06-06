@@ -15,6 +15,10 @@ class Common
     {
         $this->repository = $repository;
     }
+     public function getModel()
+    {
+        return $this->repository->currentModel;
+    }
 
     // Magic method to forward method calls to the repository
     public function __call($method, $args)

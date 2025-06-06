@@ -3,6 +3,7 @@
 namespace App\Traits;
 
 use App\Models\Role;
+use App\Models\User;
 use App\Models\Permission;
 use App\Services\commonDropdown;
 use Illuminate\Support\Facades\Log;
@@ -98,16 +99,18 @@ trait viewHelper
         })->values();
     }
 
-    protected function afterStore($resource)
+    public function afterStore($resource)
     {
-        $resourceClass = class_basename($resource);
+        if (!$this->notificationClass) {
+            return;
+        }
 
-        $eventClass = "App\\Events\\{$resourceClass}Created";
+        $admins = User::whereHas('roles', function ($query) {
+            $query->where('name', 'Admin');
+        })->get();
 
-        if (class_exists($eventClass)) {
-            // Log::info('afterStore called for resource ID: ' . $resource->id);
-            event(new $eventClass($resource));
+        foreach ($admins as $admin) {
+            $admin->notify(new $this->notificationClass($resource));
         }
     }
-
 }

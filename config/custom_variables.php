@@ -23,4 +23,6 @@ return array (
   'SESSION_EXPIRED' => 'session_expired',
   'INVALID_CODE' => 'invalid_code',
   'UPDATE' => 'update',
+  'TRY_AGAIN' => 'try_again',
+  'HEE HEE' => 'hee hee',
 );
