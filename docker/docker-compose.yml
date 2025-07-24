@@ -17,7 +17,7 @@ services:
     expose:
       - 9000
     ports:
-      - "5174:5173"  # Laravel Vite dev server
+      [] 
 
   nginx:
     image: nginx:alpine
