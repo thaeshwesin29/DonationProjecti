@@ -24,6 +24,8 @@ class SocialAuthController
     //socialite callback
     public function callback($provider)
     {
+        //dd(Socialite::driver('google')->redirect()->getTargetUrl());
+
         $socialUser = Socialite::driver($provider)->stateless()->user();
         $user = User::updateOrCreate(
             ['email' => $socialUser->getEmail()],
