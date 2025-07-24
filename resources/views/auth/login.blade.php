@@ -92,13 +92,13 @@
                 <!-- Social Media Login Buttons -->
                 <a href="{{ url('auth/google/redirect') }}"
                     class="flex items-center px-4 py-2 border border-gray-300 rounded hover:bg-gray-100 transition">
-                    <img src="https://cdn.pixabay.com/photo/2012/04/13/00/24/google-logo-1.png" alt="Google"
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google"
                         class="h-5 w-5 mr-2" />
                     Google
                 </a>
                 <a href="{{ url('auth/facebook/redirect') }}"
                     class="flex items-center px-4 py-2 border border-gray-300 rounded hover:bg-gray-100 transition">
-                    <img src="https://cdn.pixabay.com/photo/2012/04/13/00/26/facebook-logo-1.png" alt="Facebook"
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png" alt="Facebook"
                         class="h-5 w-5 mr-2" />
                     Facebook
                 </a>
