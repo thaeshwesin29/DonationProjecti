@@ -1,0 +1,90 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: givemm_app
+    working_dir: /var/www
+    volumes:
+      - ..:/var/www
+    networks:
+      - givemm
+    depends_on:
+      - mysql
+      - redis
+    expose:
+      - 9000
+    ports:
+      - "5174:5173"  # Laravel Vite dev server
+
+  nginx:
+    image: nginx:alpine
+    container_name: givemm_nginx
+    ports:
+      - "8000:80"
+    volumes:
+      - ..:/var/www
+      - ./nginx/conf.d:/etc/nginx/conf.d
+    depends_on:
+      - app
+    networks:
+      - givemm
+
+  mysql:
+    image: mysql:8.0
+    container_name: givemm_mysql
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: give_mm
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - givemm
+
+  redis:
+    image: redis:alpine
+    container_name: givemm_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - givemm
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: givemm_phpmyadmin
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: root
+    ports:
+      - "8081:80"
+    depends_on:
+      - mysql
+    networks:
+      - givemm
+
+  node:
+    image: node:20-alpine
+    container_name: givemm_node
+    working_dir: /var/www
+    volumes:
+      - ..:/var/www
+    command: sh -c "npm install && npm run dev"
+    ports:
+      - "5180:5180"
+    depends_on:
+      - app
+    networks:
+      - givemm
+
+volumes:
+  db_data:
+
+networks:
+  givemm:
+    driver: bridge

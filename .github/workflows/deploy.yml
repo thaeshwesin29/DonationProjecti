@@ -1,0 +1,61 @@
+name: Deploy Laravel Docker App
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Build and Push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./docker/Dockerfile
+          push: true
+          tags: ${{ secrets.DOCKER_USERNAME }}/givemm-app:latest
+
+      - name: Deploy to DigitalOcean Droplet
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.DO_SSH_HOST }}
+          username: ${{ secrets.DO_SSH_USER }}
+          key: ${{ secrets.DO_SSH_KEY }}
+          script: |
+            cd /var/www/givemm
+
+            # Pull latest Laravel source code
+            git pull origin main
+
+            # Pull latest Docker image
+            docker pull ${{ secrets.DOCKER_USERNAME }}/givemm-app:latest
+
+            # Navigate to docker directory
+            cd docker
+
+            # Stop and remove old containers
+            docker compose down
+
+            # Recreate containers using new image
+            docker compose up -d --build
+
+            # Run Laravel migrations
+            docker exec givemm_app php artisan migrate --force
+
+            # (Optional) Run other tasks
+            # docker exec givemm_app php artisan config:cache
