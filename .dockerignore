@@ -1,0 +1,9 @@
+node_modules
+vendor
+public/storage
+storage/*.key
+.env
+.git
+docker-compose.yml
+Dockerfile
+npm-debug.log
