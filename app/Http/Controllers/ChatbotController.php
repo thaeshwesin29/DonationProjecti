@@ -18,7 +18,7 @@ public function aiReply(Request $request)
         try {
             $response = Http::withHeaders([
                 'Content-Type' => 'application/json',
-                'Authorization' => 'Bearer ' . env('DEEPSEEK_API_KEY'),
+                'Authorization' => 'Bearer ' . config('services.deepseek.api_key'),
                 'HTTP-Referer' => 'https://yourdomain.com',  // Required for OpenRouter
                 'X-Title' => 'YourSiteName',
             ])->post('https://openrouter.ai/api/v1/chat/completions', [

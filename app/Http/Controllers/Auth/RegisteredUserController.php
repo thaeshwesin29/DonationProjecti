@@ -25,13 +25,20 @@ use Illuminate\Http\UploadedFile;
 
 
 
-class RegisteredUserController
+class RegisteredUserController extends Controller
 {
 
     use Media;
 
     public function __construct()
     {
+        parent:: __construct(
+            null,
+            false,
+            [],
+            [],
+            []
+        );
         // $this->initCustomVariables();
         // $this->initCustomMessages();
     }
@@ -50,66 +57,6 @@ class RegisteredUserController
 
         return view('auth.verify-email', compact('email'));
     }
-
-
-      //public function store(Request $request): RedirectResponse
-
-    /**
-     * Handle the verification code submission.
-     */
-    // public function verifyCode(Request $request)
-    // {
-    //     // dd($request->all());
-    //     // dd($request->file('image'));
-    //     // $images = $data[$validated['image']] ?? null;
-    //     // unset($validated['image']);
-    //     $request->validate([
-    //         'email'             => 'required|email',
-    //         'verification_code' => 'required|string|size:6',
-    //     ]);
-
-    //     // Retrieve from Redis
-    //     $stored = Redis::get("register:{$request->email}");
-
-    //     if (!$stored) {
-    //          return redirect()->back()->withErrors([
-    //         'email' => $this->customMessages->getMessage($this->customVariables->SESSION_EXPIRED)
-    //     ]);
-    //     }
-
-    //     $data = json_decode($stored, true);
-    //     // dd($data);
-
-    //     if ($data['code'] !== $request->verification_code) {
-    //         return back()->withErrors(['verification_code' => $this->customMessages->getMessage($this->customVariables->INVALID_CODE)]);
-    //     }
-    //     // dd($data['password']);
-
-    //     // Create the user in database
-    //     $user = User::create([
-    //         'name'              => $data['name'],
-    //         'email'             => $data['email'],
-    //         'password'          => $data['password'],
-    //         'email_verified_at' => now(),
-    //         'is_verified'       => true,
-    //     ]);
-
-    //     if (!empty($data['image_path']) && Storage::disk('public')->exists($data['image_path'])) {
-    //     $finalPath = 'uploads/users/' . basename($data['image_path']);
-    //     Storage::disk('public')->move($data['image_path'], $finalPath);
-
-    //     $finalFullPath = storage_path('app/public/' . $finalPath);
-
-    //     $uploadedFile = new UploadedFile(
-    //         $finalFullPath,
-    //         basename($finalFullPath),
-    //         null,
-    //         null,
-    //         true
-    //     );
-
-    //     $this->attachMedia($user, $uploadedFile, 'avatar');
-    // }
 
     public function store(Request $request): RedirectResponse
 
@@ -141,7 +88,7 @@ class RegisteredUserController
         ];
         // dd($dataToStore);
 
-        Redis::setex("register:{$validated['email']}", 60, json_encode($dataToStore));
+        Redis::setex("register:{$validated['email']}", 120, json_encode($dataToStore));
 
         // Send verification code email
         Mail::to($validated['email'])->send(new VerificationCodeMail($verificationCode));
@@ -166,7 +113,8 @@ class RegisteredUserController
         }
 
         $data = json_decode($stored, true);
-        // dd($data);
+        //dd($data);
+        //dd($request->all());
 
         if ($data['code'] !== $request->verification_code) {
              return back()->withErrors(['verification_code' => $this->customMessages->getMessage($this->customVariables->INVALID_CODE)]);
