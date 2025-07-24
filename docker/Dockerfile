@@ -16,7 +16,6 @@ RUN find /etc/apt/ -name "*.list" -exec sed -i 's|http://deb.debian.org|https://
     docker-php-ext-configure gd --with-freetype --with-jpeg && \
     docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd zip
 
-
 WORKDIR /var/www
 
 COPY . /var/www
