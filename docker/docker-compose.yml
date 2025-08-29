@@ -3,12 +3,12 @@ version: '3.8'
 services:
   app:
     build:
-      context: ..
+      context: .
       dockerfile: docker/Dockerfile
     container_name: givemm_app
     working_dir: /var/www
     volumes:
-      - ..:/var/www
+      - .:/var/www
     networks:
       - givemm
     depends_on:
@@ -16,8 +16,6 @@ services:
       - redis
     expose:
       - 9000
-    ports:
-      [] 
 
   nginx:
     image: nginx:alpine
@@ -25,8 +23,8 @@ services:
     ports:
       - "8000:80"
     volumes:
-      - ..:/var/www
-      - ./nginx/conf.d:/etc/nginx/conf.d
+      - .:/var/www
+      - ./docker/nginx/conf.d:/etc/nginx/conf.d
     depends_on:
       - app
     networks:
@@ -65,20 +63,6 @@ services:
       - "8081:80"
     depends_on:
       - mysql
-    networks:
-      - givemm
-
-  node:
-    image: node:20-alpine
-    container_name: givemm_node
-    working_dir: /var/www
-    volumes:
-      - ..:/var/www
-    command: sh -c "npm install && npm run dev"
-    ports:
-      - "5180:5180"
-    depends_on:
-      - app
     networks:
       - givemm
 
